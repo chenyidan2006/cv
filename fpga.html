@@ -7,7 +7,7 @@
 <p class="label">数字系统设计 · 团队课程设计 · Artix-7 XC7A35T</p>
 <h1>FPGA 多功能计算器</h1>
 <p>我从手绘状态机和 ASM 开始，参与 Verilog 实现、Vivado 集成、仿真和上板下载，把矩阵键盘、运算和八位数码管接成一台计算器。</p>
-<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#ports">查看 Vivado 端口原图 ↗</a></div>
+<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#vivado-evidence">查看 Vivado 顶层连线 ↗</a></div>
 </section>
 
 <section class="section" id="design-notes" aria-labelledby="blocks">
@@ -45,9 +45,6 @@
 </section>
 <section class="section" id="vivado-evidence" aria-labelledby="evidence-title">
 <div class="section-tag"><span>04 / 工程图</span><span>VIVADO EVIDENCE</span></div>
-<h2 id="evidence-title" class="section-heading">Vivado 原图：顶层连线与端口</h2>
-<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-block.svg"><img src="./assets/fpga-vivado-block.svg" loading="lazy" alt="Vivado Block Design 直接导出的计算器顶层连线"></a><figcaption><strong>顶层连线原图</strong><br>从矩阵键盘、控制器、两路 BCD 转换到 ALU、结果和数码管。 <a href="./assets/fpga-vivado-block.svg">放大查看</a></figcaption></figure></div><div class="fpga-gallery-final" id="ports">
-
-<figure class="fpga-figure fpga-netlist"><a href="./assets/fpga-vivado-netlist.svg"><img src="./assets/fpga-vivado-netlist.svg" loading="lazy" alt="实现后网表的顶层端口图，含时钟复位、行列扫描、位选与符号输出"></a><figcaption><strong>实现网表：顶层端口原图</strong><br>从 Vivado 已布线设计导出，可看到行列扫描、数码管位选和符号输出。 <a href="./assets/fpga-vivado-netlist.svg">放大查看</a></figcaption></figure>
-</div></section>
+<h2 id="evidence-title" class="section-heading">Vivado Block Design：顶层连线</h2>
+<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-block.svg"><img src="./assets/fpga-vivado-block.svg" loading="lazy" alt="Vivado Block Design 直接导出的计算器顶层连线"></a><figcaption><strong>顶层连线原图</strong><br>从矩阵键盘、控制器、两路 BCD 转换到 ALU、结果和数码管。 <a href="./assets/fpga-vivado-block.svg">放大查看</a></figcaption></figure></div></section>
 </main><footer class="wrap foot"><a href="./index.html">返回作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>
