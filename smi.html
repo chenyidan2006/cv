@@ -8,17 +8,17 @@
 <section class="section" aria-labelledby="work-title"><div class="section-tag"><span>01 / 我的工作</span><span>MY CONTRIBUTION</span></div><h2 class="section-heading" id="work-title">把采集、分析与应用接起来</h2>
 <div class="contrib">
 <article><span>01</span><h3>设备数据链路</h3><p>负责 ESP32 与服务器通信，联调采集数据上传、测量会话和结果回传。</p></article>
-<article><span>02</span><h3>信号与算法</h3><p>根据老师论文复现信号处理与推理，用 Python 对照历史 MATLAB 输出，并尝试自注意力。</p></article>
+<article><span>02</span><h3>信号与算法</h3><p>根据老师论文复现信号处理方法，研究连续心搏的自注意力，并将 Beat-SA 接入服务端代码。</p></article>
 <article><span>03</span><h3>App 与后端</h3><p>负责移动端与后端开发，把测量触发、结果展示、波形回看和历史记录接到同一流程。</p></article>
 </div>
 <p class="aside">光学方案与原始研究方法来自老师及团队。本项目是科研与竞赛原型，未完成临床验证。</p>
 </section>
 <section id="workflow" class="section" aria-labelledby="workflow-title"><div class="section-tag"><span>02 / 整体工作流程</span><span>SYSTEM WORKFLOW</span></div><div class="poster-grid workflow-grid">
 <figure class="workflow-figure"><a href="./assets/smi-system-workflow.png"><img src="./assets/smi-system-workflow.png" width="1800" height="2000" loading="lazy" alt="设备、服务端、App 三端流程：发起测量、光电采集、缓冲上传、预处理、主路径估算、异常重测、结果保存和回传"></a><figcaption>设备、服务端和 App 的交互流程</figcaption></figure>
-<div><h2 class="section-heading" id="workflow-title">一轮测量如何完成</h2><p class="aside">设备采集并上传波形，服务端检查信号并进行估算。结果校验通过后回传设备并保存，App 关联任务并提供查询；计算失败时可通知设备继续测量。</p><p class="aside">图中的相位回归是实验备用路径。</p><a class="button workflow-link" href="./assets/smi-system-workflow.png">放大系统流程图</a></div>
+<div><h2 class="section-heading" id="workflow-title">一轮测量如何完成</h2><p class="aside">设备采集并上传波形，服务端检查信号并进行估算。结果校验通过后回传设备并保存，App 关联任务并提供查询；计算失败时可通知设备继续测量。</p><p class="aside">海报流程与新版实现分开展示；<a href="./smi-engineering.html#algorithm">查看当前 Beat-SA 算法</a>。</p><a class="button workflow-link" href="./assets/smi-system-workflow.png">放大系统流程图</a></div>
 </div></section>
 <section id="poster" class="section poster" aria-labelledby="poster-title"><div class="section-tag"><span>03 / 国赛海报</span><span>COMPETITION POSTER</span></div>
 <div class="poster-grid workflow-grid"><figure><a href="./assets/ican-national-poster-full.jpg"><img src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" loading="lazy" alt="第二十届 iCAN 全国总决赛脉迹知康完整海报：项目背景、使用场景、核心创新、结构、功能、流程和已有成果"></a><figcaption>iCAN 全国总决赛海报</figcaption></figure>
 <div><h2 id="poster-title">从光学采集到 App：国赛整版海报</h2><p>海报包含系统结构、研发流程与参赛成果。证书二维码已遮盖。</p><a class="button" href="./assets/ican-national-poster-full.jpg">放大整张海报</a></div></div></section>
-<section class="section more"><div><h2>继续看工程细节</h2><p>查看三层硬件与数字展厅、采样与通信、12 层模型拆解、App 功能和工程验证。</p></div><div style="display:grid;gap:8px;flex-shrink:0"><a class="plain" href="./smi-engineering.html">查看工程详情 ↗</a><a class="plain" href="./smi-engineering.html#challenges">查看排障记录 ↗</a></div></section>
+<section class="section more"><div><h2>继续看工程细节</h2><p>查看三层硬件与数字展厅、采样与通信、Beat-SA 算法、App 功能和工程验证。</p></div><div style="display:grid;gap:8px;flex-shrink:0"><a class="plain" href="./smi-engineering.html">查看工程详情 ↗</a><a class="plain" href="./smi-engineering.html#challenges">查看排障记录 ↗</a></div></section>
 </main><footer class="wrap foot"><a href="./index.html">← 返回陈一丹的作品集</a><a href="https://github.com/chenyidan2006">GitHub ↗</a></footer></body></html>

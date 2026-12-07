@@ -17,7 +17,7 @@
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="./smi.html">← 脉迹知康 <span>/ 返回项目概览</span></a>
-    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">算法拆解</a><a href="#app">新版 App</a><a href="#challenges">问题与排查</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
+    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">Beat-SA 算法</a><a href="#app">新版 App</a><a href="#challenges">问题与排查</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
   </header>
   <main id="content">
     <div class="hero-shell"><section class="hero wrap" id="top">
@@ -43,7 +43,7 @@
         </div>
         <div class="research-method">
           
-          <h3>论文的两种特征提取路线</h3>
+          <h3>论文方法</h3>
           <p>论文的一条路线先用连续小波变换（CWT）定位脉搏转折点，再由 Hilbert 变换计算相位，经相位展开重建脉搏波，最后提取特征输入 CNN。另一条路线直接从 CWT 时频图提取特征，减少完整波形重建的步骤。</p>
           
         </div>
@@ -62,75 +62,31 @@
       <div class="work-list">
         <article><div class="work-label"><span>A / 应用层</span><h3>App 全部前后端</h3><small>uni-app · Vue 3 · Express · MySQL</small></div><div><p>开发登录与账户绑定、设备管理、健康记录和测量回看。共享设备按每次测量的实际使用者归档，而不是按设备所有者归档。</p><p>前端发布检查 7/7、后端测试 46/46，H5 构建通过；真机及微信发布仍需回归。</p></div></article>
         <article><div class="work-label"><span>B / 通信层</span><h3>ESP32 到服务器的链路</h3><small>UART · 二进制帧 · HTTP 上传</small></div><div><p>ESP32 接收 STM32 的采样数据并上传。服务端校验帧、保存原始波形与元信息，再调用算法；估算异常时，可以重放同一次采集，分别排查传输、解析和模型。</p></div></article>
-        <article><div class="work-label"><span>C / 算法工程</span><h3>复现论文，尝试自注意力</h3><small>MATLAB Runtime · Python · 训练数据整理</small></div><div><p>根据老师的论文复现特征提取与推理，用 Python 对照历史 MATLAB 实现；另行尝试自注意力，未把实验结构写成已部署的精度提升。</p></div></article>
+        <article><div class="work-label"><span>C / 算法工程</span><h3>复现论文，尝试自注意力</h3><small>MATLAB Runtime · Python · 训练数据整理</small></div><div><p>以老师的论文为起点复现信号处理方法，研究连续心搏的自注意力，并将 Beat-SA 接入当前服务端代码。</p></div></article>
       </div>
     </section>
 
     <section class="algorithm-section" id="algorithm" aria-labelledby="algorithm-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">信号处理与模型</p><h2 id="algorithm-title">算法复现与自注意力实验</h2></div></div>
-      <div class="algorithm-routes" aria-label="我的算法工作" style="margin-bottom:24px">
-        <article><h3>复现论文方法</h3><p>我按照老师论文的思路，从激光干涉波形提取周期、三个时间间隔和心率。历史数据先做抗混叠降采样，再按模型所需长度截窗；最后把五个特征送入各自的舒张压和收缩压回归模型。</p></article>
-        <article><h3>搭建推理基线</h3><p>沿用历史模型的输入归一化与两套回归网络，把取出的五项周期特征分别送入舒张压和收缩压模型。</p></article>
-        <article><h3>尝试自注意力</h3><p>我在论文方法之外探索自注意力，重点看模型能不能比较不同周期，而不只是对单个数做变换。</p></article>
-      </div>
-      <ol class="algorithm-flow">
-        <li><b>帧与时间轴</b><span>连续单通道 40 kHz、16 bit 原始帧在历史复现示例中先经 Kaiser FIR 抗混叠，再均匀 2 倍降到 20 kHz；8 秒得到约 160,000 点，模型取前 100,000 点，即 5 秒。</span></li>
-        <li><b>二选一的前处理路线</b><span>一条直接从 CWT 时频图取特征，另一条从相位重建的脉搏波取特征。</span></li>
-        <li><b>汇合为同一组五特征</b><span>两条路线都输出相邻周期、I1→I2、I2→I3、I3→下一周期 I1，以及由周期换算的心率，供后续质量筛选和回归模型使用。</span></li>
-        <li><b>质量筛选</b><span>先做周期与各时间差阈值检查，再按心率范围、特征均值范围、IQR 和相对偏差逐级筛选；没有足够合格周期时明确拒测。</span></li>
-        <li><b>DBP / SBP 推理</b><span>两套模型分别执行输入归一化、Conv、BatchNorm、ReLU、Flatten、全连接、两层 Self-Attention、回归与输出反归一化，得到舒张压和收缩压估算。</span></li>
+      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">当前代码中的算法链路</p><h2 id="algorithm-title">Beat-SA：用连续心搏做血压估算</h2></div></div>
+      <p class="section-lead">我以老师论文的信号处理方法为起点，探索把自注意力用在连续心搏上。服务端先运行 CNN；CNN 未通过时，再尝试相位重建和 Beat-SA。</p>
+      <ol class="algorithm-flow" aria-label="Beat-SA 处理步骤">
+        <li><b>筛选原始波形</b><span>解析采样帧并检查有效信号。符合协议的短记录使用实际收到的数据，不补零拉长。</span></li>
+        <li><b>重建相位与脉搏</b><span>在时频图中跟踪脊线，再重建相位和脉搏波，检查信号是否符合脉搏特征。</span></li>
+        <li><b>提取逐搏特征</b><span>对合格心搏逐搏提取 5 项特征；每 5 搏组成一个窗口，下一窗口向前移动 2 搏。</span></li>
+        <li><b>在心搏之间做注意力</b><span>每搏投影到 64 维，加上位置编码，再用 4 头自注意力让窗口内的 5 搏交换信息。</span></li>
+        <li><b>输出两个估算值</b><span>对心搏表示取均值，一次输出收缩压和舒张压；多个窗口分别推理，再各取中位数。</span></li>
       </ol>
-      <div class="signal-routes" aria-label="两种五特征提取路线">
-        <article><div class="route-tag">ROUTE A / DIRECT</div><h3>CWT 直接五特征路线</h3><ol><li>对干涉信号做连续小波变换（CWT）</li><li>从时频能量分布中定位周期与特征位置</li><li>直接计算时间间隔和心率，形成五特征</li></ol></article>
-        <div class="route-join" aria-hidden="true"><span>二选一</span><i>→</i><b>同一组<br>五特征</b></div>
-        <article><div class="route-tag">ROUTE B / RECONSTRUCTION</div><h3>Hilbert 相位重建路线</h3><ol><li>用 Hilbert 变换计算干涉信号的瞬时相位</li><li>结合转折点判断与相位展开，恢复运动随时间的变化</li><li>重建脉搏波，再从波形定位特征点并计算五特征</li></ol></article>
-      </div>
-      
       <div class="algorithm-grid">
-        <article class="model-card"><p class="eyebrow">MODEL GRAPH / VERIFIED 12 LAYERS</p><h3>从 MATLAB DAG 到 NumPy 权重</h3><div class="model-stack"><span>5 features</span><i>→</i><span>Conv + BN + ReLU</span><i>→</i><span>FC</span><i>→</i><span>SA × 2</span><i>→</i><span>DBP / SBP</span></div><p>导出并校验固定的 12 层网络顺序、连接关系、卷积 / BN / FC 参数及两套 mapminmax 参数，再转换为安全加载的 NPZ；此复现实现不依赖 EXE、MATLAB Runtime、PyTorch、ONNX Runtime 或 GPU。</p></article>
-        <article class="parity-card" id="self-attention"><p class="eyebrow">SELF-ATTENTION</p><h3>自注意力实验</h3><dl><div><dt>研究问题</dt><dd>基于老师论文的五特征回归，探索自注意力能否利用不同周期之间的关系。</dd></div><div><dt>结构发现</dt><dd>历史网络先用全连接层把特征压成一个标量，注意力只接收到一个序列位置。权重恒为 1，无法比较不同时间点。</dd></div><div><dt>后续对照</dt><dd>保留多个周期的特征再送入注意力层，按受试者划分数据，与无注意力基线比较。目前是实验方向，未验证精度提升。</dd></div></dl></article>
+        <article class="model-card" id="self-attention">
+          <h3>自注意力比较的是哪五个位置？</h3>
+          <div class="model-stack"><span>5 搏 × 5 特征</span><i>→</i><span>5 搏 × 64 维</span><i>→</i><span>4 头自注意力</span><i>→</i><span>SBP / DBP</span></div>
+          <p>序列的每个位置是一搏，不是一个手工特征。位置编码保留先后顺序；注意力在池化之前执行，所以不同心搏的表示能相互影响。</p>
+        </article>
+        <article class="model-card">
+          <h3>有效心搏不够时怎么处理？</h3>
+          <p>通过质量检查且只有 2–4 个有效心搏时，若相位回归给出合法结果，就用回归备用，并在诊断里记录路径和心搏数。不拼凑五搏；两条预测路径都不能给出合格结果时拒测。</p>
+        </article>
       </div>
-      <section class="model-explainer" aria-labelledby="model-explainer-title">
-        <div class="model-explainer-heading"><p class="eyebrow">历史五特征网络</p><h3 id="model-explainer-title">五特征网络的推理步骤</h3></div>
-        <ol class="model-story">
-          <li><span class="story-shape">5 个数</span><div><b>① 输入五个周期特征</b><p>输入不是 5 路传感器，而是同一段单通道波形算出的 5 个统计量：周期、I1→I2、I2→I3、I3→下一周期 I1，以及心率。它们排成一列：<code>[x₁,x₂,x₃,x₄,x₅]</code>。</p></div></li>
-          <li><span class="story-shape">5 × 64</span><div><b>② 64 个卷积核分别观察这五个数</b><p>可以把 64 个卷积核想成 64 套不同的“加权评分规则”。每套规则在 5 个位置上都给出一个响应，所以得到 <strong>5 个位置 × 64 组响应 = 320 个数</strong>。这里的“64 通道”是 64 组学出来的特征，不是 64 路硬件信号。</p></div></li>
-          <li><span class="story-shape">320 → 1</span><div><b>③ 展平，再由全连接层压成一个数</b><p>Flatten 只是把 5×64 的表格首尾拼成长度 320 的向量；全连接层再做 <code>z = w₁a₁ + … + w₃₂₀a₃₂₀ + b</code>，把 320 个响应加权汇总成标量 <code>z</code>。</p></div></li>
-          <li><span class="story-shape">1 → 1 → 1</span><div><b>④ 两层 Self-Attention 没有真正“选择时间点”</b><p>注意力通常需要多个位置才能比较“该关注谁”，但这里序列长度只有 1，softmax 只能得到 <code>[1]</code>。因此 Q、K 不会影响输出；实际起作用的是 V 投影和输出投影，整体等价于对标量做两次 <code>z′ = az + b</code> 的仿射变换。8 头、4 头并不表示它看到了 8 段或 4 段波形。</p></div></li>
-          <li><span class="story-shape">1 个 mmHg</span><div><b>⑤ 反归一化得到一个血压估计</b><p>网络输出先是归一化标量，再用对应的 <code>mapminmax</code> 参数换回 mmHg。DBP 和 SBP 不是一个网络的两个出口，而是<strong>两套结构相同、权重不同的独立网络</strong>，各算一个值。</p></div></li>
-        </ol>
-        
-      </section>
-      <details class="network-details">
-        <summary>展开 12 层结构和参数</summary>
-        <div class="network-intro"><p><b>先看形状约定：</b>下表把单个样本写成“高 × 宽 × 通道”；序列长度另列。原始五特征被排成 <code>5 × 1 × 1</code>，也就是沿“高”方向放 5 个数，<strong>输入通道只有 1 个</strong>，不是 5 通道。DBP 与 SBP 网络结构完全相同，但权重、偏置以及输入 / 输出 <code>mapminmax</code> 参数彼此独立。</p><p><b>每套网络共 2,499 个可训练参数：</b>卷积 704 + BN 128 + 全连接 321 + 第一层注意力 897 + 第二层注意力 449。BN 另有 128 个运行统计量（均值 / 方差），不计入梯度训练参数。</p></div>
-        <div class="network-table-wrap" tabindex="0" aria-label="模型逐层结构表，可横向滚动">
-          <table class="network-table">
-            <thead><tr><th>#</th><th>MATLAB 层</th><th>输入</th><th>核心设置 / 通道</th><th>输出</th><th>可训练参数</th><th>这一层做什么</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td><code>SequenceInput</code></td><td>5 个标量特征</td><td>InputSize = [5,1,1]；不在层内归一化</td><td>5 × 1 × 1<br>序列长 1</td><td>0</td><td>把一个周期汇总出的 5 个特征作为单步序列送入网络；外部先做独立的 <code>mapminmax</code>。</td></tr>
-              <tr><td>2</td><td><code>MaxPooling2D</code></td><td>5 × 1 × 1</td><td>池化核 1 × 1；步幅 1</td><td>5 × 1 × 1</td><td>0</td><td>1 × 1 池化不会改变数值或尺寸，当前等价于恒等层。</td></tr>
-              <tr><td>3</td><td><code>SequenceFolding</code></td><td>单步序列</td><td>序列折叠为可做二维卷积的批数据</td><td>5 × 1 × 1</td><td>0</td><td>只改变数据组织方式，不生成新特征。</td></tr>
-              <tr><td>4</td><td><code>Conv2D</code></td><td>5 × 1 × 1</td><td>卷积核 10 × 1；1 → 64 通道；stride 1；SAME 非对称填充：上 4、下 5</td><td>5 × 1 × 64</td><td>10×1×1×64 + 64<br>= <b>704</b></td><td>64 个卷积核分别混合 5 个输入特征及补零上下文。核高 10 大于输入高 5，是靠非对称填充保持输出高度 5。</td></tr>
-              <tr><td>5</td><td><code>BatchNorm</code></td><td>5 × 1 × 64</td><td>64 通道；ε = 1e−5</td><td>5 × 1 × 64</td><td>64 scale + 64 offset<br>= <b>128</b></td><td>按卷积输出通道使用训练期统计量标准化；另保存 64 个均值和 64 个方差。</td></tr>
-              <tr><td>6</td><td><code>ReLU</code></td><td>5 × 1 × 64</td><td>逐元素 max(0, x)</td><td>5 × 1 × 64</td><td>0</td><td>加入非线性，并截断负响应。</td></tr>
-              <tr><td>7</td><td><code>SequenceUnfolding</code></td><td>折叠后的特征图</td><td>恢复序列组织</td><td>5 × 1 × 64<br>序列长 1</td><td>0</td><td>与第 3 层配对，只恢复数据布局。</td></tr>
-              <tr><td>8</td><td><code>Flatten</code></td><td>5 × 1 × 64</td><td>5 × 64 展平</td><td>320 维</td><td>0</td><td>把 64 个通道在 5 个位置上的响应连成一个向量。</td></tr>
-              <tr><td>9</td><td><code>FullyConnected</code></td><td>320 维</td><td>320 → 1</td><td>1 维<br>序列长 1</td><td>320×1 + 1<br>= <b>321</b></td><td>把全部卷积特征压成一个标量表示；从这里开始，注意力层看到的特征维也只有 1。</td></tr>
-              <tr><td>10</td><td><code>SelfAttention</code></td><td>1 维，序列长 1</td><td>8 heads；Key / ValueChannels = 128；每头 16 维；Q/K/V 各 1→128，输出 128→1</td><td>1 维，序列长 1</td><td>Q/K/V 3×256 + 输出 129<br>= <b>897</b></td><td>值投影与输出投影参与计算；但只有一个位置，softmax 恒为 [1]，Q/K 无法在不同时间点间分配注意力。</td></tr>
-              <tr><td>11</td><td><code>SelfAttention</code></td><td>1 维，序列长 1</td><td>4 heads；Key / ValueChannels = 64；每头 16 维；Q/K/V 各 1→64，输出 64→1</td><td>1 维，序列长 1</td><td>Q/K/V 3×128 + 输出 65<br>= <b>449</b></td><td>与上一层相同；在单位置条件下，实际有效部分仍是标量的仿射变换，不是跨周期或跨采样点的时序注意力。</td></tr>
-              <tr><td>12</td><td><code>RegressionOutput</code></td><td>1 个归一化标量</td><td>回归损失 / 输出接口</td><td>1 个预测值</td><td>0</td><td>训练时定义回归目标；推理后还要用对应模型的输出 <code>mapminmax</code> 参数反归一化成 mmHg。</td></tr>
-            </tbody>
-          </table>
-        </div>
-        
-      </details>
-      <div class="algorithm-routes">
-        <article><h3>历史模型的纯 Python 复现</h3><p>保留原算法行为作为可检验基线；模型缺失、非有限输出或越过工程范围时拒测，不生成“看起来正常”的兜底血压，也不写入数据库。</p></article>
-        <article><h3>重训练候选</h3><p>训练脚本按受试者划分训练 / 验证 / 测试，避免同一人的周期泄漏。但现有整理数据仅 7 个受试者 ID、8 个会话 ID，尚不足以声称泛化精度。</p></article>
-        <article><h3>RSAF 时频研究</h3><p>另用 CWT、FSST、VMD、多脊线动态规划、能量锐化、TET 和 Rényi 熵分析时频集中度与特征，不用于当前部署模型。</p></article>
-      </div>
-      
     </div></section>
 
     <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
