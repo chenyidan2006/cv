@@ -1,0 +1,39 @@
+/* Case study: asset-sized media and responsive, readable evidence. */
+.hero-photo img{aspect-ratio:auto;max-height:none;object-fit:contain;height:auto}
+.hero .links{flex-wrap:wrap;gap:8px 18px}
+.hero .links>a:not(.solid){padding-block:6px}
+.theory-grid>*,.app-showcase>*,.hardware-v2>*{min-width:0}
+.app-showcase{display:grid;grid-template-columns:minmax(180px,248px) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start;margin:24px 0}
+.app-showcase figure{margin:0;padding:12px;background:#fff;border:1px solid #dce5f0;border-radius:14px}
+.app-showcase .image-button{background:#f2f5fc;border-radius:8px;overflow:hidden}
+.app-showcase img{width:100%;height:auto;max-height:640px;object-fit:contain}
+.app-showcase figcaption{margin:10px 3px 2px}
+.app-showcase figcaption h3{font-size:15px;margin-bottom:3px}
+.app-showcase figcaption p{margin:0}
+.app-showcase .app-update-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 22px}
+.app-showcase .app-engineering-notes{grid-template-columns:minmax(0,1fr);gap:14px;margin:0}
+.app-showcase .app-update-grid span,.app-showcase .app-engineering-notes p{font-size:13px}
+.hardware-v2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}
+.hardware-v2-copy{grid-column:auto}
+.hardware-v2-gallery{grid-template-columns:minmax(0,1fr)}
+.hardware-v2-gallery img{height:auto;max-height:340px}
+.hardware-museum-link{width:fit-content;margin-top:17px;padding:12px 16px;min-height:44px}
+.hardware-museum-link span{margin:2px 0 6px}
+.challenge-section{background:#f1f5fb;border-block:1px solid var(--line);padding-block:clamp(30px,5vw,58px)}
+.challenge-section .section-lead{max-width:64ch}
+.challenge-list{display:grid;gap:14px;margin-top:22px}
+.challenge-list article{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,2fr);gap:24px;background:#fff;padding:clamp(16px,3vw,27px);border:1px solid #dce5f0;border-radius:8px}
+.challenge-list header h3{margin:0;font-size:19px}
+.challenge-list dl{margin:0;min-width:0}
+.challenge-list dl>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;color:var(--muted);font-size:14px;padding:8px 0;border-top:1px solid #e3eaf4}
+.challenge-list dl>div:first-child{border:0;padding-top:0}
+.challenge-list dt{color:#294f7e;font-weight:700}
+.challenge-list dd{margin:0}
+@media(max-width:720px){
+.app-showcase,.hardware-v2,.challenge-list article{grid-template-columns:minmax(0,1fr);gap:16px}
+.app-showcase figure{width:min(100%,244px);margin:auto}
+.hardware-v2-gallery img{max-height:310px}
+.challenge-list dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(max-width:400px){.app-showcase .app-update-grid{grid-template-columns:minmax(0,1fr)}}
+

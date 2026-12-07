@@ -10,12 +10,13 @@
   <link rel="stylesheet" href="./styles.css?v=portfolio-20261207">
   <link rel="stylesheet" href="./photo-layout.css?v=full-photos-20261207">
   <link rel="stylesheet" href="./app-hardware-update.css?v=20261207">
+  <link rel="stylesheet" href="./smi-case-study.css?v=20261207a">
 </head>
 <body>
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="./smi.html">← 脉迹知康 <span>/ 返回项目概览</span></a>
-    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">算法拆解</a><a href="#app">新版 App</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
+    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">算法拆解</a><a href="#app">新版 App</a><a href="#challenges">问题与排查</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
   </header>
   <main id="content">
     <div class="hero-shell"><section class="hero wrap" id="top">
@@ -25,11 +26,11 @@
         <p class="intro">将桡动脉微振信号的研究方法，接入一套能采集、上传、推理、存储和回看的移动端原型。</p>
         <p class="byline">我负责 <strong>App 全部前后端、ESP32 与服务器通信、算法重训练和优化改进</strong>。光学传感方案与原始研究方法来自老师及团队研究，我的工作重点是把它们接成可使用、可追溯的系统。</p>
         <p class="honor-line">iCAN 全国总决赛一等奖 <span>·</span> 光电设计竞赛华北区一等奖 <span>·</span> 国创项目进行中</p>
-        <div class="links"><a class="solid" href="#work">看我的具体工作</a><a href="./smi.html#workflow">看国赛版系统流程</a></div>
+        <div class="links"><a class="solid" href="#challenges">看实际排障经历</a><a href="./smi.html#workflow">系统流程</a><a href="./smi.html#poster">完整国赛海报</a></div>
       </div>
       <figure class="hero-photo"><img src="./assets/cv-smi-prototype.jpg" width="1100" height="516" alt="团队国赛版采集与显示双单元原型"><figcaption>团队原型 · 国赛版双单元展示</figcaption></figure>
     </section></div>
-    <div class="wrap" id="project-photos"><a class="text-link" href="./smi.html#poster">查看国赛整版海报</a> · <a class="text-link" href="./smi.html#workflow">查看整体工作流程</a></div>
+
 
     <section class="chapter wrap" id="theory" aria-labelledby="theory-title">
       <div class="chapter-title"><span class="number">01</span><div><p class="eyebrow">研究基础 / 从光学干涉到脉搏信号</p><h2 id="theory-title">光怎样带回脉搏信息？</h2></div></div>
@@ -129,22 +130,38 @@
 
     <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
       <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11 新版真实页面 / 点击可看原图</p><h2 id="app-title">App 已整体翻新，不只是一组测量页面</h2></div></div>
-      <p class="section-lead">新版以“今日、健康、趋势、我的”组织完整体验，覆盖测量结果、健康记录、趋势回看、AI 个性化解读与账户设备管理。下方展示新版「我的」页面；涉及个人健康记录的截图不在此公开。</p>
-      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
+      <p class="section-lead">新版以“今日、健康、趋势、我的”组织完整体验，覆盖测量结果、健康记录、趋势回看、AI 个性化解读与账户设备管理。这里展示新版「我的」页面；涉及个人健康记录的截图不在此公开。</p>
+      <div class="app-showcase"><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>新版「我的」</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure><div class="app-showcase-copy">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
       <div class="app-engineering-notes"><article><b>四个主入口</b><p>“今日”聚合最新测量与生活解读，“健康”承载日常录入，“趋势”按时间回看估算，“我的”管理设备、账户和隐私，避免功能散落在多层菜单。</p></article><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
-      <div class="screens">
-        
-        
-        
-        <figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>4. 我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure>
-      </div>
-      
+      </div></div>
       <p class="caption-note">App 用于原型展示与记录，不替代医生诊断。</p>
       
     </div></section>
 
+    <section class="challenge-section" id="challenges" aria-labelledby="challenges-title"><div class="wrap">
+      <div class="chapter-title"><span class="number">05</span><div><p class="eyebrow">联调记录 / 现象、证据与处理</p><h2 id="challenges-title">我们实际遇到过的问题</h2></div></div>
+      <p class="section-lead">我负责设备与服务端通信、数据解析和 App 串接。下面三个问题分别发生在首包上传、历史采集数据解析和 App 记录关联环节。</p>
+      <div class="challenge-list">
+        <article><header><p class="eyebrow">01 / ESP32 → 服务端</p><h3>预热多 1 秒，首包却上传超时</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>把激光预热从 1 秒改成 2 秒后，ESP32 能建会话并通过证书校验，但第一个 4,000 字节数据块超时。</dd></div>
+          <div><dt>怎么排查</dt><dd>对照设备和接收服务日志：服务端收到了请求，但请求中止前读到的正文是 0 字节。问题发生在数据上传阶段，不是估算算法执行失败。</dd></div>
+          <div><dt>处理结果</dt><dd>恢复 1 秒预热后，复测完成了采集和上传。这是验证过的回退；2 秒配置下超时的根因未确认。</dd></div>
+        </dl></article>
+        <article><header><p class="eyebrow">02 / 采集 → 算法输入</p><h3>旧帧头写着两路，固件实际只发一路</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>历史 STM32 帧头沿用 <code>ch=2</code>，但固件按顺序发送的是单通道 16 位采样。按双通道交织拆包，会把相邻样本误分到两路。</dd></div>
+          <div><dt>怎么排查</dt><dd>以固件发送行为为准，交叉核对采样率、采集时长和原始字节数。以历史 8 秒采集为例，40 kHz 单通道应有 32 万个点、64 万字节有效载荷。</dd></div>
+          <div><dt>处理结果</dt><dd>按单通道解析，并把采样率、降采样和截窗分开核对。这样不会把点数减少误当成采集时长缩短。</dd></div>
+        </dl></article>
+        <article><header><p class="eyebrow">03 / 服务端 → App</p><h3>设备上传成功，不等于 App 有本次记录</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>预热回退后上传恢复，但服务端仍提示没有有效的本次测量确认。</dd></div>
+          <div><dt>怎么排查</dt><dd>把“是否收到原始波形”和“是否关联到 App 发起的测量”分开看日志。前者成功，后者没有建立。</dd></div>
+          <div><dt>处理结果</dt><dd>该次波形只留在服务端，没有归入 App 记录。这次排查确认了失败环节，不把上传恢复写成 App 联调已通过。</dd></div>
+        </dl></article>
+      </div>
+    </div></section>
+
     <section class="chapter wrap" id="engineering" aria-labelledby="engineering-title">
-      <div class="chapter-title"><span class="number">05</span><div><p class="eyebrow">工程实现 / 输入一致性与数据追溯</p><h2 id="engineering-title">这条链路最容易出错的地方</h2></div></div>
+      <div class="chapter-title"><span class="number">06</span><div><p class="eyebrow">工程实现 / 输入一致性与数据追溯</p><h2 id="engineering-title">采样、传输与硬件实现</h2></div></div>
       <div class="sampling-strip"><div><strong>40 kHz</strong><span>单通道实际采样</span></div><div><strong>16 bit</strong><span>每点 2 字节</span></div><div><strong>1,152,000</strong><span>UART 波特率，不是采样率</span></div><div><strong>20 kHz</strong><span>模型输入的采样率</span></div></div>
       <div class="engineering-grid"><div>
         <h3>采样、传输、模型输入，必须分别计算</h3>
@@ -157,12 +174,12 @@
         <article><h3>为什么必须保存原始帧？</h3><p>只保存血压结果就无法复查输入。原始二进制与元信息一起保留，便于离线重放、核对字节数和重新解析；重传去重与算法队列则用于减少重复任务和文件互相覆盖。</p></article>
         <article><h3>数据库在这里负责什么？</h3><p><code>users</code> 保存账户，<code>user_devices</code> 保存用户与设备的绑定关系，<code>user_health_data</code> 保存测量结果。后端按鉴权身份、设备和时间查询，App 再呈现记录与聚合趋势；原始波形文件与结构化结果分开管理。</p></article>
       </div></div>
-      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件与麦极数字博物馆</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>主仓库已保存三层 STEP 结构件、按键板与激光板 Gerber，以及 PDF / FreeCAD 工程资料。数字博物馆可交互查看合拢 / 展开状态、切换板层与区域，并沿信号链阅读各部分职责。</p><p class="hardware-boundary">3D 图和原理图用于说明工程结构；数字模型不替代电气测试、PCB 实物检查和整机联调。点击下方图片后可用“适应宽度 / 100% 原图 / ＋ / −”查看器检查细节。</p></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><b>麦极 · 硬件数字展厅</b><span>真实 STEP 工程模型 · 三层交互展示</span><strong>进入硬件博物馆 ↗</strong></a></div>
+      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件与麦极数字博物馆</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>主仓库已保存三层 STEP 结构件、按键板与激光板 Gerber，以及 PDF / FreeCAD 工程资料。数字博物馆可交互查看合拢 / 展开状态、切换板层与区域，并沿信号链阅读各部分职责。</p><p class="hardware-boundary">3D 图和原理图用于说明工程结构；数字模型不替代电气测试、PCB 实物检查和整机联调。点击展开图后可用“适应宽度 / 100% 原图 / ＋ / −”查看器检查细节。</p><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><b>麦极 · 硬件数字展厅</b><span>真实 STEP 工程模型 · 三层交互展示</span><strong>进入硬件博物馆 ↗</strong></a></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div></div>
       
     </section>
 
     <section class="outcome" id="outcome" aria-labelledby="outcome-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">06</span><div><p class="eyebrow">结果与下一步</p><h2 id="outcome-title">有成果，也有明确的验证边界</h2></div></div>
+      <div class="chapter-title"><span class="number">07</span><div><p class="eyebrow">结果与下一步</p><h2 id="outcome-title">有成果，也有明确的验证边界</h2></div></div>
       <div class="outcome-grid"><div class="award-gallery"><a href="./smi.html#poster"><img loading="lazy" src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" alt="脉迹知康国赛整版海报"><span>查看国赛整版海报</span></a></div><div>
         <h3>全国总决赛一等奖与持续工程化</h3><p>团队获第二十届 iCAN 大学生创新创业大赛全国总决赛创新赛道一等奖。此前获 2026 年 iCAN 北京赛区二等奖及第十四届全国大学生光电设计竞赛华北区赛一等奖。国赛材料见<a href="./smi.html#poster">国赛整版海报</a>。iCAN 参赛项目名称为“脉迹 SMI 无袖带连续血压监测系统”。项目另获全国大学生创新创业训练计划立项，目前仍在实施中。</p>
         <dl class="status-list"><div><dt>已经形成</dt><dd>采集原型、ESP32 上传、服务器算法调用、数据库与 App 展示的工程链路；2026 年 11 月归档第二版结构件、Gerber 制板资料及新版 App/后端代码。</dd></div><div><dt>正在完善</dt><dd>新版 App 的多端发布与真实设备回归、第二版硬件整机联调、采集与模型输入的一致性，以及服务器部署版本同步。</dd></div><div><dt>仍需验证</dt><dd>扩大带袖带参考值的真实样本；确认模型输入与原始训练流程的一致性；独立评估泛化误差。演示兜底与占位数据不能算作算法有效结果。</dd></div></dl>
