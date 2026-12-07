@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ee"><meta name="description" content="陈一丹的数字系统设计团队课设：从手绘 FSM / ASM、Verilog 实现到 Artix-7 仿真和下载。"><title>FPGA 多功能计算器 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css?v=2"><link rel="stylesheet" href="./fpga-detail.css?v=2"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ee"><meta name="description" content="陈一丹的数字系统设计团队课设：从手绘 FSM / ASM、Verilog 实现到 Artix-7 仿真和下载。"><title>FPGA 多功能计算器 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css?v=2"><link rel="stylesheet" href="./fpga-detail.css?v=3"></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="wrap bar"><a class="brand" href="./index.html">陈一丹<span>YIDAN CHEN</span></a><nav aria-label="页面导航"><a href="./index.html#projects">返回作品集</a></nav></header>
 <main id="main" class="wrap">
@@ -7,7 +7,7 @@
 <p class="label">数字系统设计 · 团队课程设计 · Artix-7 XC7A35T</p>
 <h1>FPGA 多功能计算器</h1>
 <p>我从手绘状态机和 ASM 开始，参与 Verilog 实现、Vivado 集成、仿真和上板下载，把矩阵键盘、运算和八位数码管接成一台计算器。</p>
-<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#vivado-evidence">查看 Vivado 工程图 ↗</a></div>
+<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#ports">查看 Vivado 端口原图 ↗</a></div>
 </section>
 
 <section class="section" id="design-notes" aria-labelledby="blocks">
@@ -45,9 +45,9 @@
 </section>
 <section class="section" id="vivado-evidence" aria-labelledby="evidence-title">
 <div class="section-tag"><span>04 / 工程图</span><span>VIVADO EVIDENCE</span></div>
-<h2 id="evidence-title" class="section-heading">从 Vivado 看连线、仿真和实现</h2>
-<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-block.svg"><img src="./assets/fpga-vivado-block.svg" loading="lazy" alt="Vivado Block Design 直接导出的计算器顶层连线"></a><figcaption><strong>01 / 顶层连线</strong><br>从矩阵键盘、控制器、两路 BCD 转换到 ALU、结果和数码管。 <a href="./assets/fpga-vivado-block.svg">放大查看</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-bcd-trace.svg"><img src="./assets/fpga-vivado-bcd-trace.svg" loading="lazy" alt="Vivado 仿真中 bin_in 和 bcd_out 的实际变化"></a><figcaption><strong>BCD 转换仿真</strong><br>从 Vivado 输出的 VCD 绘制。十进制 10 对应 BCD 00000010。 <a href="./assets/fpga-vivado-bcd-trace.svg">放大查看</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-utilization.svg"><img src="./assets/fpga-vivado-utilization.svg" loading="lazy" alt="Vivado 实现报告的 LUT、寄存器、BRAM 和 DSP 占用图"></a><figcaption><strong>Artix-7 资源占用</strong><br>从 Vivado 实现报告绘制；结果是资源占用，不是设定频率下的时序验证。 <a href="./assets/fpga-vivado-utilization.svg">放大查看</a></figcaption></figure></div><div class="fpga-gallery-final">
-<figure class="fpga-figure"><a href="./assets/fpga-vivado-placement.svg"><img src="./assets/fpga-vivado-placement.svg" loading="lazy" alt="根据 Vivado 实际布局后的 Slice 坐标绘制的占用图"></a><figcaption><strong>实际布局：逻辑放在芯片哪里</strong><br>从已布线的工程导出坐标。绿色标出占用的位置，不表示连线或运行速度。 <a href="./assets/fpga-vivado-placement.svg">放大查看</a></figcaption></figure>
-<figure class="fpga-figure fpga-netlist"><a href="./assets/fpga-vivado-netlist.svg"><img src="./assets/fpga-vivado-netlist.svg" loading="lazy" alt="实现后网表的顶层端口图，含时钟复位、行列扫描、位选与符号输出"></a><figcaption><strong>实现网表：板级输入与输出</strong><br>从 Vivado 已布线设计导出，可看到行列扫描、数码管位选和符号输出。 <a href="./assets/fpga-vivado-netlist.svg">放大查看</a></figcaption></figure>
+<h2 id="evidence-title" class="section-heading">Vivado 原图：顶层连线与端口</h2>
+<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-block.svg"><img src="./assets/fpga-vivado-block.svg" loading="lazy" alt="Vivado Block Design 直接导出的计算器顶层连线"></a><figcaption><strong>顶层连线原图</strong><br>从矩阵键盘、控制器、两路 BCD 转换到 ALU、结果和数码管。 <a href="./assets/fpga-vivado-block.svg">放大查看</a></figcaption></figure></div><div class="fpga-gallery-final" id="ports">
+
+<figure class="fpga-figure fpga-netlist"><a href="./assets/fpga-vivado-netlist.svg"><img src="./assets/fpga-vivado-netlist.svg" loading="lazy" alt="实现后网表的顶层端口图，含时钟复位、行列扫描、位选与符号输出"></a><figcaption><strong>实现网表：顶层端口原图</strong><br>从 Vivado 已布线设计导出，可看到行列扫描、数码管位选和符号输出。 <a href="./assets/fpga-vivado-netlist.svg">放大查看</a></figcaption></figure>
 </div></section>
 </main><footer class="wrap foot"><a href="./index.html">返回作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>

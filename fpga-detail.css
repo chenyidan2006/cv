@@ -2,3 +2,4 @@
 .fpga-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.fpga-gallery .fpga-figure img{min-height:60px;background:#f4f8f7}.fpga-gallery figcaption strong{color:var(--ink);font-size:15px}
 .fpga-gallery-final{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:16px;margin-top:16px}.fpga-gallery-final img{height:auto;max-height:420px;object-fit:contain;background:#f4f8f7}@media(max-width:720px){.fpga-gallery-final{grid-template-columns:minmax(0,1fr)}}
 .fpga-gallery{margin-top:18px}
+.fpga-gallery-final{grid-template-columns:minmax(0,1fr)}
