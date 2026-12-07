@@ -67,11 +67,11 @@
     </section>
 
     <section class="algorithm-section" id="algorithm" aria-labelledby="algorithm-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">MATLAB 与 NumPy</p><h2 id="algorithm-title">算法复现与自注意力实验</h2></div></div>
+      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">信号处理与模型</p><h2 id="algorithm-title">算法复现与自注意力实验</h2></div></div>
       <div class="algorithm-routes" aria-label="我的算法工作" style="margin-bottom:24px">
         <article><h3>复现论文方法</h3><p>我按照老师论文的思路，从激光干涉波形提取周期、三个时间间隔和心率。历史数据先做抗混叠降采样，再按模型所需长度截窗；最后把五个特征送入各自的舒张压和收缩压回归模型。</p></article>
-        <article><h3>核对实现</h3><p>我用 Python / NumPy 对照历史 MATLAB 工程，不只比较最终数值，也逐步核对峰位置、五特征、归一化与网络输出。下方差值反映两种实现是否一致，并非实测血压误差。</p></article>
-        <article><h3>尝试自注意力</h3><p>我在复现基线之外探索自注意力的用法，并分析历史导出结构：五特征汇总后只剩一个序列位置，注意力无法在多个时间点之间分配权重。实验和现役模型分开，暂不声称它提升了估算精度。</p></article>
+        <article><h3>搭建推理基线</h3><p>沿用历史模型的输入归一化与两套回归网络，把取出的五项周期特征分别送入舒张压和收缩压模型。</p></article>
+        <article><h3>尝试自注意力</h3><p>我在论文方法之外探索自注意力，重点看模型能不能比较不同周期，而不只是对单个数做变换。</p></article>
       </div>
       <ol class="algorithm-flow">
         <li><b>帧与时间轴</b><span>连续单通道 40 kHz、16 bit 原始帧在历史复现示例中先经 Kaiser FIR 抗混叠，再均匀 2 倍降到 20 kHz；8 秒得到约 160,000 点，模型取前 100,000 点，即 5 秒。</span></li>
@@ -88,7 +88,7 @@
       
       <div class="algorithm-grid">
         <article class="model-card"><p class="eyebrow">MODEL GRAPH / VERIFIED 12 LAYERS</p><h3>从 MATLAB DAG 到 NumPy 权重</h3><div class="model-stack"><span>5 features</span><i>→</i><span>Conv + BN + ReLU</span><i>→</i><span>FC</span><i>→</i><span>SA × 2</span><i>→</i><span>DBP / SBP</span></div><p>导出并校验固定的 12 层网络顺序、连接关系、卷积 / BN / FC 参数及两套 mapminmax 参数，再转换为安全加载的 NPZ；此复现实现不依赖 EXE、MATLAB Runtime、PyTorch、ONNX Runtime 或 GPU。</p></article>
-        <article class="parity-card"><p class="eyebrow">MATLAB / NUMPY</p><h3>数值复现结果</h3><dl><div><dt>54 组</dt><dd>历史五特征网络输入；NumPy 与 MATLAB 最大输出差约 0.000116 mmHg</dd></div><div><dt>16 份</dt><dd>8 份历史波形 + 8 份服务器样本；峰索引、最终特征一致</dd></div><div><dt>&lt; 0.001</dt><dd>波形端到端最终输出差异（mmHg）</dd></div></dl><p>差值比较的是两个实现的输出，不是与参考血压的误差。</p></article>
+        <article class="parity-card" id="self-attention"><p class="eyebrow">SELF-ATTENTION</p><h3>自注意力实验</h3><dl><div><dt>研究问题</dt><dd>基于老师论文的五特征回归，探索自注意力能否利用不同周期之间的关系。</dd></div><div><dt>结构发现</dt><dd>历史网络先用全连接层把特征压成一个标量，注意力只接收到一个序列位置。权重恒为 1，无法比较不同时间点。</dd></div><div><dt>后续对照</dt><dd>保留多个周期的特征再送入注意力层，按受试者划分数据，与无注意力基线比较。目前是实验方向，未验证精度提升。</dd></div></dl></article>
       </div>
       <section class="model-explainer" aria-labelledby="model-explainer-title">
         <div class="model-explainer-heading"><p class="eyebrow">历史五特征网络</p><h3 id="model-explainer-title">五特征网络的推理步骤</h3></div>
@@ -130,7 +130,7 @@
         <article><h3>重训练候选</h3><p>训练脚本按受试者划分训练 / 验证 / 测试，避免同一人的周期泄漏。但现有整理数据仅 7 个受试者 ID、8 个会话 ID，尚不足以声称泛化精度。</p></article>
         <article><h3>RSAF 时频研究</h3><p>另用 CWT、FSST、VMD、多脊线动态规划、能量锐化、TET 和 Rényi 熵分析时频集中度与特征，不用于当前部署模型。</p></article>
       </div>
-      <aside class="algorithm-finding"><b>自注意力实验</b><p>下一步：按受试者划分数据，对照采用自注意力的候选模型与 CNN、MLP 等基线。</p></aside>
+      
     </div></section>
 
     <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
