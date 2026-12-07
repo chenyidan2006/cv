@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./photo-layout.css?v=full-photos-20261207">
   <link rel="stylesheet" href="./app-hardware-update.css?v=20261207">
   <link rel="stylesheet" href="./smi-case-study.css?v=20261207a">
+  <link rel="stylesheet" href="./evidence-gallery.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#content">跳到正文</a>
@@ -130,8 +131,8 @@
 
     <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
       <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11 新版真实页面 / 点击可看原图</p><h2 id="app-title">App 已整体翻新，不只是一组测量页面</h2></div></div>
-      <p class="section-lead">新版以“今日、健康、趋势、我的”组织完整体验，覆盖测量结果、健康记录、趋势回看、AI 个性化解读与账户设备管理。这里展示新版「我的」页面；涉及个人健康记录的截图不在此公开。</p>
-      <div class="app-showcase"><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>新版「我的」</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure><div class="app-showcase-copy">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
+      <p class="section-lead">新版以“今日、健康、趋势、我的”组织完整体验，覆盖测量结果、健康记录、趋势回看、AI 个性化解读与账户设备管理。下面并排展示四个主界面。前三张截图来自 App 的本地演示环境，不含个人健康记录；「我的」保留原有的界面截图。</p>
+      <div class="app-gallery" aria-label="四个 App 界面"><figure><button class="image-button" data-lightbox type="button" aria-label="放大今日页"><img src="./assets/app-demo-today.png" loading="lazy" width="672" height="1408" alt="微光 App 今日页：测量入口与最近估算"></button><figcaption><h3>今日</h3><p>从首页发起测量，查看最近一次估算和生活解读入口。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大健康页"><img src="./assets/app-demo-health.png" loading="lazy" width="672" height="1408" alt="微光 App 健康页：每日目标和日常录入"></button><figcaption><h3>健康</h3><p>集中查看每日目标、感受和生活记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大趋势页"><img src="./assets/app-demo-trend.png" loading="lazy" width="672" height="1408" alt="微光 App 趋势页：日周月年与心率、血压切换"></button><figcaption><h3>趋势</h3><p>按日、周、月、年切换，回看存储记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure></div><div class="app-gallery-notes">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
       <div class="app-engineering-notes"><article><b>四个主入口</b><p>“今日”聚合最新测量与生活解读，“健康”承载日常录入，“趋势”按时间回看估算，“我的”管理设备、账户和隐私，避免功能散落在多层菜单。</p></article><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
       </div></div>
       <p class="caption-note">App 用于原型展示与记录，不替代医生诊断。</p>
@@ -167,11 +168,11 @@
           <div><dt>怎么排查</dt><dd>在相同时间轴上对照服务端收到的采样时长和理想实时上传线，区分“传得慢”和“请求失败”。这条曲线用来识别上传进度落后，不用来推断链路的带宽上限。</dd></div>
           <div><dt>修复结果</dt><dd>修正 HTTP 重试逻辑后复测，上传进度不再落后。上传掉队与首包超时后连续重试失败，在同一次修复中得到解决。</dd></div>
         </dl></article>
-        <article><header><p class="eyebrow">06 / 光电信号 → 运放</p><h3>最初的干涉信号只有 3–4 mV</h3></header><dl>
+        <article id="analog"><header><p class="eyebrow">06 / 光电信号 → 运放</p><h3>最初的干涉信号只有 3–4 mV</h3></header><dl>
           <div><dt>怎么发现</dt><dd>调试早期样板时，干涉信号只有约 3–4 mV，幅度比预期小。</dd></div>
           <div><dt>怎么排查</dt><dd>回查运放前端，发现两处设计问题：信号通路没有隔直，小信号增益也不够。前者会把直流分量带入后级，后者让想采集的交流干涉信号放大不足。</dd></div>
           <div><dt>修复结果</dt><dd>在原板上通过飞线补做隔直、调整小信号增益，解决了干涉波形幅度过小的问题。这个修改针对信号调理；上电后要给耦合网络留出稳定时间，是后续另一个问题。</dd></div>
-        </dl></article>
+        </dl><div class="scope-evidence"><h4>飞线前后 · 示波器实拍</h4><div class="scope-comparison"><figure><button class="image-button" data-lightbox type="button" aria-label="放大飞线前示波器照片"><img loading="lazy" width="1919" height="1080" src="./assets/scope-before.jpg" alt="飞线前，示波器峰峰值读数为 4.31 毫伏"></button><figcaption><strong>飞线前 · 4.31 mVpp</strong><span>屏幕设置：10 mV/div · 5 ms/div</span></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大飞线后示波器照片"><img loading="lazy" width="1706" height="1279" src="./assets/scope-after.jpg" alt="飞线后，示波器峰峰值读数为 52.0 毫伏"></button><figcaption><strong>飞线后 · 52.0 mVpp</strong><span>屏幕设置：20 mV/div · 2 ms/div</span></figcaption></figure></div><p class="caption-note">两图的时基和垂直档位不同，请以屏幕峰峰值读数为准，不按格数直接比较。这是台架联调中的两次读数，不作为同条件增益标定，也不代表血压测量精度。</p></div></article>
       </div>
     </div></section>
 
