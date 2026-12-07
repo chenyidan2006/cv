@@ -1,11 +1,46 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ee"><meta name="description" content="陈一丹参与的数字系统设计团队课设：基于 FPGA 的键盘输入、运算控制与数码管显示。"><title>FPGA 多功能计算器 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css?v=2"></head><body>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ee"><meta name="description" content="陈一丹的数字系统设计团队课设：从手绘 FSM / ASM、Verilog 实现到 Artix-7 仿真和下载。"><title>FPGA 多功能计算器 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css?v=2"><link rel="stylesheet" href="./fpga-detail.css?v=1"></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="wrap bar"><a class="brand" href="./index.html">陈一丹<span>YIDAN CHEN</span></a><nav aria-label="页面导航"><a href="./index.html#projects">返回作品集</a></nav></header>
-<main id="main" class="wrap"><section class="intro case-title"><p class="label">数字系统设计 · 团队课程设计</p><h1>FPGA 多功能计算器</h1><p>把矩阵键盘的按键事件转成数字输入和运算指令，再把运算结果显示在数码管上。</p></section>
-<section class="section" aria-labelledby="blocks"><div class="section-tag"><span>系统分块</span><span>RTL DATA PATH</span></div><h2 id="blocks" class="section-heading">从一次按键到显示结果</h2><div class="contrib">
-<article><h3>键盘与状态机</h3><p>矩阵键盘提供按键事件；控制状态机区分输入操作数、选择运算符与执行，并产生运算触发脉冲。</p></article>
-<article><h3>运算与数据转换</h3><p>将 BCD 输入转换成二进制操作数交给 ALU，处理结果符号与数值，再转为 BCD 供显示。</p></article>
-<article><h3>数码管扫描</h3><p>将结果逐位译码，用动态扫描驱动八位七段数码管。</p></article>
-</div></section>
-<section class="section about" aria-labelledby="verify"><div class="about-body"><h2 id="verify">验证记录</h2><div><p>工程包含 ALU 控制、符号处理、BCD 转换和数码管扫描的 testbench；Vivado 已为 Xilinx Artix-7（XC7A35T）生成 bitstream。</p><p>用 Vivado Simulator 复跑二进制转 BCD 模块，8 个测试用例均通过。数码管位选极性还需结合测试基准和实板核对。</p><p class="aside">这是团队课设，不作为个人独立项目；bitstream 的生成不等于已验证整机上板运行。</p></div></div></section>
-</main><footer class="wrap foot"><a href="./index.html">返回陈一丹的作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>
+<main id="main" class="wrap">
+<section class="intro case-title">
+<p class="label">数字系统设计 · 团队课程设计 · Artix-7 XC7A35T</p>
+<h1>FPGA 多功能计算器</h1>
+<p>我从手绘状态机和 ASM 开始，参与 Verilog 实现、Vivado 集成、仿真和上板下载，把矩阵键盘、运算和八位数码管接成一台计算器。</p>
+<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a></div>
+</section>
+
+<section class="section" id="design-notes" aria-labelledby="blocks">
+<div class="section-tag"><span>01 / 设计</span><span>FSM &amp; DATAPATH</span></div>
+<h2 id="blocks" class="section-heading">先安排每一拍，再接运算和显示</h2>
+<div class="fpga-split">
+<figure class="fpga-figure fpga-notes"><a href="./assets/fpga-fsm-asm.jpg"><img src="./assets/fpga-fsm-asm.jpg" width="1080" height="1567" alt="陈一丹手绘的 FPGA 计算器有限状态机与 ASM 流程，包含输入 A、输入 B、执行和结果显示"></a><figcaption>我画的 FSM 和 ASM 草图。<a href="./assets/fpga-fsm-asm.jpg">放大手绘设计</a></figcaption></figure>
+<div>
+<ol class="fpga-steps">
+<li><h3>键盘扫描只负责上报按键</h3><p>4×5 矩阵键盘输出键码和有效信号。控制器检测有效信号的上升沿，把一次按键当成一次事件，再判断它是数字、退格、运算符还是等号。</p></li>
+<li><h3>四个状态决定这拍该做什么</h3><p>输入 A 时把数字逐位移入 BCD 寄存器；按运算符后切到输入 B。按等号进入执行状态，<code>alu_go</code> 只高一拍；下一拍进入结果显示。再按数字可开始新一轮。</p></li>
+<li><h3>运算用二进制，显示用 BCD</h3><p>两个 BCD 操作数分别转换为二进制，ALU 负责加、减及按位逻辑，符号模块分离正负与幅值。比如 <code>3 − 5</code>，显示通路收到的是幅值 <code>2</code>，另有负号信号。</p></li>
+<li><h3>位选和段码各管一件事</h3><p>输入时显示正在编辑的操作数；运算后显示结果。段码决定这一位该亮哪些段，位选决定轮到哪一位。结果超过八位时，工程还保留了溢出标志和滚动显示逻辑。</p></li>
+</ol>
+</div></div>
+</section>
+
+<section class="section" id="verification" aria-labelledby="verify">
+<div class="section-tag"><span>02 / 验证</span><span>VIVADO SIMULATION</span></div>
+<h2 id="verify" class="section-heading">用波形核对按键、执行脉冲和符号</h2>
+<figure class="fpga-figure fpga-wave"><a href="./assets/fpga-controller-waveform.png"><img src="./assets/fpga-controller-waveform.png" loading="lazy" width="1393" height="886" alt="Vivado 控制器仿真截图，显示键码、操作数、运算触发脉冲与负号信号"></a><figcaption>控制器 testbench 的 Vivado 波形：对照 <code>key_value</code>、<code>opc_out</code>、<code>alu_go</code> 和 <code>negative</code>。<a href="./assets/fpga-controller-waveform.png">放大仿真波形</a></figcaption></figure>
+<div class="contrib fpga-verify">
+<article><h3>按键序列</h3><p>Testbench 模拟 <code>27 + 5</code> 和 <code>3 − 5</code> 等按键序列，核对结果、负号，以及等号是否只产生一个时钟周期的执行脉冲。</p></article>
+<article><h3>BCD 转换</h3><p>用 Vivado Simulator 复跑 8 个用例，全部通过。包含 <code>9 → 10</code> 的进位边界，以及 <code>99,999,999</code> 的八位上界。</p></article>
+<article><h3>位选极性</h3><p>数码管 testbench 和 RTL 对位选的有效电平假设不一致。这个差异需要结合板卡电路判断，不能把仿真里的反相简单归因于 ALU 算错。</p></article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="board">
+<div class="section-tag"><span>03 / 集成与上板</span><span>ARTIX-7 IMPLEMENTATION</span></div>
+<h2 id="board" class="section-heading">生成 bitstream 并经 JTAG 下载</h2>
+<p class="fpga-lead">在 Vivado Block Design 中连接键盘、控制器、转换器、ALU 和数码管，绑定板级引脚。工程完成综合与布局布线；Hardware Manager 日志记录了 XC7A35T 的 JTAG 下载完成和器件启动状态为 HIGH。</p>
+<dl class="fpga-stats"><div><dt>1,074</dt><dd>Slice LUT（5.16%）</dd></div><div><dt>257</dt><dd>Slice 寄存器（0.62%）</dd></div><div><dt>0 / 0</dt><dd>BRAM / DSP</dd></div></dl>
+<p class="aside">资源数来自 Vivado 实现报告。现有时序报告未设用户时钟约束；下载日志不等于板上所有操作都通过验收。</p>
+</section>
+</main><footer class="wrap foot"><a href="./index.html">返回作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>
