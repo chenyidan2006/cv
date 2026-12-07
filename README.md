@@ -1,2 +1,3 @@
-# cv
-Yidan Chen | Engineering Portfolio (public site)
+# Yidan Chen – Engineering Portfolio
+
+Public display files only.
