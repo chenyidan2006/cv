@@ -140,12 +140,12 @@
 
     <section class="challenge-section" id="challenges" aria-labelledby="challenges-title"><div class="wrap">
       <div class="chapter-title"><span class="number">05</span><div><p class="eyebrow">联调记录 / 现象、证据与处理</p><h2 id="challenges-title">我们实际遇到过的问题</h2></div></div>
-      <p class="section-lead">我负责设备与服务端通信、数据解析和 App 串接。下面三个问题分别发生在首包上传、历史采集数据解析和 App 记录关联环节。</p>
+      <p class="section-lead">我负责设备与服务端通信、数据解析和 App 串接。下面的联调记录区分了 HTTP 重试、操作系统调度、模拟前端启动和历史数据解析。</p>
       <div class="challenge-list">
-        <article><header><p class="eyebrow">01 / ESP32 → 服务端</p><h3>预热多 1 秒，首包却上传超时</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>把激光预热从 1 秒改成 2 秒后，ESP32 能建会话并通过证书校验，但第一个 4,000 字节数据块超时。</dd></div>
-          <div><dt>怎么排查</dt><dd>对照设备和接收服务日志：服务端收到了请求，但请求中止前读到的正文是 0 字节。问题发生在数据上传阶段，不是估算算法执行失败。</dd></div>
-          <div><dt>处理结果</dt><dd>恢复 1 秒预热后，复测完成了采集和上传。这是验证过的回退；2 秒配置下超时的根因未确认。</dd></div>
+        <article><header><p class="eyebrow">01 / ESP32 → 服务端</p><h3>首包超时后，HTTP 重试也连续失败</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>把激光预热从 1 秒改成 2 秒后，ESP32 能建立会话并通过证书校验，但首个 4,000 字节数据块上传超时，随后多次重试也失败。</dd></div>
+          <div><dt>怎么排查</dt><dd>对照设备和接收服务日志，服务端收到了请求头，但没读到正文。再查 ESP32 代码，发现 HTTP 传输失败后直接返回错误，没有关闭异常连接，重试仍可能沿用这条连接。</dd></div>
+          <div><dt>处理结果</dt><dd>回到 1 秒是对照排查。实际修复是在传输报错后先关闭异常连接，再返回错误，让下一次重试重新建立连接。保留 2 秒预热复测，上传恢复。修复针对的是失败后的重试，不把延长预热当作网络故障的根因。</dd></div>
         </dl></article>
         <article><header><p class="eyebrow">02 / 采集 → 算法输入</p><h3>旧帧头写着两路，固件实际只发一路</h3></header><dl>
           <div><dt>怎么发现</dt><dd>历史 STM32 帧头沿用 <code>ch=2</code>，但固件按顺序发送的是单通道 16 位采样。按双通道交织拆包，会把相邻样本误分到两路。</dd></div>
@@ -154,8 +154,17 @@
         </dl></article>
         <article><header><p class="eyebrow">03 / 服务端 → App</p><h3>设备上传成功，不等于 App 有本次记录</h3></header><dl>
           <div><dt>怎么发现</dt><dd>预热回退后上传恢复，但服务端仍提示没有有效的本次测量确认。</dd></div>
-          <div><dt>怎么排查</dt><dd>把“是否收到原始波形”和“是否关联到 App 发起的测量”分开看日志。前者成功，后者没有建立。</dd></div>
-          <div><dt>处理结果</dt><dd>该次波形只留在服务端，没有归入 App 记录。这次排查确认了失败环节，不把上传恢复写成 App 联调已通过。</dd></div>
+          <div><dt>怎么排查</dt><dd>先把原始波形接收与 App 测量确认分开看日志，确认失败的是后者。后续定位到操作系统调度中的任务饥饿：测量确认链路上的任务没能及时获得执行机会，并不是原始波形没传上来。</dd></div>
+          <div><dt>处理结果</dt><dd>这次记录只留在服务端，没有归入 App。上传链路已恢复，但记录未归属是另一个调度问题，不能靠修 HTTP 重试一起解决。</dd></div>
+        </dl></article>
+        <article><header><p class="eyebrow">04 / 模拟前端 → ADC</p><h3>上电后的首轮波形还没稳定</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>部分上电联调中，等待 1 秒后开始采集，ADC 前的信号仍有启动暂态，首次 8 秒采集未能得到可用结果。</dd></div>
+          <div><dt>怎么分析</dt><dd>隔直电容和它看到的等效电阻构成高通。电容越大，低频成分越不易被衰减，但启动暂态也可能更慢；贸然减小电容会抬高截止频率，可能改变原始脉搏波形。这不只是激光功率是否稳定的问题。</dd></div>
+          <div><dt>怎么处理</dt><dd>优先采用 2 秒准备时间，而不是先换小电容。准备时间用来等模拟前端稳定，电容取值则要兼顾波形的低频保真；不能把这两件事与网络超时混在一起。</dd></div>
+        </dl></article>
+        <article><header><p class="eyebrow">05 / 流式传输</p><h3>上传没报错，也可能跟不上采集</h3></header><dl>
+          <div><dt>怎么发现</dt><dd>一次成功测量的日志里，服务端累计收到的采样时长明显落后于实际经过时间。</dd></div>
+          <div><dt>怎么排查</dt><dd>在相同时间轴上对照服务端收到的采样时长和理想实时上传线，区分“传得慢”和“请求失败”。该次记录说明上传进度落后，但不能仅凭这条曲线断定是哪一环节限速。</dd></div>
         </dl></article>
       </div>
     </div></section>
