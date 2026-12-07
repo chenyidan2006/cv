@@ -1,1 +1,178 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ee"><title>脉迹工程细节 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css"></head><body><a class="skip" href="#main">跳到正文</a><header class="wrap bar"><a class="brand" href="./index.html">陈一丹<span>YIDAN CHEN</span></a><nav aria-label="页面导航"><a href="./index.html#projects">返回作品集</a></nav></header><main id="main" class="wrap"><section class="intro case-title"><p class="label">SMI / ENGINEERING NOTES</p><h1>脉迹工程细节</h1><p>团队光学方案与原始研究方法为基础，我主要负责把设备通信、服务端分析与移动端流程接起来。</p></section><section class="section" id="theory"><div class="section-tag"><span>从信号到显示</span><span>DATA PATH</span></div><div class="contrib"><article id="project-photos"><h3>光学采集</h3><p>原型以激光自混合干涉读取由腕部脉搏引起的微振信号，经过信号调理和数字采集后发送至后端。</p></article><article id="algorithm"><h3>信号与算法</h3><p>对照历史 MATLAB 工程整理时频特征和模型推理，验证 Python 路线与历史实现的数值一致性。</p></article><article id="app"><h3>应用与回看</h3><p>将测量会话、结果回传、波形与历史记录接入 App，让采集结果可以查看与追溯。</p></article></div></section><section class="section" id="outcome"><h2 class="section-heading">成果与验证边界</h2><p class="aside">iCAN 全国总决赛一等奖为团队成果。本页展示工程原型和开发实践，不代表临床验证或医疗用途。</p><a class="plain" href="./smi.html#poster">回到国赛海报</a></section></main><footer class="wrap foot"><a href="./index.html">返回陈一丹的作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈一丹的激光自混合干涉（SMI）血管参数测量项目：理论依据、个人工作、真实 App 界面与工程实现。">
+  <meta name="theme-color" content="#12243a">
+  <meta name="portfolio-version" content="2026-11-11-model-layers-image-zoom">
+  <title>激光自混合干涉血管参数测量｜陈一丹</title>
+  <link rel="stylesheet" href="./styles.css?v=portfolio-20261207">
+  <link rel="stylesheet" href="./photo-layout.css?v=full-photos-20261207">
+  <link rel="stylesheet" href="./app-hardware-update.css?v=20261207">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="./smi.html">← 脉迹知康 <span>/ 返回项目概览</span></a>
+    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">算法拆解</a><a href="#app">新版 App</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
+  </header>
+  <main id="content">
+    <div class="hero-shell"><section class="hero wrap" id="top">
+      <div>
+        <p class="eyebrow">SMI / 从光学研究到移动端原型</p>
+        <h1>激光自混合干涉<br>血管参数测量系统</h1>
+        <p class="intro">将桡动脉微振信号的研究方法，接入一套能采集、上传、推理、存储和回看的移动端原型。</p>
+        <p class="byline">我负责 <strong>App 全部前后端、ESP32 与服务器通信、算法重训练和优化改进</strong>。光学传感方案与原始研究方法来自老师及团队研究，我的工作重点是把它们接成可使用、可追溯的系统。</p>
+        <p class="honor-line">iCAN 全国总决赛一等奖 <span>·</span> 光电设计竞赛华北区一等奖 <span>·</span> 国创项目进行中</p>
+        <div class="links"><a class="solid" href="#work">看我的具体工作</a><a href="./smi.html#workflow">看国赛版系统流程</a></div>
+      </div>
+      <figure class="hero-photo"><img src="./assets/cv-smi-prototype.jpg" width="1100" height="516" alt="团队国赛版采集与显示双单元原型"><figcaption>团队原型 · 国赛版双单元展示</figcaption></figure>
+    </section></div>
+    <div class="wrap" id="project-photos"><a class="text-link" href="./smi.html#poster">查看国赛整版海报</a> · <a class="text-link" href="./smi.html#workflow">查看整体工作流程</a></div>
+
+    <section class="chapter wrap" id="theory" aria-labelledby="theory-title">
+      <div class="chapter-title"><span class="number">01</span><div><p class="eyebrow">研究基础 / 从光学干涉到脉搏信号</p><h2 id="theory-title">光怎样带回脉搏信息？</h2></div></div>
+      <div class="theory-grid">
+        <div class="prose">
+          <h3>反射光返回激光腔，微小运动改变干涉信号</h3>
+          <p>桡动脉搏动会引起体表微小运动，改变激光器与目标之间的外腔光程。目标反射或散射的光返回激光腔，与腔内光场发生自混合，使输出信号随之变化。这就是本项目使用的激光自混合干涉（SMI），不是 PPG 光电容积脉搏波。</p>
+          
+        </div>
+        <div class="research-method">
+          
+          <h3>先解析信号，再估计血压</h3>
+          <p>论文的一条路线先用连续小波变换（CWT）定位脉搏转折点，再由 Hilbert 变换计算相位，经相位展开重建脉搏波，最后提取特征输入 CNN。另一条路线直接从 CWT 时频图提取特征，减少完整波形重建的步骤。</p>
+          <p>本项目以此研究及学长的 RSAF / 自注意力网络工作为基础，推进采集、通信、算法调用和 App 的工程化。论文方法、后续训练路线与当前服务器模型分别说明，不将三者混写为同一套已验证算法。</p>
+        </div>
+      </div>
+      <p class="paper-source">研究背景：Zhao, Y. 等，<i>Optics Express</i> 32(24), 42213–42224 (2024)。论文原型与论文精度不等于本项目设备或验证结果。<a href="https://doi.org/10.1364/OE.534566">阅读原论文</a></p>
+      <ol class="signal-path" aria-label="测量数据链路">
+        <li><b>采下来</b><span>激光头 → ADS8688 / STM32<br>把模拟信号变成连续采样点</span></li>
+        <li><b>传上去</b><span>串口 → ESP32 → HTTP<br>组织帧、上传并保留原始文件</span></li>
+        <li><b>算出来</b><span>服务器解析 → 算法调用<br>对齐采样率，输出估计结果</span></li>
+        <li><b>存下并回看</b><span>Express / MySQL → App<br>按设备与时间查询记录、波形</span></li>
+      </ol>
+    </section>
+
+    <section class="chapter wrap" id="work" aria-labelledby="work-title">
+      <div class="chapter-title"><span class="number">02</span><div><p class="eyebrow">个人职责 / 应用开发 · 设备通信 · 算法工程</p><h2 id="work-title">我具体完成了什么</h2></div></div>
+      <div class="work-list">
+        <article><div class="work-label"><span>A / 应用层</span><h3>App 全部前后端</h3><small>uni-app · Vue 3 · Express · MySQL</small></div><div><p>2026 年 11 月完成一轮整体翻新：前端覆盖短信、邮箱与微信登录 / 绑定，账户数据同步、头像裁剪、设备管理、健康记录、睡眠与女性周期等流程；共享设备的每次测量按实际使用者归属，避免只按设备绑定关系混写数据。</p><p>后端同步扩展鉴权、账户绑定、设备与测量归属、健康数据及智能服务，并整理 H5、App、微信小程序的发布配置、隐私与法律页面。当前自动检查结果为前端发布检查 7/7、后端测试 46/46，H5 构建通过；真实设备、微信与生产环境仍需分别回归。</p></div></article>
+        <article><div class="work-label"><span>B / 通信层</span><h3>ESP32 到服务器的链路</h3><small>UART · 二进制帧 · HTTP 上传</small></div><div><p>负责 ESP32 接收 STM32 数据并上传服务器，服务端校验接收到的帧、保存原始数据与元信息，再调度算法处理。保留原始文件很重要：预测结果不对时，可以重新播放同一次采集，区分传输、解析和模型三个环节的问题。</p><p>联调中重新核对了实际固件与历史协议：当前是单通道连续采样，旧帧头的 <code>ch=2</code> 只是兼容字段，不能据此把数据拆成两路。通信速率 1,152,000 baud 也不能当成 ADC 采样率。</p></div></article>
+        <article><div class="work-label"><span>C / 算法工程</span><h3>重训练、输入修正与调用封装</h3><small>MATLAB Runtime · Python · 训练数据整理</small></div><div><p>保留服务器 MATLAB 编译模型调用路线，用 Python 连接数据解析和模型输入输出；同时整理五特征重训练路线，追踪数据来源，并采用按受试者划分的验证方式，避免同一人的不同周期混入训练与测试集合。</p><p>近期修正重点是输入语义：先按连续单通道解码，再做抗混叠降采样，使 40 kHz 数据与模型 20 kHz 的时间尺度一致。重训练路线与现役编译模型分开管理；没有用未经验证的准确率来宣称优化成功，私有源码与模型也不在展示站公开。</p></div></article>
+      </div>
+    </section>
+
+    <section class="algorithm-section" id="algorithm" aria-labelledby="algorithm-title"><div class="wrap">
+      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">MATLAB 模型审计 · 纯 Python 数值复现 · 重训练路线</p><h2 id="algorithm-title">我把原来的算法模型拆到了哪一层</h2></div></div>
+      <p class="section-lead">这不是把一个黑盒 EXE 换成另一种调用方式。我从可读 MATLAB 源码、网络图、归一化参数和已训练权重出发，复现信号处理与推理路径，并把现役路线、候选重训练和 RSAF 时频研究分开管理。</p>
+      <ol class="algorithm-flow">
+        <li><b>帧与时间轴</b><span>连续单通道 40 kHz、16 bit 原始帧在历史复现示例中先经 Kaiser FIR 抗混叠，再均匀 2 倍降到 20 kHz；8 秒得到约 160,000 点，模型取前 100,000 点，即 5 秒。</span></li>
+        <li><b>二选一的前处理路线</b><span>不是先做 CWT、再做 Hilbert。可以从 CWT 时频结果直接得到特征，也可以先恢复运动和脉搏波，再从重建波形得到特征。</span></li>
+        <li><b>汇合为同一组五特征</b><span>两条路线都输出相邻周期、I1→I2、I2→I3、I3→下一周期 I1，以及由周期换算的心率，供后续质量筛选和回归模型使用。</span></li>
+        <li><b>质量筛选</b><span>先做周期与各时间差阈值检查，再按心率范围、特征均值范围、IQR 和相对偏差逐级筛选；没有足够合格周期时明确拒测。</span></li>
+        <li><b>DBP / SBP 推理</b><span>两套模型分别执行输入归一化、Conv、BatchNorm、ReLU、Flatten、全连接、两层 Self-Attention、回归与输出反归一化，得到舒张压和收缩压估算。</span></li>
+      </ol>
+      <div class="signal-routes" aria-label="两种五特征提取路线">
+        <article><div class="route-tag">ROUTE A / DIRECT</div><h3>CWT 直接五特征路线</h3><ol><li>对干涉信号做连续小波变换（CWT）</li><li>从时频能量分布中定位周期与特征位置</li><li>直接计算时间间隔和心率，形成五特征</li></ol><p>这条路线不要求先重建完整脉搏波，目标是从 CWT 结果直接得到回归模型需要的五个数。</p></article>
+        <div class="route-join" aria-hidden="true"><span>二选一</span><i>→</i><b>同一组<br>五特征</b></div>
+        <article><div class="route-tag">ROUTE B / RECONSTRUCTION</div><h3>Hilbert 相位重建路线</h3><ol><li>用 Hilbert 变换计算干涉信号的瞬时相位</li><li>结合转折点判断与相位展开，恢复运动随时间的变化</li><li>重建脉搏波，再从波形定位特征点并计算五特征</li></ol><p>这条路线先得到更直观的运动 / 脉搏波形，再把波形压缩为与路线 A 相同含义的五个输入特征。</p></article>
+      </div>
+      <p class="route-boundary"><b>关系说明：</b>两条路线是并列的特征提取方案，不是同一条流水线里的前后步骤；它们在“五特征”处汇合，后面的质量筛选与 DBP / SBP 网络可以共用。</p>
+      <div class="algorithm-grid">
+        <article class="model-card"><p class="eyebrow">MODEL GRAPH / VERIFIED 12 LAYERS</p><h3>从 MATLAB DAG 到 NumPy 权重</h3><div class="model-stack"><span>5 features</span><i>→</i><span>Conv + BN + ReLU</span><i>→</i><span>FC</span><i>→</i><span>SA × 2</span><i>→</i><span>DBP / SBP</span></div><p>导出并校验固定的 12 层网络顺序、连接关系、卷积 / BN / FC 参数及两套 mapminmax 参数，再转换为安全加载的 NPZ；此复现实现不依赖 EXE、MATLAB Runtime、PyTorch、ONNX Runtime 或 GPU。</p></article>
+        <article class="parity-card"><p class="eyebrow">NUMERICAL PARITY / NOT CLINICAL ACCURACY</p><h3>逐层对齐，而不是只看最终数字</h3><dl><div><dt>54 组</dt><dd>历史五特征网络输入；NumPy 与 MATLAB 最大输出差约 0.000116 mmHg</dd></div><div><dt>16 份</dt><dd>8 份历史波形 + 8 份服务器样本；峰索引、最终特征一致</dd></div><div><dt>&lt; 0.001</dt><dd>波形端到端最终输出差异（mmHg）</dd></div></dl><p>这些结果只证明复现的数值路径与原实现一致，不能证明原模型本身具有相同量级的血压准确度。</p></article>
+      </div>
+      <section class="model-explainer" aria-labelledby="model-explainer-title">
+        <div class="model-explainer-heading"><p class="eyebrow">FIRST READ / 先不要看 12 层表</p><h3 id="model-explainer-title">先看懂五个数怎样变成一个血压估计</h3><p>MATLAB 图里有 12 层，但 Folding、Unfolding、Flatten 等很多层只是整理数据形状。真正改变数据内容的主干可以压缩成下面 5 步。</p></div>
+        <ol class="model-story">
+          <li><span class="story-shape">5 个数</span><div><b>① 输入五个周期特征</b><p>输入不是 5 路传感器，而是同一段单通道波形算出的 5 个统计量：周期、I1→I2、I2→I3、I3→下一周期 I1，以及心率。它们排成一列：<code>[x₁,x₂,x₃,x₄,x₅]</code>。</p></div></li>
+          <li><span class="story-shape">5 × 64</span><div><b>② 64 个卷积核分别观察这五个数</b><p>可以把 64 个卷积核想成 64 套不同的“加权评分规则”。每套规则在 5 个位置上都给出一个响应，所以得到 <strong>5 个位置 × 64 组响应 = 320 个数</strong>。这里的“64 通道”是 64 组学出来的特征，不是 64 路硬件信号。</p></div></li>
+          <li><span class="story-shape">320 → 1</span><div><b>③ 展平，再由全连接层压成一个数</b><p>Flatten 只是把 5×64 的表格首尾拼成长度 320 的向量；全连接层再做 <code>z = w₁a₁ + … + w₃₂₀a₃₂₀ + b</code>，把 320 个响应加权汇总成标量 <code>z</code>。</p></div></li>
+          <li><span class="story-shape">1 → 1 → 1</span><div><b>④ 两层 Self-Attention 没有真正“选择时间点”</b><p>注意力通常需要多个位置才能比较“该关注谁”，但这里序列长度只有 1，softmax 只能得到 <code>[1]</code>。因此 Q、K 不会影响输出；实际起作用的是 V 投影和输出投影，整体等价于对标量做两次 <code>z′ = az + b</code> 的仿射变换。8 头、4 头并不表示它看到了 8 段或 4 段波形。</p></div></li>
+          <li><span class="story-shape">1 个 mmHg</span><div><b>⑤ 反归一化得到一个血压估计</b><p>网络输出先是归一化标量，再用对应的 <code>mapminmax</code> 参数换回 mmHg。DBP 和 SBP 不是一个网络的两个出口，而是<strong>两套结构相同、权重不同的独立网络</strong>，各算一个值。</p></div></li>
+        </ol>
+        <div class="model-takeaway"><b>一句话理解</b><p>它本质上是“先用卷积 + ReLU 从 5 个手工特征中制造 320 个中间响应，再压成一个数并做标量映射”的回归模型；名称里虽然有 Self-Attention，但当前导出结构没有跨时间注意力。</p></div>
+      </section>
+      <details class="network-details">
+        <summary>进阶细节：展开完整 12 层尺寸、通道数与参数量</summary>
+        <div class="network-intro"><p><b>先看形状约定：</b>下表把单个样本写成“高 × 宽 × 通道”；序列长度另列。原始五特征被排成 <code>5 × 1 × 1</code>，也就是沿“高”方向放 5 个数，<strong>输入通道只有 1 个</strong>，不是 5 通道。DBP 与 SBP 网络结构完全相同，但权重、偏置以及输入 / 输出 <code>mapminmax</code> 参数彼此独立。</p><p><b>每套网络共 2,499 个可训练参数：</b>卷积 704 + BN 128 + 全连接 321 + 第一层注意力 897 + 第二层注意力 449。BN 另有 128 个运行统计量（均值 / 方差），不计入梯度训练参数。</p></div>
+        <div class="network-table-wrap" tabindex="0" aria-label="模型逐层结构表，可横向滚动">
+          <table class="network-table">
+            <thead><tr><th>#</th><th>MATLAB 层</th><th>输入</th><th>核心设置 / 通道</th><th>输出</th><th>可训练参数</th><th>这一层做什么</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>SequenceInput</code></td><td>5 个标量特征</td><td>InputSize = [5,1,1]；不在层内归一化</td><td>5 × 1 × 1<br>序列长 1</td><td>0</td><td>把一个周期汇总出的 5 个特征作为单步序列送入网络；外部先做独立的 <code>mapminmax</code>。</td></tr>
+              <tr><td>2</td><td><code>MaxPooling2D</code></td><td>5 × 1 × 1</td><td>池化核 1 × 1；步幅 1</td><td>5 × 1 × 1</td><td>0</td><td>1 × 1 池化不会改变数值或尺寸，当前等价于恒等层。</td></tr>
+              <tr><td>3</td><td><code>SequenceFolding</code></td><td>单步序列</td><td>序列折叠为可做二维卷积的批数据</td><td>5 × 1 × 1</td><td>0</td><td>只改变数据组织方式，不生成新特征。</td></tr>
+              <tr><td>4</td><td><code>Conv2D</code></td><td>5 × 1 × 1</td><td>卷积核 10 × 1；1 → 64 通道；stride 1；SAME 非对称填充：上 4、下 5</td><td>5 × 1 × 64</td><td>10×1×1×64 + 64<br>= <b>704</b></td><td>64 个卷积核分别混合 5 个输入特征及补零上下文。核高 10 大于输入高 5，是靠非对称填充保持输出高度 5。</td></tr>
+              <tr><td>5</td><td><code>BatchNorm</code></td><td>5 × 1 × 64</td><td>64 通道；ε = 1e−5</td><td>5 × 1 × 64</td><td>64 scale + 64 offset<br>= <b>128</b></td><td>按卷积输出通道使用训练期统计量标准化；另保存 64 个均值和 64 个方差。</td></tr>
+              <tr><td>6</td><td><code>ReLU</code></td><td>5 × 1 × 64</td><td>逐元素 max(0, x)</td><td>5 × 1 × 64</td><td>0</td><td>加入非线性，并截断负响应。</td></tr>
+              <tr><td>7</td><td><code>SequenceUnfolding</code></td><td>折叠后的特征图</td><td>恢复序列组织</td><td>5 × 1 × 64<br>序列长 1</td><td>0</td><td>与第 3 层配对，只恢复数据布局。</td></tr>
+              <tr><td>8</td><td><code>Flatten</code></td><td>5 × 1 × 64</td><td>5 × 64 展平</td><td>320 维</td><td>0</td><td>把 64 个通道在 5 个位置上的响应连成一个向量。</td></tr>
+              <tr><td>9</td><td><code>FullyConnected</code></td><td>320 维</td><td>320 → 1</td><td>1 维<br>序列长 1</td><td>320×1 + 1<br>= <b>321</b></td><td>把全部卷积特征压成一个标量表示；从这里开始，注意力层看到的特征维也只有 1。</td></tr>
+              <tr><td>10</td><td><code>SelfAttention</code></td><td>1 维，序列长 1</td><td>8 heads；Key / ValueChannels = 128；每头 16 维；Q/K/V 各 1→128，输出 128→1</td><td>1 维，序列长 1</td><td>Q/K/V 3×256 + 输出 129<br>= <b>897</b></td><td>值投影与输出投影参与计算；但只有一个位置，softmax 恒为 [1]，Q/K 无法在不同时间点间分配注意力。</td></tr>
+              <tr><td>11</td><td><code>SelfAttention</code></td><td>1 维，序列长 1</td><td>4 heads；Key / ValueChannels = 64；每头 16 维；Q/K/V 各 1→64，输出 64→1</td><td>1 维，序列长 1</td><td>Q/K/V 3×128 + 输出 65<br>= <b>449</b></td><td>与上一层相同；在单位置条件下，实际有效部分仍是标量的仿射变换，不是跨周期或跨采样点的时序注意力。</td></tr>
+              <tr><td>12</td><td><code>RegressionOutput</code></td><td>1 个归一化标量</td><td>回归损失 / 输出接口</td><td>1 个预测值</td><td>0</td><td>训练时定义回归目标；推理后还要用对应模型的输出 <code>mapminmax</code> 参数反归一化成 mmHg。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="network-notes"><article><b>为什么卷积后是 64 通道？</b><p>输入只有 1 通道，但有 64 个不同的 10×1 卷积核；每个核产生一张 5×1 特征图，因此输出为 5×1×64。</p></article><article><b>两个血压值怎么得到？</b><p>不是一个双输出网络。相同的五特征分别进入 DBP 网络和 SBP 网络，各自产生一个标量，再分别反归一化。</p></article><article><b>这算时序模型吗？</b><p>前端确实从波形周期提取时间差，但进入网络后每组特征仅有一个序列位置。当前导出的网络并未直接观察 100,000 点原始波形，也没有跨周期注意力。</p></article></div>
+      </details>
+      <div class="algorithm-routes">
+        <article><h3>历史模型的纯 Python 复现</h3><p>保留原算法行为作为可检验基线；模型缺失、非有限输出或越过工程范围时拒测，不生成“看起来正常”的兜底血压，也不写入数据库。</p></article>
+        <article><h3>五特征重训练候选</h3><p>训练脚本按受试者划分训练 / 验证 / 测试，避免同一人的周期泄漏。但现有整理数据仅 7 个受试者 ID、8 个会话 ID，尚不足以声称泛化精度。</p></article>
+        <article><h3>RSAF 时频研究</h3><p>另行研究带通、CWT、FSST、VMD、多脊线动态规划、能量锐化、TET 与 Rényi 熵；它用于时频集中度与特征设计研究，未混写成现役血压模型。</p></article>
+      </div>
+      <aside class="algorithm-finding"><b>模型审计发现</b><p>当前导出的注意力层每组五特征只形成一个时间步，因此 softmax 恒为 [1]，Q / K 不影响最终输出；有效的 V 投影与输出投影合起来只是仿射标量映射。网站不会把这一结构解释成已经学会“长程依赖”，后续应与 MLP、CNN 和树模型做受试者独立对照。</p></aside>
+    </div></section>
+
+    <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
+      <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11 新版真实页面 / 点击可看原图</p><h2 id="app-title">App 已整体翻新，不只是一组测量页面</h2></div></div>
+      <p class="section-lead">新版以“今日、健康、趋势、我的”组织完整体验，覆盖测量结果、健康记录、趋势回看、AI 个性化解读与账户设备管理。下方展示新版「我的」页面；涉及个人健康记录的截图不在此公开。</p>
+      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
+      <div class="app-engineering-notes"><article><b>四个主入口</b><p>“今日”聚合最新测量与生活解读，“健康”承载日常录入，“趋势”按时间回看估算，“我的”管理设备、账户和隐私，避免功能散落在多层菜单。</p></article><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
+      <div class="screens">
+        
+        
+        
+        <figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>4. 我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure>
+      </div>
+      
+      <p class="caption-note">App 用于原型展示与记录，不替代医生诊断。</p>
+      
+    </div></section>
+
+    <section class="chapter wrap" id="engineering" aria-labelledby="engineering-title">
+      <div class="chapter-title"><span class="number">05</span><div><p class="eyebrow">工程实现 / 输入一致性与数据追溯</p><h2 id="engineering-title">这条链路最容易出错的地方</h2></div></div>
+      <div class="sampling-strip"><div><strong>40 kHz</strong><span>单通道实际采样</span></div><div><strong>16 bit</strong><span>每点 2 字节</span></div><div><strong>1,152,000</strong><span>UART 波特率，不是采样率</span></div><div><strong>20 kHz</strong><span>模型输入的采样率</span></div></div>
+      <div class="engineering-grid"><div>
+        <h3>采样、传输、模型输入，必须分别计算</h3>
+        <p>以下以历史 8 秒采集配置做带宽计算，不等同于国赛流程图中的 10 秒组窗。连续单通道采集，每个采样点占 2 字节：</p>
+        <div class="calculation"><p><b>40,000 点/秒 × 8 秒</b><span>= 320,000 个采样点</span></p><p><b>320,000 点 × 2 字节</b><span>= 640,000 字节（不含帧头）</span></p></div>
+        <p>若 UART 使用 8N1，每字节含起始位和停止位，共占 10 bit。1,152,000 baud 对应理论上限 115,200 字节/秒；连续采样负载为 80,000 字节/秒。只算负载的理想发送时间约 5.56 秒，还要留出帧头、处理间隙与实际通信开销，不能把它当作完整测量耗时。</p>
+        <p>40 kHz 的 8 秒数据降到 20 kHz 后约为 160,000 点，时长仍是 8 秒。该历史适配路径再取前 100,000 点，才得到模型使用的 5 秒输入。<strong>降采样是改变点数，不是让 8 秒自动变成 4 秒。</strong></p>
+      </div><div class="engineering-notes">
+        <article><h3>为什么不能按 <code>ch=2</code> 拆成两路？</h3><p>帧头字段沿用了旧协议，但当前 STM32 实际只顺序发送一个通道的 16 位样本。若把相邻点误当成不同通道，时间轴和输入点数都会错。当前解析以实际固件与单通道 40 kHz 为准；旧版实现留在归档中，不混入现役解析。</p></article>
+        <article><h3>为什么必须保存原始帧？</h3><p>只保存血压结果就无法复查输入。原始二进制与元信息一起保留，便于离线重放、核对字节数和重新解析；重传去重与算法队列则用于减少重复任务和文件互相覆盖。</p></article>
+        <article><h3>数据库在这里负责什么？</h3><p><code>users</code> 保存账户，<code>user_devices</code> 保存用户与设备的绑定关系，<code>user_health_data</code> 保存测量结果。后端按鉴权身份、设备和时间查询，App 再呈现记录与聚合趋势；原始波形文件与结构化结果分开管理。</p></article>
+      </div></div>
+      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件与麦极数字博物馆</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>主仓库已保存三层 STEP 结构件、按键板与激光板 Gerber，以及 PDF / FreeCAD 工程资料。数字博物馆可交互查看合拢 / 展开状态、切换板层与区域，并沿信号链阅读各部分职责。</p><p class="hardware-boundary">3D 图和原理图用于说明工程结构；数字模型不替代电气测试、PCB 实物检查和整机联调。点击下方图片后可用“适应宽度 / 100% 原图 / ＋ / −”查看器检查细节。</p></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><b>麦极 · 硬件数字展厅</b><span>真实 STEP 工程模型 · 三层交互展示</span><strong>进入硬件博物馆 ↗</strong></a></div>
+      
+    </section>
+
+    <section class="outcome" id="outcome" aria-labelledby="outcome-title"><div class="wrap">
+      <div class="chapter-title"><span class="number">06</span><div><p class="eyebrow">结果与下一步</p><h2 id="outcome-title">有成果，也有明确的验证边界</h2></div></div>
+      <div class="outcome-grid"><div class="award-gallery"><a href="./smi.html#poster"><img loading="lazy" src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" alt="脉迹知康国赛整版海报"><span>查看国赛整版海报</span></a></div><div>
+        <h3>全国总决赛一等奖与持续工程化</h3><p>团队获第二十届 iCAN 大学生创新创业大赛全国总决赛创新赛道一等奖。此前获 2026 年 iCAN 北京赛区二等奖及第十四届全国大学生光电设计竞赛华北区赛一等奖。国赛材料见<a href="./smi.html#poster">国赛整版海报</a>。iCAN 参赛项目名称为“脉迹 SMI 无袖带连续血压监测系统”。项目另获全国大学生创新创业训练计划立项，目前仍在实施中。</p>
+        <dl class="status-list"><div><dt>已经形成</dt><dd>采集原型、ESP32 上传、服务器算法调用、数据库与 App 展示的工程链路；2026 年 11 月归档第二版结构件、Gerber 制板资料及新版 App/后端代码。</dd></div><div><dt>正在完善</dt><dd>新版 App 的多端发布与真实设备回归、第二版硬件整机联调、采集与模型输入的一致性，以及服务器部署版本同步。</dd></div><div><dt>仍需验证</dt><dd>扩大带袖带参考值的真实样本；确认模型输入与原始训练流程的一致性；独立评估泛化误差。演示兜底与占位数据不能算作算法有效结果。</dd></div></dl>
+        <p class="boundary">本项目是科研与竞赛原型，不是已经完成临床验证的医疗器械。这里展示的是我在全栈开发、设备通信和算法工程化中的具体工作，不宣称未经证实的血压精度。</p>
+      </div></div>
+      <div class="resource-links"><a href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer">麦极硬件博物馆 ↗</a></div>
+    </div></section>
+  </main>
+  <footer class="wrap"><a href="./home.html">← 返回个人首页 · 查看其他项目</a><span>内容更新于 2026.12.07</span></footer>
+  <dialog class="lightbox" aria-label="图片原图预览"><div class="lightbox-toolbar" aria-label="图片缩放工具"><button class="lightbox-close" type="button" aria-label="关闭图片预览">关闭 ×</button><button type="button" data-zoom-out aria-label="缩小图片">−</button><button type="button" data-zoom-fit>适应宽度</button><button type="button" data-zoom-original>100% 原图</button><button type="button" data-zoom-in aria-label="放大图片">＋</button><output class="lightbox-zoom" aria-live="polite">100%</output></div><div class="lightbox-stage"><img alt="" draggable="false"></div><p class="lightbox-caption"></p></dialog>
+  <script src="./script.js"></script>
+</body>
+</html>
