@@ -53,3 +53,53 @@ body.folio-editorial{--canvas:var(--folio-paper);--stroke:var(--folio-line);--te
 .folio-editorial .scroll-table{max-width:100%;overflow-x:auto}
 @media(max-width:720px){.folio-editorial header.nav{flex-wrap:wrap}.folio-editorial header.nav nav{flex-wrap:wrap}.folio-editorial main.shell>.about{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html:has(body.folio-editorial){scroll-behavior:auto!important}}
+/* Component references: peek drawer, accordion, user-controlled photo strip and lightbox. */
+html:has(.folio-drawer[open],.folio-lightbox-v2[open]){overflow:hidden;overscroll-behavior:none}
+.folio-editorial [hidden]{display:none!important}
+.folio-peek{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #afc9ba;border-radius:999px;color:#1b513f;background:#edf4e7;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}
+.folio-peek:hover{background:#d6e9cd}
+.folio-spotlit{position:relative;isolation:isolate}
+.folio-spotlit::after{content:"";pointer-events:none;position:absolute;z-index:1;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--spot-x,50%) var(--spot-y,50%),#c9ef8e3d,transparent 76%)}
+@media(prefers-reduced-motion:reduce){.folio-spotlit::after{display:none}}
+.home-light .folio-accordions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.home-light .coursework .folio-accordion{padding:0;border:1px solid #d7e2d3;overflow:hidden}
+.folio-accordion summary{list-style:none;min-height:64px;display:grid;grid-template-columns:minmax(125px,.27fr) minmax(0,1fr) auto;align-items:center;gap:15px;padding:10px 19px;color:#183f32;cursor:pointer}
+.folio-accordion summary::-webkit-details-marker{display:none}
+.folio-accordion summary:focus-visible{outline-offset:-4px}
+.folio-accordion-label{color:#41604e;font:12px/1.5 var(--folio-mono)}
+.folio-accordion summary strong{font-size:17px}
+.folio-accordion-icon{width:26px;height:26px;background:#eaf1e7;border-radius:50%;display:grid;place-items:center}
+.folio-accordion-icon::before{content:"+"}.folio-accordion[open] .folio-accordion-icon::before{content:"−"}
+.folio-accordion[open] summary{background:#eaf1e5}
+.folio-accordion-body{padding:16px 20px 20px;display:flow-root}
+.folio-accordion-body .course-card-media{float:right;width:min(42%,320px);margin:0 0 8px 16px}
+.folio-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,420px);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;padding:0;border:0;border-left:1px solid #c5d4c8;background:#fafbf6;color:#172e23;box-shadow:-12px 0 55px #102c223d}
+.folio-drawer::backdrop{background:#10281f70}
+.folio-drawer-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 19px;border-bottom:1px solid #d6e4d5;background:#fafbf6;color:#2e5845}
+.folio-drawer-head>span{font:700 11px/1.5 var(--folio-mono);letter-spacing:.07em}
+.folio-drawer figure{margin:0;background:#e9efe7;overflow:hidden;border-bottom:1px solid #d0ddcf}
+.folio-drawer figure img{display:block;width:100%;height:215px;object-fit:contain}
+.folio-drawer-body{padding:22px 20px 30px}
+.folio-drawer-body h2{font-size:clamp(23px,5.5vw,32px);line-height:1.2;margin:8px 0 14px}
+.folio-drawer-sub{color:#316349;font-size:13px;margin:0}
+.folio-drawer-desc{color:#3d5547;margin:0 0 14px}
+.folio-tech{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.folio-tech li{padding:3px 9px;background:#e7efe2;border-radius:99px;font-size:12px;color:#254d37}
+.folio-drawer-actions{display:flex;flex-wrap:wrap;gap:8px}
+.folio-ui-button,.folio-carousel-controls button,.folio-gallery-tools button{color:#204b37;border:1px solid #b8cebd;background:#eef4ea;text-decoration:none;border-radius:999px;padding:8px 13px;min-height:42px;font:650 13px/1.4 inherit;font-family:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.folio-ui-button:hover,.folio-carousel-controls button:hover,.folio-gallery-tools button:hover{background:#dfeeda}
+.folio-ui-button.solid{background:#224c3b;color:white;border-color:#224c3b}
+.folio-ui-button.solid:hover{background:#153b2d}
+.folio-copy-value{display:block;margin-top:10px;width:100%;border:1px solid #a7c3af;padding:8px;background:white;color:#173629}
+.folio-toast{position:fixed;z-index:3;right:16px;bottom:16px;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:10px;padding:7px 10px 7px 13px;border:1px solid #79a98a;border-radius:10px;background:#f4fbf0;color:#20452f;box-shadow:0 8px 20px #243a272e;font-size:13px}
+.folio-toast button{border:0;background:transparent;color:#183f32;font-size:20px;min-width:36px;min-height:36px;cursor:pointer}
+.folio-editorial #board-demo .folio-carousel-track{position:relative;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:83%;gap:12px;margin:8px 0 4px;padding:4px 2px 10px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-color:#a0b6a6 transparent}
+.folio-carousel-track>.fpga-figure{scroll-snap-align:start;scroll-margin-inline:2px}
+.folio-carousel-controls,.folio-gallery-tools{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px}
+.folio-carousel-controls output,.folio-gallery-tools output{font:13px var(--folio-mono);color:#315444}
+.folio-carousel-controls button,.folio-gallery-tools button{min-width:44px;font-size:17px}
+.folio-carousel-controls button:disabled,.folio-gallery-tools button:disabled{opacity:.4;cursor:default}
+.folio-lightbox-v2 .folio-lightbox-img{max-height:calc(94dvh - 114px)}
+.folio-gallery-tools a{font-size:13px;color:#214d38}
+@media(max-width:650px){.folio-drawer{inset:auto 0 0;margin:0;width:100%;height:91dvh;border-radius:18px 18px 0 0;border-left:0;border-top:1px solid #c5d4c8}.folio-drawer figure img{height:clamp(128px,40vw,197px)}.folio-accordion summary{padding:10px 13px;grid-template-columns:minmax(0,1fr) auto;gap:3px 9px}.folio-accordion-label{grid-column:1}.folio-accordion summary strong{grid-row:2}.folio-accordion-icon{grid-column:2;grid-row:1/span 2}.folio-accordion-body .course-card-media{float:none;width:100%;margin:0 0 10px}.folio-editorial #board-demo .folio-carousel-track{grid-auto-columns:86%}}
+
