@@ -1,0 +1,36 @@
+/* Use the available reading column, not the full viewport, to size evidence cards. */
+.road-editorial .folio-rail-main{container:road-content / inline-size}
+.road-editorial .folio-rail-main>.about{display:block;padding-block:clamp(24px,3vw,38px)}
+.road-editorial .folio-rail-main>.about>h2{max-width:none;margin:0 0 16px}
+.road-editorial .road-photos{padding-block:26px 34px}
+.road-editorial .road-panels{display:grid;gap:14px}
+.road-editorial .road-panel,.road-editorial .road-step-grid>li{
+  min-width:0;padding:clamp(14px,2vw,24px);border:1px solid #d4dfd3;border-radius:14px;
+  background:#fbfcf8;color:var(--muted);overflow-wrap:anywhere;
+}
+.road-editorial .road-panel h3{margin:0 0 9px;line-height:1.4;color:var(--ink);font-size:clamp(16px,1.65vw,21px)}
+.road-editorial .road-panel p{margin:0 0 10px;max-width:none}
+.road-editorial .road-panel p:last-child{margin-bottom:0}
+.road-editorial .road-panel .road-panel-label{color:#37654b;font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 6px}
+.road-editorial .road-panel-split{display:grid;gap:14px;align-items:start}
+.road-editorial .road-panel .road-fit{margin:0;gap:7px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.road-editorial .road-panel .road-fit .road-shot a{background:#fff}
+.road-editorial .road-panel .road-fit .road-shot img{max-height:none}
+.road-editorial .road-panel .road-fit .road-shot:only-child{width:100%;max-width:100%}
+.road-editorial .road-panel .road-fit .road-shot figcaption{padding:7px 9px;font-size:12px;line-height:1.5}
+.road-editorial .road-panel-unet .road-fit .road-shot{max-width:190px;justify-self:center}
+.road-editorial .road-panel-model .road-fit .road-shot{max-width:248px;justify-self:center}
+.road-editorial .road-panel-yolo .road-shot:first-child{grid-column:1/-1}
+.road-editorial .road-step-grid{margin:0;display:grid;gap:10px;list-style:none;padding:0;counter-reset:roadstep}
+.road-editorial .road-step-grid>li{counter-increment:roadstep}
+.road-editorial .road-step-grid>li::before{content:counter(roadstep,decimal-leading-zero);display:block;color:#37654b;font:700 12px/1.6 var(--folio-mono);margin-bottom:4px}
+.road-editorial .road-step-grid>li>b{font-size:16px}
+@container road-content (min-width:600px){
+ .road-editorial .road-panel-split{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(16px,2vw,28px)}
+ .road-editorial .road-panel-unet{grid-template-columns:minmax(0,1fr) minmax(155px,205px)}
+ .road-editorial .road-panel-flow{align-items:center}
+ .road-editorial .road-panels-pair,.road-editorial .road-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.road-editorial .road-panel-unet .road-fit .road-shot:only-child{max-width:185px}
+.road-editorial .road-panel-model .road-fit .road-shot:only-child{max-width:248px}
