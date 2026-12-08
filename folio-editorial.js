@@ -29,12 +29,16 @@
      queued=false;
      const max=storage.scrollHeight-innerHeight;
      bar.style.transform='scaleX('+(max>0 ? Math.max(0,Math.min(1,scrollY/max)) : 0)+')';
-     let current;
-     for(const [link,target] of links){if(target.getBoundingClientRect().top<=Math.min(128,innerHeight*.3))current=link;}
+     let current,best=-Infinity;
+     for(const [link,target] of links){
+       const top=target.getBoundingClientRect().top;
+       if(top>Math.min(128,innerHeight*.3))continue;
+       if(top>best+2 || (Math.abs(top-best)<=2 && link.hash===location.hash)){best=top;current=link;}
+     }
      links.forEach(([link])=>link===current?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
    }
    const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
-   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('load',schedule,{once:true});schedule();
+   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('load',schedule,{once:true});addEventListener('hashchange',schedule);schedule();
  }
  if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
  const ease='cubic-bezier(.2,.7,.2,1)';
