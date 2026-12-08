@@ -8,7 +8,7 @@
 <p class="label">数字系统设计 · 团队课程设计 · Artix-7 XC7A35T</p>
 <h1>FPGA 多功能计算器</h1>
 <p>我从手绘状态机和 ASM 开始，参与 Verilog 实现、Vivado 集成、仿真和上板下载，把矩阵键盘、运算和八位数码管接成一台计算器。</p>
-<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#vivado-evidence">查看 Vivado 顶层连线 ↗</a></div>
+<div class="fpga-jump"><a class="button" href="#design-notes">查看手绘设计</a><a class="plain" href="#verify">查看仿真和下载记录 ↗</a><a class="plain" href="#board-photo">看上板实拍 ↗</a><a class="plain" href="#vivado-evidence">查看 Vivado 顶层连线 ↗</a></div>
 </section>
 
 <nav class="case-toc" aria-label="本页目录"><div><strong>本页目录</strong><ol><li><a href="#design-notes"><span aria-hidden="true">01</span>手绘与模块设计</a></li><li><a href="#verification"><span aria-hidden="true">02</span>仿真与上板</a></li><li><a href="#vivado-evidence"><span aria-hidden="true">03</span>Vivado 原图</a></li></ol></div></nav>
@@ -42,11 +42,12 @@
 <div class="section-tag"><span>03 / 集成与上板</span><span>ARTIX-7 IMPLEMENTATION</span></div>
 <h2 id="board" class="section-heading">生成 bitstream 并经 JTAG 下载</h2>
 <p class="fpga-lead">在 Vivado Block Design 中连接键盘、控制器、转换器、ALU 和数码管，绑定板级引脚。工程完成综合与布局布线；Hardware Manager 日志记录了 XC7A35T 的 JTAG 下载完成和器件启动状态为 HIGH。</p>
+<figure class="fpga-figure" id="board-photo"><a href="./assets/fpga-board-photo.jpg" aria-label="查看 FPGA 实验箱大图"><img src="./assets/fpga-board-photo.jpg" loading="lazy" width="1707" height="1280" alt="Artix-7 FPGA 实验箱实拍，左上八位数码管点亮，右下是矩阵键盘"></a><figcaption><strong>FPGA 实验箱实拍</strong><br>左上是八位数码管，中央是 Artix-7 核心板，右下是矩阵键盘。 <a href="./assets/fpga-board-photo.jpg">查看实拍大图</a></figcaption></figure>
 <dl class="fpga-stats"><div><dt>1,074</dt><dd>Slice LUT（5.16%）</dd></div><div><dt>257</dt><dd>Slice 寄存器（0.62%）</dd></div><div><dt>0 / 0</dt><dd>BRAM / DSP</dd></div></dl>
 <p class="aside">资源数来自 Vivado 实现报告。现有时序报告未设用户时钟约束；下载日志不等于板上所有操作都通过验收。</p>
 </section>
 <section class="section" id="vivado-evidence" aria-labelledby="evidence-title">
 <div class="section-tag"><span>04 / 工程图</span><span>VIVADO EVIDENCE</span></div>
 <h2 id="evidence-title" class="section-heading">Vivado：模块连线与 I/O 规划</h2>
-<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-block.svg"><img src="./assets/fpga-vivado-block.svg" loading="lazy" alt="Vivado Block Design 直接导出的计算器顶层连线"></a><figcaption><strong>顶层连线原图</strong><br>从矩阵键盘、控制器、两路 BCD 转换到 ALU、结果和数码管。 <a href="./assets/fpga-vivado-block.svg">放大查看</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-package.png"><img src="./assets/fpga-vivado-package.png" loading="lazy" alt="Vivado I/O Planning 中的 XC7A35T 封装引脚与 I/O Bank"></a><figcaption><strong>Package：封装引脚视图</strong><br>查看 FPGA 封装上的引脚位置与 I/O Bank 分区。下方是 I/O Ports 面板，截图未展开各信号的引脚对应表。 <a href="./assets/fpga-vivado-package.png">查看原截图</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-device.png"><img src="./assets/fpga-vivado-device.png" loading="lazy" alt="Vivado Device 视图中的器件资源与时钟区域"></a><figcaption><strong>Device：芯片资源视图</strong><br>查看芯片内部资源和时钟区域。截图时后台还在运行布线，这不是最终布线结果。 <a href="./assets/fpga-vivado-device.png">查看原截图</a></figcaption></figure></div></section>
+<div class="fpga-gallery"><figure class="fpga-figure"><a href="./assets/fpga-vivado-top-level.png" aria-label="查看顶层连线原图"><img src="./assets/fpga-vivado-top-level.png" loading="lazy" width="1494" height="724" alt="Vivado 计算器顶层连线截图，展示矩阵键盘、控制器、两路 BCD 转二进制、ALU、符号处理、结果转 BCD 和数码管模块"></a><figcaption><strong>Vivado 顶层连线</strong><br>键盘给出键码，控制器组织运算；两路操作数从 BCD 转成二进制送入 ALU，结果经符号处理和 BCD 转换后送到八位数码管。 <a href="./assets/fpga-vivado-top-level.png">查看原图</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-package.png"><img src="./assets/fpga-vivado-package.png" loading="lazy" alt="Vivado I/O Planning 中的 XC7A35T 封装引脚与 I/O Bank"></a><figcaption><strong>Package：封装引脚视图</strong><br>查看 FPGA 封装上的引脚位置与 I/O Bank 分区。下方是 I/O Ports 面板，截图未展开各信号的引脚对应表。 <a href="./assets/fpga-vivado-package.png">查看原截图</a></figcaption></figure><figure class="fpga-figure"><a href="./assets/fpga-vivado-device.png"><img src="./assets/fpga-vivado-device.png" loading="lazy" alt="Vivado Device 视图中的器件资源与时钟区域"></a><figcaption><strong>Device：芯片资源视图</strong><br>查看芯片内部资源和时钟区域。截图时后台还在运行布线，这不是最终布线结果。 <a href="./assets/fpga-vivado-device.png">查看原截图</a></figcaption></figure></div></section>
 </main><footer class="wrap foot"><a href="./index.html">返回作品集</a><a href="https://github.com/chenyidan2006">GitHub</a></footer></body></html>
