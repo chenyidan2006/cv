@@ -13,12 +13,12 @@
   <link rel="stylesheet" href="./smi-case-study.css?v=20261207a">
   <link rel="stylesheet" href="./evidence-gallery.css?v=1">
 <link rel="stylesheet" href="./portfolio-light.css?v=1">
-<link rel="stylesheet" href="./folio-editorial.css?v=2"><script defer src="./folio-editorial.js?v=2"></script>
+<link rel="stylesheet" href="./folio-editorial.css?v=3"><script defer src="./folio-editorial.js?v=3"></script>
 </head><body class="project-light smi-technical folio-editorial">
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="./smi.html">← 脉迹知康 <span>/ 返回项目概览</span></a>
-    <nav aria-label="项目目录"><a href="#theory">理论与链路</a><a href="#work">我的工作</a><a href="#algorithm">Beat-SA 算法</a><a href="#app">新版 App</a><a href="#challenges">问题与排查</a><a href="#engineering">工程细节</a><a href="#outcome">成果与边界</a></nav>
+    <nav aria-label="项目导航"><a href="#page-toc">本页目录 ↓</a></nav>
   </header>
   <main id="content">
     <div class="hero-shell"><section class="hero wrap" id="top">
@@ -34,7 +34,8 @@
     </section></div>
 
 
-    <nav class="case-toc wrap" aria-label="本页目录"><div><strong>本页目录</strong><ol><li><a href="#theory"><span aria-hidden="true">01</span>光学原理</a></li><li><a href="#work"><span aria-hidden="true">02</span>我的工作</a></li><li><a href="#algorithm"><span aria-hidden="true">03</span>Beat-SA 算法</a></li><li><a href="#app"><span aria-hidden="true">04</span>App 界面</a></li><li><a href="#challenges"><span aria-hidden="true">05</span>排障记录</a></li><li><a href="#engineering"><span aria-hidden="true">06</span>采样与硬件</a></li><li><a href="#outcome"><span aria-hidden="true">07</span>获奖与验证</a></li></ol></div></nav>
+    <div class="folio-rail-layout folio-rail-technical"><nav class="case-toc folio-side-toc" id="page-toc" aria-label="本页目录"><strong>本页目录</strong><button class="folio-toc-toggle" type="button" aria-controls="page-toc-list" aria-expanded="true" hidden>本页目录 <span aria-hidden="true">▾</span></button><ol id="page-toc-list"><li><a href="#theory"><span aria-hidden="true">01</span>光学原理</a></li><li><a href="#work"><span aria-hidden="true">02</span>我的工作</a></li><li><a href="#algorithm"><span aria-hidden="true">03</span>Beat-SA 算法</a></li><li><a href="#app"><span aria-hidden="true">04</span>App 界面</a></li><li><a href="#challenges"><span aria-hidden="true">05</span>排障记录</a></li><li><a href="#engineering"><span aria-hidden="true">06</span>采样与硬件</a></li><li><a href="#outcome"><span aria-hidden="true">07</span>获奖与验证</a></li></ol></nav><div class="folio-rail-main">
+
 <section class="chapter wrap" id="theory" aria-labelledby="theory-title">
       <div class="chapter-title"><span class="number">01</span><div><p class="eyebrow">光学原理</p><h2 id="theory-title">从干涉信号提取脉搏信息</h2></div></div>
       <div class="theory-grid">
@@ -94,7 +95,7 @@
     <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
       <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11</p><h2 id="app-title">App：测量、记录与回看</h2></div></div>
       <p class="section-lead">「今日」「健康」「趋势」使用演示数据；「我的」保留原截图。</p>
-      <div class="app-gallery" aria-label="四个 App 界面"><figure><button class="image-button" data-lightbox type="button" aria-label="放大今日页"><img src="./assets/app-demo-today.png" loading="lazy" width="672" height="1408" alt="微光 App 今日页：测量入口与最近估算"></button><figcaption><h3>今日</h3><p>从首页发起测量，查看最近一次估算和生活解读入口。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大健康页"><img src="./assets/app-demo-health.png" loading="lazy" width="672" height="1408" alt="微光 App 健康页：每日目标和日常录入"></button><figcaption><h3>健康</h3><p>集中查看每日目标、感受和生活记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大趋势页"><img src="./assets/app-demo-trend.png" loading="lazy" width="672" height="1408" alt="微光 App 趋势页：日周月年与心率、血压切换"></button><figcaption><h3>趋势</h3><p>按日、周、月、年切换，回看存储记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure></div><div class="app-gallery-notes">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
+      <div class="app-gallery" aria-label="四个 App 界面"><figure><button class="image-button" data-lightbox type="button" aria-label="放大今日页"><img src="./assets/app-demo-today.png" loading="lazy" width="672" height="1408" alt="微光 App 今日页：测量入口与最近估算"></button><figcaption><h3>今日</h3><p>从首页发起测量，查看最近一次估算和生活解读入口。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大健康页"><img src="./assets/app-demo-health.png" loading="lazy" width="672" height="1408" alt="微光 App 健康页：每日目标和日常录入"></button><figcaption><h3>健康</h3><p>集中查看每日目标、感受和生活记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大趋势页"><img src="./assets/app-demo-trend.png" loading="lazy" width="672" height="1408" alt="微光 App 趋势页：日周月年与心率、血压切换"></button><figcaption><h3>趋势</h3><p>按日、周、月、年切换，回看存储记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img width="1114" height="4096" data-folio-size loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure></div><div class="app-gallery-notes">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
       <div class="app-engineering-notes"><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
       </div></div>
       
@@ -152,7 +153,7 @@
         <article><h3>为什么必须保存原始帧？</h3><p>只保存血压结果就无法复查输入。原始二进制与元信息一起保留，便于离线重放、核对字节数和重新解析；重传去重与算法队列则用于减少重复任务和文件互相覆盖。</p></article>
         <article><h3>数据库在这里负责什么？</h3><p><code>users</code> 保存账户，<code>user_devices</code> 保存用户与设备的绑定关系，<code>user_health_data</code> 保存测量结果。后端按鉴权身份、设备和时间查询，App 再呈现记录与聚合趋势；原始波形文件与结构化结果分开管理。</p></article>
       </div></div>
-      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>已归档三层 STEP 模型、按键板和激光板 Gerber，以及 PDF / FreeCAD 工程资料。</p><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><strong>查看三层硬件模型 ↗</strong></a></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div></div>
+      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>已归档三层 STEP 模型、按键板和激光板 Gerber，以及 PDF / FreeCAD 工程资料。</p><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><strong>查看三层硬件模型 ↗</strong></a></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img width="1876" height="1246" data-folio-size loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div></div>
       
     </section>
 
@@ -165,7 +166,8 @@
       </div></div>
       
     </div></section>
-  </main>
+  </div></div>
+</main>
   <footer class="wrap"><a href="./home.html">← 返回作品集</a><span>内容更新于 2026.12.07</span></footer>
   <dialog class="lightbox" aria-label="图片原图预览"><div class="lightbox-toolbar" aria-label="图片缩放工具"><button class="lightbox-close" type="button" aria-label="关闭图片预览">关闭 ×</button><button type="button" data-zoom-out aria-label="缩小图片">−</button><button type="button" data-zoom-fit>适应宽度</button><button type="button" data-zoom-original>100% 原图</button><button type="button" data-zoom-in aria-label="放大图片">＋</button><output class="lightbox-zoom" aria-live="polite">100%</output></div><div class="lightbox-stage"><img alt="" draggable="false"></div><p class="lightbox-caption"></p></dialog>
   <script src="./script.js"></script>

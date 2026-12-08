@@ -10,10 +10,19 @@
        {duration:440,easing:'cubic-bezier(.2,.7,.2,1)'}
      );
    }), {threshold:0.08});
-   document.querySelectorAll('.folio-cover-copy,.folio-index,.feature,.visual-card,.course-card,.chapter-title,.case-toc + section > :is(h2,.section-tag)').forEach(el => observer.observe(el));
+   document.querySelectorAll('.folio-cover-copy,.folio-index,.feature,.visual-card,.course-card,.chapter-title,.folio-rail-main > section > :is(h2,.section-tag)').forEach(el => observer.observe(el));
  }
  const links=[...document.querySelectorAll('.case-toc a[href^="#"]')].map(link=>[link,document.getElementById(link.hash.slice(1))]).filter(pair=>pair[1]);
- if (document.body.classList.contains('project-light')) {
+ const toc=document.querySelector('.folio-side-toc');
+ if(toc){
+   const button=toc.querySelector('.folio-toc-toggle'), narrow=matchMedia('(max-width:959px)');
+   const folded=value=>{toc.dataset.collapsed=String(value);button.setAttribute('aria-expanded',String(!value));};
+   const reset=()=>{button.hidden=!narrow.matches;folded(narrow.matches);};
+   reset();narrow.addEventListener('change',reset);
+   button.addEventListener('click',()=>folded(toc.dataset.collapsed!=='true'));
+   toc.addEventListener('click',e=>{if(narrow.matches&&e.target.closest('a[href^="#"]'))folded(true);});
+ }
+ if (toc || document.body.classList.contains('project-light')) {
    const bar=document.createElement('div');bar.className='folio-meter';bar.setAttribute('aria-hidden','true');document.body.append(bar);
    let queued=false;
    function update(){
@@ -21,7 +30,7 @@
      const max=storage.scrollHeight-innerHeight;
      bar.style.transform='scaleX('+(max>0 ? Math.max(0,Math.min(1,scrollY/max)) : 0)+')';
      let current;
-     for(const [link,target] of links){if(target.getBoundingClientRect().top<=Math.min(235,innerHeight*.35))current=link;}
+     for(const [link,target] of links){if(target.getBoundingClientRect().top<=Math.min(128,innerHeight*.3))current=link;}
      links.forEach(([link])=>link===current?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
    }
    const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};

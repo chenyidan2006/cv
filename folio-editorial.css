@@ -103,3 +103,66 @@ html:has(.folio-drawer[open],.folio-lightbox-v2[open]){overflow:hidden;overscrol
 .folio-gallery-tools a{font-size:13px;color:#214d38}
 @media(max-width:650px){.folio-drawer{inset:auto 0 0;margin:0;width:100%;height:91dvh;border-radius:18px 18px 0 0;border-left:0;border-top:1px solid #c5d4c8}.folio-drawer figure img{height:clamp(128px,40vw,197px)}.folio-accordion summary{padding:10px 13px;grid-template-columns:minmax(0,1fr) auto;gap:3px 9px}.folio-accordion-label{grid-column:1}.folio-accordion summary strong{grid-row:2}.folio-accordion-icon{grid-column:2;grid-row:1/span 2}.folio-accordion-body .course-card-media{float:none;width:100%;margin:0 0 10px}.folio-editorial #board-demo .folio-carousel-track{grid-auto-columns:86%}}
 
+/* Side rail: stable in document flow and collapsed on narrow screens. */
+.folio-rail-layout{min-width:0}
+.folio-rail-main{min-width:0}
+.home-light .folio-rail-layout{margin-top:clamp(16px,3vw,44px)}
+.home-light .folio-cover{margin-top:0}
+.home-light .folio-cover-art{align-content:center;justify-items:center}
+.home-light .folio-cover-art .folio-index-title{margin:0;text-align:center}
+.home-light .folio-cover-art svg{display:block;max-width:350px}
+.folio-side-toc.case-toc{position:static;margin:0 0 18px;padding:12px 14px;border:1px solid #d4e0d3;background:#fcfcf8;border-radius:14px;box-shadow:none}
+.folio-editorial .folio-side-toc a[aria-current=location]{color:#173d2e;background:#e5efd5;font-weight:750}
+.folio-side-toc.case-toc ol{gap:4px 10px}
+.folio-side-toc.case-toc strong{padding:0 4px}
+.folio-toc-toggle{width:100%;border:0;background:none;color:#215545;display:flex;align-items:center;justify-content:space-between;padding:3px 2px;min-height:38px;font:inherit;font-weight:750;cursor:pointer;text-align:left}
+.folio-side-toc:has(.folio-toc-toggle:not([hidden]))>strong{display:none}
+.folio-side-toc[data-collapsed=false] .folio-toc-toggle span{transform:rotate(180deg)}
+.folio-editorial.project-light:has(.folio-side-toc) :is(section,article,h2,h3,figure)[id]{scroll-margin-top:22px}
+.folio-editorial.smi-technical:has(.folio-side-toc) :is(section,article,h2,h3,figure)[id],.smi-technical #page-toc{scroll-margin-top:84px}
+.folio-editorial .folio-rail-main>.about{padding-block:clamp(28px,4.5vw,60px)}
+.folio-editorial .folio-rail-main>.about>div{min-width:0}
+.folio-editorial .folio-rail-main>.about p{max-width:68ch}
+@media(max-width:959px){.folio-side-toc[data-collapsed=true] ol{display:none}.folio-side-toc[data-collapsed=true]{padding-block:3px}.folio-side-toc.case-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-editorial .folio-rail-main>.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.home-light .folio-cover-art{padding:8px 20px 14px}.home-light .folio-cover-art svg{max-height:72px;margin-bottom:4px}}
+@media(min-width:960px){
+ .folio-rail-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(163px,15vw,196px);column-gap:clamp(18px,2.5vw,34px);align-items:start}
+ .folio-rail-main{grid-column:1;grid-row:1}
+ .folio-side-toc.case-toc{grid-column:2;grid-row:1;position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto;padding:11px 9px;z-index:4}
+ .folio-side-toc.case-toc ol{display:grid;grid-template-columns:minmax(0,1fr)}
+ .folio-side-toc.case-toc a{padding:8px 7px;min-height:38px}
+ .smi-technical .folio-rail-layout{width:min(100% - 64px,1310px);margin-inline:auto}
+ .smi-technical .folio-side-toc.case-toc{top:85px;max-height:calc(100dvh - 105px)}
+ .smi-technical .folio-rail-main>.wrap{width:100%;max-width:none}
+ .smi-technical .folio-rail-main :is(.app-section,.challenge-section,.outcome)>.wrap{width:auto;max-width:none;margin-inline:clamp(10px,2vw,22px)}
+}
+@media(max-width:959px){.smi-technical .folio-side-toc{margin-inline:clamp(14px,4vw,32px)}}
+
+@media(min-width:960px){.home-light .folio-cover{container-type:inline-size;grid-template-columns:minmax(0,1.62fr) minmax(0,.85fr)}.home-light .folio-cover-copy{padding:clamp(28px,3.7vw,54px)}.home-light .folio-cover h1{font-size:clamp(37px,5.7cqw,64px)}}
+/* Bento selects the visual hierarchy; each tile reads image -> summary -> action. */
+.folio-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;margin-top:clamp(23px,3vw,42px)}
+.home-light .folio-bento>.section{min-width:0;margin:0;padding:0;border:0;display:flex;flex-direction:column}
+.home-light .folio-bento .section-tag{margin:0 0 9px;padding-inline:1px;font-size:11px;gap:8px}
+.home-light .folio-bento .feature{display:flex;flex-direction:column;align-items:stretch;flex:1}
+.home-light .folio-bento .hero-media{border:0;border-bottom:1px solid var(--stroke);align-items:center}
+.home-light .folio-bento .hero-media img{height:auto;aspect-ratio:1.73;object-fit:contain;max-height:none;padding:12px 12px 38px}
+.home-light .folio-bento .feature-text{padding:clamp(17px,3vw,35px);flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.home-light .folio-bento .feature-text .actions{margin-top:auto;padding-top:15px}
+.home-light .folio-bento .feature h2{font-size:clamp(30px,4vw,56px)}
+.home-light .folio-bento .visual-card-media img{height:auto;aspect-ratio:2.28;object-fit:cover}
+.home-light .folio-bento .visual-card-copy{padding:clamp(14px,1.9vw,23px)}
+.home-light .folio-bento .visual-card-copy h2{font-size:clamp(21px,2.2vw,31px)}
+.home-light .folio-bento .visual-card-copy .plain{padding-top:7px}
+.home-light .folio-bento #fpga .visual-card-media img{object-fit:contain;background:#273d35}
+@media(min-width:1050px){
+ .folio-bento{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto}
+ .home-light .folio-bento>.featured{grid-column:1;grid-row:1/span 2}
+ .home-light .folio-bento>#fpga{grid-column:2;grid-row:1}
+ .home-light .folio-bento>#road{grid-column:2;grid-row:2}
+ .home-light .folio-bento .hero-media{flex:1;min-height:clamp(270px,27vw,410px)}
+ .home-light .folio-bento .hero-media img{max-height:100%}
+ .home-light .folio-bento .feature-text{flex:0 0 auto}
+}
+@media(max-width:1049px){.home-light .folio-bento .hero-media img{aspect-ratio:auto}}
+
+:where(.folio-editorial img[data-folio-size]){max-width:100%;height:auto}
