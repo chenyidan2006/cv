@@ -166,3 +166,7 @@ html:has(.folio-drawer[open],.folio-lightbox-v2[open]){overflow:hidden;overscrol
 @media(max-width:1049px){.home-light .folio-bento .hero-media img{aspect-ratio:auto}}
 
 :where(.folio-editorial img[data-folio-size]){max-width:100%;height:auto}
+/* Cover photos, titles and actions all link straight to the case study. */
+.home-light .folio-feature-image-link{display:block;width:100%}
+.home-light .folio-bento h2>a{color:inherit;text-underline-offset:.14em}
+.home-light .folio-bento h2>a:hover{text-decoration:underline}

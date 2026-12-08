@@ -84,45 +84,6 @@
    if(typeof ResizeObserver==='function')new ResizeObserver(sync).observe(track);
    controls.hidden=false;sync();
  });
- let drawer,drawerTrigger, copyTimer;
- const projectData={
-   smi:{title:'#feature-title',image:'.hero-media img',body:'.feature-text p:not(.award):not(.sub)',sub:'.feature .sub',tags:['ESP32','App 前后端','信号处理','Beat-SA']},
-   fpga:{title:'#fpga-title',image:'#fpga .visual-card-media img',body:'#fpga .card-description',sub:'#fpga .small-award',tags:['Verilog','Vivado','Artix-7','Testbench']},
-   road:{title:'#road-title',image:'#road .visual-card-media img',body:'#road .card-description',sub:'#road .small-award',tags:['Jetson Nano','U-Net','YOLO','ROS']}
- };
- function showDrawer(link){
-   const data=projectData[link.dataset.project];if(!data)return;
-   if(!drawer){
-     drawer=document.createElement('dialog');drawer.className='folio-drawer';drawer.setAttribute('aria-labelledby','folio-drawer-title');
-     drawer.innerHTML='<header class="folio-drawer-head"><span>项目预览 / PROJECT</span><button type="button" class="folio-ui-button" autofocus aria-label="关闭项目预览">关闭 ×</button></header><figure><img alt=""></figure><div class="folio-drawer-body"><p class="folio-drawer-sub"></p><h2 id="folio-drawer-title"></h2><p class="folio-drawer-desc"></p><ul class="folio-tech"></ul><div class="folio-drawer-actions"><a class="folio-ui-button solid" data-full>查看完整项目 ↗</a><button type="button" class="folio-ui-button" data-copy>复制项目链接</button></div><div class="folio-toast" hidden><span role="status"></span><button type="button" aria-label="关闭提示">×</button></div><input class="folio-copy-value" readonly aria-label="手动复制项目链接" hidden></div>';
-     document.body.append(drawer);
-     const toast=drawer.querySelector('.folio-toast'), manual=drawer.querySelector('input');
-     const hideToast=()=>{clearTimeout(copyTimer);toast.hidden=true;};
-     toast.querySelector('button').addEventListener('click',hideToast);
-     drawer.querySelector('[data-copy]').addEventListener('click',async ()=>{
-       clearTimeout(copyTimer);
-       const href=drawer.querySelector('[data-full]').href;
-       let ok=false;
-       try{await navigator.clipboard.writeText(href);ok=true;}catch{}
-       if(!drawer.open)return;
-       toast.hidden=false;toast.querySelector('[role=status]').textContent=ok?'✓ 项目链接已复制':'未能自动复制，链接已选中';
-       manual.hidden=ok;
-       if(!ok){manual.value=href;manual.focus();manual.select();}
-       else copyTimer=setTimeout(hideToast,4000);
-     });
-     drawer.querySelector('.folio-drawer-head button').addEventListener('click',()=>drawer.close());
-     drawer.addEventListener('click',e=>{if(outside(e,drawer))drawer.close();});
-     drawer.addEventListener('close',()=>{hideToast();manual.hidden=true;drawerTrigger?.focus({preventScroll:true});});
-   }
-   drawerTrigger=link;
-   for(const [to,from] of [['h2',data.title],['.folio-drawer-sub',data.sub],['.folio-drawer-desc',data.body]])drawer.querySelector(to).textContent=document.querySelector(from).textContent;
-   const cover=document.querySelector(data.image), pic=drawer.querySelector('img');pic.alt=cover.alt;pic.src=cover.src;
-   drawer.querySelector('[data-full]').href=link.href;
-   drawer.querySelector('ul').replaceChildren(...data.tags.map(tag=>{const li=document.createElement('li');li.textContent=tag;return li;}));
-   drawer.showModal();
-   animate(drawer,innerWidth<=650?{transform:'translateY(70px)',opacity:.4}:{transform:'translateX(100%)',opacity:.7},{transform:'none',opacity:1},300);
-   animate(pic,{clipPath:'inset(0 0 18% 0)',opacity:.7},{clipPath:'inset(0 0 0 0)',opacity:1},400);
- }
  function media(link){
    const href=new URL(link.href,location.href), figure=link.closest('figure'), img=link.querySelector('img')||figure?.querySelector('img');
    if(!img||href.origin!==location.origin||!href.pathname.includes('/assets/')||!/[.](jpe?g|png|webp|svg)$/i.test(href.pathname))return null;
@@ -138,7 +99,6 @@
  document.addEventListener('click',ev=>{
    const link=ev.target.closest('a[href]');
    if(!link||ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey||link.hasAttribute('download')||link.closest('dialog'))return;
-   if(link.dataset.project&&projectData[link.dataset.project]){ev.preventDefault();showDrawer(link);return;}
    const item=media(link);if(!item)return;
    const group=link.closest('.folio-carousel-track,.fpga-lab4-grid,.fpga-gallery,.app-gallery,.road-photos,.course-run,section');
    list=[...new Map([...(group?.querySelectorAll('a[href]')||[]),link].map(media).filter(Boolean).map(x=>[x.href,x])).values()];
