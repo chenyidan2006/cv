@@ -34,3 +34,27 @@
 
 .road-editorial .road-panel-unet .road-fit .road-shot:only-child{max-width:185px}
 .road-editorial .road-panel-model .road-fit .road-shot:only-child{max-width:248px}
+
+/* Text and evidence are separate surfaces, not one enclosing card. */
+.road-editorial .road-panel.road-panel-split{
+ padding:0;border:0;border-radius:0;background:transparent;
+}
+.road-editorial .road-panel-split>.road-panel-copy{
+ min-width:0;padding:clamp(14px,2vw,24px);border:1px solid #d4dfd3;
+ border-radius:14px;background:#fbfcf8;
+}
+.road-editorial .road-panel-split>.road-fit{
+ min-width:0;
+}
+.road-editorial .road-panel-split>.road-fit .road-shot:only-child{
+ max-width:none;justify-self:stretch;
+}
+@container road-content (min-width:600px){
+ .road-editorial .road-panel.road-panel-split{gap:14px;align-items:start}
+ .road-editorial .road-panel-model>.road-fit img{max-height:244px}
+ .road-editorial .road-panel-unet{grid-template-columns:minmax(0,1fr) minmax(165px,190px)}
+}
+@container road-content (max-width:599px){
+ .road-editorial .road-panel-split>.road-fit .road-shot:only-child{max-width:300px;justify-self:center}
+ .road-editorial .road-panel-unet>.road-fit .road-shot:only-child{max-width:185px}
+}
