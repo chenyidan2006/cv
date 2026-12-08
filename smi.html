@@ -3,7 +3,8 @@
 <meta name="description" content="脉迹知康 iCAN 全国总决赛一等奖项目：团队原型、陈一丹的个人分工和国赛海报。"><title>脉迹知康 · 陈一丹</title><link rel="stylesheet" href="./cv-refresh.css?v=2">
 <link rel="stylesheet" href="./portfolio-light.css?v=1">
 <link rel="stylesheet" href="./folio-editorial.css?v=3"><script defer src="./folio-editorial.js?v=4"></script>
-</head><body class="project-light folio-editorial"><a class="skip" href="#main">跳到正文</a>
+<link rel="stylesheet" href="./smi-media-compact.css?v=1">
+</head><body class="project-light folio-editorial smi-media-compact"><a class="skip" href="#main">跳到正文</a>
 <header class="wrap bar"><a class="brand" href="./index.html">陈一丹<span>YIDAN CHEN</span></a><nav aria-label="项目导航"><a href="./index.html#projects">返回作品集</a><a href="#workflow">流程</a><a href="#poster">海报</a></nav></header>
 <main id="main" class="wrap">
 <section class="intro case-title"><p class="award">第二十届 iCAN 大学生创新创业大赛 · 创新赛道 · 全国总决赛一等奖</p><h1>脉迹知康</h1><p>基于激光自混合干涉的无袖带血压监测原型。从腕部微振信号的采集，到无线传输、服务器分析和 App 回看。</p></section>
@@ -17,13 +18,15 @@
 </div>
 <p class="aside">光学方案与原始研究方法来自老师及团队。本项目是科研与竞赛原型，未完成临床验证。</p>
 </section>
-<section id="workflow" class="section" aria-labelledby="workflow-title"><div class="section-tag"><span>02 / 整体工作流程</span><span>SYSTEM WORKFLOW</span></div><div class="poster-grid workflow-grid">
+<section id="workflow" class="section" aria-labelledby="workflow-title"><div class="section-tag"><span>02 / 整体工作流程</span><span>SYSTEM WORKFLOW</span></div><div class="poster-grid workflow-grid smi-evidence-row">
+<div class="smi-evidence-copy"><h2 class="section-heading" id="workflow-title">一轮测量如何完成</h2><p class="aside">设备采集并上传波形，服务端检查信号并进行估算。结果校验通过后回传设备并保存，App 关联任务并提供查询；计算失败时可通知设备继续测量。</p><p class="aside">海报流程与新版实现分开展示；<a href="./smi-engineering.html#algorithm">查看当前 Beat-SA 算法</a>。</p><a class="button workflow-link" href="./assets/smi-system-workflow.png">放大系统流程图</a></div>
 <figure class="workflow-figure"><a href="./assets/smi-system-workflow.png"><img src="./assets/smi-system-workflow.png" width="1800" height="2000" loading="lazy" alt="设备、服务端、App 三端流程：发起测量、光电采集、缓冲上传、预处理、主路径估算、异常重测、结果保存和回传"></a><figcaption>设备、服务端和 App 的交互流程</figcaption></figure>
-<div><h2 class="section-heading" id="workflow-title">一轮测量如何完成</h2><p class="aside">设备采集并上传波形，服务端检查信号并进行估算。结果校验通过后回传设备并保存，App 关联任务并提供查询；计算失败时可通知设备继续测量。</p><p class="aside">海报流程与新版实现分开展示；<a href="./smi-engineering.html#algorithm">查看当前 Beat-SA 算法</a>。</p><a class="button workflow-link" href="./assets/smi-system-workflow.png">放大系统流程图</a></div>
 </div></section>
 <section id="poster" class="section poster" aria-labelledby="poster-title"><div class="section-tag"><span>03 / 国赛海报</span><span>COMPETITION POSTER</span></div>
-<div class="poster-grid workflow-grid"><figure><a href="./assets/ican-national-poster-full.jpg"><img src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" loading="lazy" alt="第二十届 iCAN 全国总决赛脉迹知康完整海报：项目背景、使用场景、核心创新、结构、功能、流程和已有成果"></a><figcaption>iCAN 全国总决赛海报</figcaption></figure>
-<div><h2 id="poster-title">从光学采集到 App：国赛整版海报</h2><p>海报包含系统结构、研发流程与参赛成果。证书二维码已遮盖。</p><a class="button" href="./assets/ican-national-poster-full.jpg">放大整张海报</a></div></div></section>
+<div class="poster-grid workflow-grid smi-evidence-row">
+<div class="smi-evidence-copy"><h2 id="poster-title">从光学采集到 App：国赛整版海报</h2><p>海报包含系统结构、研发流程与参赛成果。证书二维码已遮盖。</p><a class="button" href="./assets/ican-national-poster-full.jpg">放大整张海报</a></div>
+<figure><a href="./assets/ican-national-poster-full.jpg"><img src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" loading="lazy" alt="第二十届 iCAN 全国总决赛脉迹知康完整海报：项目背景、使用场景、核心创新、结构、功能、流程和已有成果"></a><figcaption>iCAN 全国总决赛海报</figcaption></figure>
+</div></section>
 <section class="section more" id="engineering-link"><div><h2>继续看工程细节</h2><p>查看三层硬件与数字展厅、采样与通信、Beat-SA 算法、App 功能和工程验证。</p></div><div style="display:grid;gap:8px;flex-shrink:0"><a class="plain" href="./smi-engineering.html">查看工程详情 ↗</a><a class="plain" href="./smi-engineering.html#challenges">查看排障记录 ↗</a></div></section>
 </div></div>
 </main><footer class="wrap foot"><a href="./index.html">← 返回陈一丹的作品集</a><a href="https://github.com/chenyidan2006">GitHub ↗</a></footer></body></html>

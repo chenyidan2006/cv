@@ -1,0 +1,28 @@
+
+/* Keep the complete evidence images viewable without making them page-length. */
+.smi-media-compact :is(#workflow,#poster){padding-bottom:clamp(22px,3vw,36px)}
+.smi-media-compact .smi-evidence-row{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.smi-media-compact .smi-evidence-row>.smi-evidence-copy{
+ padding:clamp(15px,2vw,24px);background:#fbfcf8;border:1px solid var(--line);
+ border-radius:14px;min-width:0
+}
+.smi-media-compact .smi-evidence-copy h2{margin:0 0 10px}
+.smi-media-compact .smi-evidence-copy p{margin:0 0 10px}
+.smi-media-compact .smi-evidence-copy .button{margin:5px 0 0}
+.smi-media-compact .smi-evidence-row>figure{
+ width:auto;max-width:100%;margin:0;justify-self:center;min-width:0;
+ border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:#fff
+}
+.smi-media-compact .smi-evidence-row>figure>a{display:block;cursor:zoom-in}
+.smi-media-compact .smi-evidence-row>figure img{
+ display:block;width:auto;max-width:100%;height:auto;max-height:clamp(190px,32vh,252px);
+ margin-inline:auto;object-fit:contain;border:0;border-radius:0
+}
+.smi-media-compact .smi-evidence-row>figure figcaption{padding:7px 10px;margin:0;text-align:center;font-size:12px;line-height:1.5}
+@media(min-width:760px){
+ .smi-media-compact .smi-evidence-row{grid-template-columns:minmax(0,1fr) minmax(170px,32%);gap:16px}
+ .smi-media-compact .smi-evidence-row>figure{justify-self:end}
+ .smi-media-compact .smi-evidence-row>figure img{max-height:clamp(218px,34vh,310px)}
+}
+
+.smi-media-compact .smi-evidence-copy h2{font-size:clamp(24px,3vw,34px);text-wrap:balance}
