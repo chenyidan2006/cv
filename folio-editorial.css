@@ -170,3 +170,5 @@ html:has(.folio-drawer[open],.folio-lightbox-v2[open]){overflow:hidden;overscrol
 .home-light .folio-feature-image-link{display:block;width:100%}
 .home-light .folio-bento h2>a{color:inherit;text-underline-offset:.14em}
 .home-light .folio-bento h2>a:hover{text-decoration:underline}
+
+.project-light .project-period{font-size:14px;color:#52685b;margin:10px 0 16px;letter-spacing:.025em}

@@ -13,17 +13,14 @@
   <link rel="stylesheet" href="./smi-case-study.css?v=20261207a">
   <link rel="stylesheet" href="./evidence-gallery.css?v=1">
 <link rel="stylesheet" href="./portfolio-light.css?v=1">
-<link rel="stylesheet" href="./folio-editorial.css?v=3"><script defer src="./folio-editorial.js?v=4"></script>
-</head><body class="project-light smi-technical folio-editorial">
+<link rel="stylesheet" href="./folio-editorial.css?v=6"><script defer src="./folio-editorial.js?v=4"></script>
+<link rel="stylesheet" href="./return-navigation.css?v=1"></head><body class="project-light smi-technical folio-editorial">
   <a class="skip-link" href="#content">跳到正文</a>
-  <header class="site-header">
-    <a class="brand" href="./smi.html">← 脉迹知康 <span>/ 返回项目概览</span></a>
-    <nav aria-label="项目导航"><a href="#page-toc">本页目录 ↓</a></nav>
-  </header>
+  <header class="return-bar"><div class="return-inner"><a class="return-primary" href="./smi.html">返回项目概览</a><span class="return-context">脉迹知康 · 工程详情</span><nav class="return-sections" aria-label="本页导航"><a href="./index.html#projects">全部项目</a><a href="#engineering">硬件与通信</a><a href="#app">App</a><a href="#challenges">联调记录</a></nav></div></header>
   <main id="content">
     <div class="hero-shell"><section class="hero wrap" id="top">
       <div>
-        <p class="eyebrow">脉迹知康 / 科研与竞赛原型</p>
+        <p class="eyebrow">脉迹知康 / 科研与竞赛原型 · 2025.12—至今</p>
         <h1>激光自混合干涉<br>血管参数测量系统</h1>
         <p class="intro">团队用这套样机采集腕部干涉信号，在 App 回看波形和估算结果。</p>
         <p class="byline">我负责 <strong>App 前后端、ESP32 上传、论文方法复现与自注意力尝试</strong>。</p>
@@ -96,7 +93,7 @@
       <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11</p><h2 id="app-title">App：测量、记录与回看</h2></div></div>
       <p class="section-lead">「今日」「健康」「趋势」使用演示数据；「我的」保留原截图。</p>
       <div class="app-gallery" aria-label="四个 App 界面"><figure><button class="image-button" data-lightbox type="button" aria-label="放大今日页"><img src="./assets/app-demo-today.png" loading="lazy" width="672" height="1408" alt="微光 App 今日页：测量入口与最近估算"></button><figcaption><h3>今日</h3><p>从首页发起测量，查看最近一次估算和生活解读入口。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大健康页"><img src="./assets/app-demo-health.png" loading="lazy" width="672" height="1408" alt="微光 App 健康页：每日目标和日常录入"></button><figcaption><h3>健康</h3><p>集中查看每日目标、感受和生活记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大趋势页"><img src="./assets/app-demo-trend.png" loading="lazy" width="672" height="1408" alt="微光 App 趋势页：日周月年与心率、血压切换"></button><figcaption><h3>趋势</h3><p>按日、周、月、年切换，回看存储记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img width="1114" height="4096" data-folio-size loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure></div><div class="app-gallery-notes">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
-      <div class="app-engineering-notes"><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
+      <div class="app-engineering-notes"><article><b>接口调试与前后端联调</b><p>使用 Postman 调试 HTTP 接口，检查请求与响应，配合 App 与服务端联调。</p></article><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
       </div>
       
       
