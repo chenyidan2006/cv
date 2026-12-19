@@ -1,172 +1,100 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="陈一丹的激光自混合干涉（SMI）血管参数测量项目：理论依据、个人工作、真实 App 界面与工程实现。">
-  <meta name="theme-color" content="#fcfcfa">
-  <meta name="portfolio-version" content="2026-11-11-model-layers-image-zoom">
-  <title>激光自混合干涉血管参数测量｜陈一丹</title>
-  <link rel="stylesheet" href="./styles.css?v=portfolio-20261207">
-  <link rel="stylesheet" href="./photo-layout.css?v=full-photos-20261207">
-  <link rel="stylesheet" href="./app-hardware-update.css?v=20261207">
-  <link rel="stylesheet" href="./smi-case-study.css?v=20261207a">
-  <link rel="stylesheet" href="./evidence-gallery.css?v=1">
-<link rel="stylesheet" href="./portfolio-light.css?v=1">
-<link rel="stylesheet" href="./folio-editorial.css?v=6"><script defer src="./folio-editorial.js?v=4"></script>
-<link rel="stylesheet" href="./return-navigation.css?v=1"></head><body class="project-light smi-technical folio-editorial">
-  <a class="skip-link" href="#content">跳到正文</a>
-  <header class="return-bar"><div class="return-inner"><a class="return-primary" href="./smi.html">返回项目概览</a><span class="return-context">脉迹知康 · 工程详情</span><nav class="return-sections" aria-label="本页导航"><a href="./index.html#projects">全部项目</a><a href="#engineering">硬件与通信</a><a href="#app">App</a><a href="#challenges">联调记录</a></nav></div></header>
-  <main id="content">
-    <div class="hero-shell"><section class="hero wrap" id="top">
-      <div>
-        <p class="eyebrow">脉迹知康 / 科研与竞赛原型 · 2025.12—至今</p>
-        <h1>激光自混合干涉<br>血管参数测量系统</h1>
-        <p class="intro">团队用这套样机采集腕部干涉信号，在 App 回看波形和估算结果。</p>
-        <p class="byline">我负责 <strong>App 前后端、ESP32 上传、论文方法复现与自注意力尝试</strong>。</p>
-        <p class="honor-line">iCAN 全国总决赛一等奖 <span>·</span> 光电设计竞赛华北区一等奖 <span>·</span> 国创项目进行中</p>
-        <div class="links"><a class="solid" href="#challenges">查看排障记录</a><a href="./smi.html#workflow">查看系统流程</a><a href="./smi.html#poster">查看国赛海报</a></div>
-      </div>
-      <figure class="hero-photo"><img src="./assets/cv-smi-prototype.jpg" width="1100" height="516" alt="团队国赛版采集与显示双单元原型"><figcaption>团队原型 · 国赛版双单元展示</figcaption></figure>
-    </section></div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脉迹知康 · 陈一丹</title><meta name="description" content="一套基于激光自混合干涉的无袖带血压监测原型。把腕部的微弱光学信号变成可回看的波形，并把每次测量归到正确的用户名下。"><meta name="theme-color" content="#0a1118">
+<link rel="canonical" href="https://chenyidan2006.github.io/cv/smi.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="脉迹知康 · 陈一丹"><meta property="og:description" content="一套基于激光自混合干涉的无袖带血压监测原型。把腕部的微弱光学信号变成可回看的波形，并把每次测量归到正确的用户名下。">
+<meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://chenyidan2006.github.io/cv/smi.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="./yidan.svg">
+<script>try{if(localStorage.getItem('yc-light')==='true')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="./studio.css"><script defer src="./studio.js"></script>
+</head><body id="top" class="casepage">
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitehead"><div class="wrap topbar">
+<a class="identity" aria-label="陈一丹，返回首页" href="./index.html"><svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true"><path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z"/><path d="M24 23h6v6h-6z"/></svg><span>Yidan Chen</span></a>
+<nav id="nav" class="nav" aria-label="主导航"><a href="./index.html#top">首页</a><a href="./index.html#projects" aria-current="location">精选项目</a><a href="./index.html#coursework">课程实验</a><a href="./index.html#about">关于我</a></nav>
+<div class="tools"><button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题"><svg aria-hidden="true" class="i i-theme" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" class="i i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><a href="https://github.com/chenyidan2006" class="icon github" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"/></svg></a>
+<a class="cv-link" data-resume href="./assets/chen-yidan-resume.pdf" target="_blank" rel="noopener">详细简历 PDF <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button type="button" class="icon menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div></header><main id="main" class="wrap detail"><div id="content"><a class="back" href="./index.html#smi"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回精选项目</a>
+ <section class="case-hero"><div class="case-intro"><a class="case-role" href="./index.html#projects" hidden></a><div class="kicker">国家级大创项目负责人　2025.12 — 至今</div><h1>脉迹知康</h1><p>一套基于激光自混合干涉的无袖带血压监测原型。把腕部的微弱光学信号变成可回看的波形，并把每次测量归到正确的用户名下。</p><ul class="tags"><li>ESP32</li><li>HTTP</li><li>Python</li><li>Vue 3</li><li>MySQL</li></ul><div class="actions"><a class="btn primary product-link" href="https://littlelightsmi.cn" target="_blank" rel="noopener noreferrer">体验微光网页版 ↗</a><a class="more" href="#challenges">看排障记录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="more" href="#app">App 与网页版 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="more" href="#outcome">获奖证书 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><a class="cover zoom" href="./assets/cv-smi-prototype.jpg" data-zoom><img width="1100" height="516" src="./assets/previews/cv-smi-prototype.webp" alt="国赛版双单元样机" decoding="async" loading="eager"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a></section><div class="columns"><aside id="page-toc" class="rail"><button class="toc-button" type="button" aria-expanded="false" aria-controls="page-toc-list">本页目录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><p>本页目录</p><nav id="page-toc-list" aria-label="本页目录"><a href="#work"><small>01</small>分工与成果</a><a href="#algorithm"><small>02</small>模板对照实验</a><a href="#bench"><small>03</small>前端实测</a><a href="#app"><small>04</small>测量归属与 App</a><a href="#workflow"><small>05</small>测量流程</a><a href="#theory"><small>06</small>光学原理</a><a href="#engineering"><small>07</small>硬件与通信</a><a href="#challenges"><small>08</small>排障记录</a><a href="#poster"><small>09</small>竞赛海报</a><a href="#outcome"><small>10</small>获奖与验证</a></nav></aside><div class="reading">
+<section id="work" class="topic"><span class="seq">01</span><h2 id=work-title>我的分工与团队成果</h2><p>作为国家级大创项目负责人，我协调采集、算法和应用开发。团队完成三代样机迭代，获得第二十届 iCAN 大学生创新创业大赛创新赛道全国总决赛一等奖。</p><dl class="facts"><div><dt>设备通信</dt><dd>联调 STM32、ESP32 和接收服务，检查二进制帧、分块上传与重试。将原始波形与当次测量关联，方便离线重放。</dd></div><div><dt>信号算法</dt><dd>从课题组的论文方法出发，比较理想模板与设备实测模板，检查相位重建的逐搏误差，并将跨心搏自注意力模型 Beat-SA 接入服务端。</dd></div><div><dt>应用开发</dt><dd>负责微光 App、网页版及后端开发，处理设备绑定、测量发起、用户归属、历史波形查询与趋势展示。为共用设备处理换绑、迟到结果和重复上传。</dd></div></dl><p class="note">光学方案与基础研究来自指导教师及课题组。设备为科研与竞赛原型，尚未完成临床验证，不用于诊断。</p></section>
+<section id="algorithm" class="topic"><span class="seq">02</span><h2 id="algorithm-title">理想脉搏波为什么匹配不上？</h2>
+<p>最早处理腕部信号时，干扰会把脉搏的节律盖住。我想，既然脉搏有重复出现的频率成分，能不能用一条干净的波形把它们挑出来？我试着把理想脉搏波的频谱与实测频谱逐点相乘，希望突出两者共有的成分。</p>
+<h3>先检查模板代表的物理量</h3>
+<p>实际做下来，很多片段过不了匹配阈值。回到探头的测量原理，我才发现这个假设太强了。激光自混合干涉记录的是光程变化，一次腕部起伏就可能跨过多个干涉周期。即便心率对得上，干涉信号的波形和各次谐波的强弱也可能与理想脉搏波相差很大。直接按模板加权，连想保留的成分也可能一起削弱。</p>
+<h3 id="phase-check">回到时频图，定位相位跳变</h3>
+<p>我把问题拆成两步。先借助连续小波变换看节律在哪段时间稳定，再沿时频图的能量脊线跟踪相位。检查差分尖峰时，我发现脊线一换频带，相邻两点就可能来自不同频带。于是先在每个频带内部求相邻采样点的相位差，再沿脊线取值，避免把切换频带带来的相位差当成位移突变。</p>
+<h3 id="template-test">换成同一台设备的实测模板，误差会降多少？</h3>
+<p>我又单独做了一组对照。选同一人、同一天的 6 条记录，从各自前半段重建出的心搏中取逐点中位数，得到 6 条候选模板。每次拿出一条记录，排除它自己生成的模板，只用另 5 条。用待测记录的前半段拟合响应，固定参数后再检查后半段。</p>
+<figure class="compare"><table><caption>后半段波形重建误差 <span>NRMSE 越小越好</span></caption>
+<thead><tr><th scope="col">记录</th><th scope="col">PWDB 参考</th><th scope="col">实测模板</th></tr></thead><tbody><tr><th scope="row">01</th><td><span class="barline" style="--value:89.1%"></span><b>0.891</b></td><td><span class="barline" style="--value:38.2%"></span><b>0.382</b></td></tr><tr><th scope="row">02</th><td><span class="barline" style="--value:86.6%"></span><b>0.866</b></td><td><span class="barline" style="--value:45.9%"></span><b>0.459</b></td></tr><tr><th scope="row">03</th><td><span class="barline" style="--value:95.0%"></span><b>0.950</b></td><td><span class="barline" style="--value:77.6%"></span><b>0.776</b></td></tr><tr><th scope="row">04</th><td><span class="barline" style="--value:86.0%"></span><b>0.860</b></td><td><span class="barline" style="--value:42.4%"></span><b>0.424</b></td></tr><tr><th scope="row">05</th><td><span class="barline" style="--value:83.7%"></span><b>0.837</b></td><td><span class="barline" style="--value:54.4%"></span><b>0.544</b></td></tr><tr><th scope="row">06</th><td><span class="barline" style="--value:90.5%"></span><b>0.905</b></td><td><span class="barline" style="--value:55.4%"></span><b>0.554</b></td></tr></tbody></table>
+<figcaption>逐条留出验证。数值只衡量波形重建误差，不代表血压估计精度。</figcaption></figure>
+<p><strong>6 条记录的误差都降了，完整的质量检查仍然一条也没过。</strong>以记录 01 为例，误差中位数从 0.891 降到 0.382，但后半段只有约 57% 的心搏合格，低于设定的 75%。把范围扩大到当天同一人的 15 条记录，仍有 0 条通过完整的冲激响应筛选。</p>
+<p class="note">我保留了原来的判据，把实测模板留作离线对照。中位数容易掩盖一段记录里反复出现的坏搏，逐搏合格比例能把这个问题暴露出来。这组数据也无法回答换一个人、换一天还能否适用。</p><div id="self-attention"><h3>另一条实验路线，比较连续五搏</h3><p>对于能稳定分出心搏的片段，我还尝试让模型利用前后几搏的信息。一搏的特征受干扰时，前后几搏可以提供参照。我把自注意力放在心搏序列上，保留每一搏在窗口里的先后位置。这个模型单独验证，输入来自筛选后的心搏。</p><dl class="facts"><div><dt>构造输入</dt><dd>每搏提取 5 个特征，每 5 搏组成一个窗口，下一窗口前移 2 搏。</dd></div><div><dt>逐搏编码</dt><dd>将每搏的 5 个特征投影至 64 维，加入位置编码，保留心搏先后顺序。</dd></div><div><dt>窗口内比较</dt><dd>4 头自注意力在 5 个心搏位置之间计算关联。对更新后的逐搏表示取均值，输出收缩压和舒张压估计值。</dd></div><div><dt>合并结果</dt><dd>每个有效窗口独立推理，对两个输出分别取中位数。</dd></div></dl></div>
+<details ><summary>只有 2–4 个有效心搏怎么办</summary><div class="panel"><p>相位回归给出合法结果时，使用该结果，并在诊断信息中记录实际心搏数和推理路径。两条路径都无法给出合格结果时拒测。短记录保留实际长度，不补零凑满窗口。</p></div></details></section>
+<section class="topic" id="bench"><span class="seq">03</span><h2>只有几毫伏，问题出在采样还是前端？</h2><p>和同伴调第一版样机时，示波器上的干涉信号只有几毫伏。直接提高放大倍数有个风险，直流分量也会一起被放大，留给交流信号的摆幅反而更小。我先把采集通路和探头输出分开检查。</p>
+<h3>用已知输入核对采样通路</h3><p>调 ADS8688 时，我用信号源输入 1 kHz 正弦波，对照示波器和串口还原的波形，检查量程、直流偏置和采样数据的解码。已知输入能还原后，再接回探头，沿运放通路看微弱交流分量在哪一级被淹没。</p>
+<h3>飞线补隔直，再调整增益</h3><p>检查原板时发现前端缺少隔直环节，小信号增益也不够。我们先在原板飞线改动，再对照示波器读数。改动前记录到 4.31 mVpp，改动后一次测到约 52.0 mVpp。</p><div class="grid-media c2 ">
+<figure><a class="zoom" href="./assets/scope-before.jpg" data-zoom aria-label="放大查看飞线前，4.31 mVpp"><img width="1919" height="1080" src="./assets/previews/scope-before.webp" alt="飞线前，4.31 mVpp" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>飞线前，4.31 mVpp</figcaption></figure>
+<figure><a class="zoom" href="./assets/scope-after.jpg" data-zoom aria-label="放大查看飞线后，52.0 mVpp"><img width="1706" height="1279" src="./assets/previews/scope-after.webp" alt="飞线后，52.0 mVpp" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>飞线后，52.0 mVpp</figcaption></figure></div>
+<p class="note">两次测量的示波器档位不同。这里只比较当次读数，不能据此标定放大倍数。</p>
+<h3>为什么把开机等待从 1 秒延长到 2 秒？</h3>
+<p>补上隔直后，开机第一段波形还带着暂态。减小电容可以缩短 RC 时间常数，但高通截止频率 <span class="formula-inline">f<sub>c</sub> = 1 / (2πRC)</span> 也会升高，可能削弱脉搏的低频成分。我优先保留原来的低频响应，给前端多留 1 秒稳定时间。随后出现的首包超时，又把排查范围带到了 <a href="#challenges">HTTP 连接的重试逻辑</a>。</p></section>
+<section id="app" class="topic"><span class="seq">04</span><h2 id="app-title">波形到了，为什么 App 里没有记录？</h2><div class="web-release" id="web-release">
+<div class="web-release-top"><div><span class="web-kicker">已上线 · 电脑 / 手机</span><h3>微光，现在也能直接在浏览器打开</h3></div>
+<a class="btn primary" href="https://littlelightsmi.cn" target="_blank" rel="noopener noreferrer">打开网页版 ↗</a></div>
+<p>把移动端的测量和回看体验带到网页，我保留同一套账号、设备与记录逻辑，再为不同屏幕调整操作入口。</p>
+<dl class="web-features"><div><dt>桌面布局</dt><dd>侧栏组织今日总览、身体记录、历史趋势、数字脉搏和设备管理，内容区留出更宽的波形阅读空间。</dd></div>
+<div><dt>日常 / 运动 / 长辈</dt><dd>运动模式前置运动饮食入口，长辈模式增大字号、减少入口。切换模式保留已保存的记录。</dd></div>
+<div><dt>同一套前端</dt><dd>用 Vue 3 与 uni-app 构建 H5，网页端加入独立的桌面外壳和响应式样式，复用页面与业务逻辑。</dd></div></dl>
+<a class="web-address" href="https://littlelightsmi.cn" target="_blank" rel="noopener noreferrer">littlelightsmi.cn ↗</a></div>
+<p>一次联调时，设备显示上传成功，「微光」的历史列表却是空的。我把一次测量按时间对齐，分别查接收服务存了什么、后端认领了哪次测量、App 用哪个账号查记录。</p>
+<dl class="facts"><div><dt>先核对文件</dt><dd>单通道按 40 kHz 采 8 秒，每点 16 位，应收到 640,000 字节波形。文件大小吻合。再按单通道还原波形，就能把缺包与错按双通道解析区分开。</dd></div>
+<div><dt>再查时间顺序</dt><dd>接收日志显示原始文件已经落盘，开始上传时却查不到有效的本次测量确认。沿着确认请求往前查，发现负责确认的任务迟迟没有得到调度。此时重复发文件也补不回使用者信息。</dd></div>
+<div><dt>把绑定和归属分开</dt><dd>绑定决定谁能使用设备。某段波形属于谁，要看这次测量由谁确认。缺少确认时，接收端只保留原始文件。结果晚到时，后端仍要核对原测量，避免把它写给此刻正在使用设备的人。</dd></div></dl>
+<h3 id="claim-test">用两个账号复现一次换绑</h3>
+<p>我用 Postman 分开检查上传、查询结果和回看波形的请求，又在后端测试中把请求顺序打乱。让 A 的上传延迟，在 B 绑定设备并发起新测量后，再把 A 的旧数据送到服务端。比较返回码和数据库里的记录数，才能看出有没有串号。</p>
+<div class="checks"><div><strong>旧数据尝试占用 B 的新测量</strong><span>HTTP 409</span><p>拒绝这次关联，新增记录为 0。B 的待确认测量仍可使用。</p></div><div><strong>同一笔已归档数据重复到达</strong><span>1 条记录</span><p>重复请求沿用原记录。设备换绑后，原有历史仍归 A。</p></div></div>
+<h3>把排查路径留在界面里</h3>
+<p>我用 uni-app 和 Vue 3 开发移动端与 H5 网页版，Express 和 MySQL 管理账户、授权和测量。原始波形与分析结果分开保存，已关联的测量可以回看原始数据，也能单独追查分析状态。趋势页按当前账号查询历史结果。</p><div class="grid-media c4 phones">
+<figure><a class="zoom" href="./assets/app-demo-today.png" data-zoom aria-label="放大查看今日，发起测量"><img width="672" height="1408" src="./assets/previews/app-demo-today.webp" alt="今日，发起测量" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>今日，发起测量</figcaption></figure>
+<figure><a class="zoom" href="./assets/app-demo-health.png" data-zoom aria-label="放大查看健康，记录日常"><img width="672" height="1408" src="./assets/previews/app-demo-health.webp" alt="健康，记录日常" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>健康，记录日常</figcaption></figure>
+<figure><a class="zoom" href="./assets/app-demo-trend.png" data-zoom aria-label="放大查看趋势，按时间回看"><img width="672" height="1408" src="./assets/previews/app-demo-trend.webp" alt="趋势，按时间回看" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>趋势，按时间回看</figcaption></figure>
+<figure><a class="zoom" href="./assets/app-v2-profile.jpg" data-zoom aria-label="放大查看我的，管理设备"><img width="1114" height="4096" src="./assets/previews/app-v2-profile.webp" alt="我的，管理设备" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>我的，管理设备</figcaption></figure></div><p class="note">前三张使用演示数据，第四张为原版界面。示例读数仅用于展示交互。</p></section>
+<section id="workflow" class="topic"><span class="seq">05</span><h2 id=workflow-title>从腕部微振到一条可回看的记录</h2><div class="split-fig"><div><p>光学探头采集腕部微振引起的干涉信号，经过模拟调理和 ADC 采样，由 ESP32 通过 HTTP 上传。服务端保存原始数据，筛选可用片段，调用算法后将结果回传设备。</p><p>App 单独确认本次测量的使用者。只有确认和结果关联成功，用户才能在历史记录中回看波形。估算失败时，设备可按返回状态重新采集。</p></div><div class="grid-media c1 ">
+<figure><a class="zoom" href="./assets/smi-system-workflow.png" data-zoom aria-label="放大查看设备、服务端与 App 的交互流程"><img width="1800" height="2000" src="./assets/previews/smi-system-workflow.webp" alt="设备、服务端与 App 的交互流程" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>设备、服务端与 App 的交互流程</figcaption></figure></div></div><div id="project-photos"><div class="grid-media c2 ">
+<figure><a class="zoom" href="./assets/hardware-prototype.jpg" data-zoom aria-label="放大查看早期样机与采集模块"><img width="1707" height="1280" src="./assets/previews/hardware-prototype.webp" alt="早期样机与采集模块" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>早期样机与采集模块</figcaption></figure>
+<figure><a class="zoom" href="./assets/cv-smi-prototype.jpg" data-zoom aria-label="放大查看国赛双单元展示样机"><img width="1100" height="516" src="./assets/previews/cv-smi-prototype.webp" alt="国赛双单元展示样机" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>国赛双单元展示样机</figcaption></figure></div></div><div class="album-pair"><h3>探头和电路板怎样装在一起</h3><div class="grid-media gallery-plus c2 squares">
+<figure id="photo-smi-probe-test"><a class="zoom" href="./assets/smi-probe-test.webp" data-zoom aria-label="放大查看探头在测试片上形成的光斑"><img width="1280" height="960" src="./assets/previews/smi-probe-test.webp" alt="探头在测试片上形成的光斑" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>探头在测试片上形成的光斑</figcaption></figure>
+<figure id="photo-smi-board-stack"><a class="zoom" href="./assets/smi-board-stack.webp" data-zoom aria-label="放大查看采集板、转接板与同轴接头"><img width="1767" height="1280" src="./assets/previews/smi-board-stack.webp" alt="采集板、转接板与同轴接头" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>采集板、转接板与同轴接头</figcaption></figure></div></div></section>
+<section id="theory" class="topic"><span class="seq">06</span><h2 id=theory-title>激光如何感知脉搏</h2><p>桡动脉搏动带动皮肤表面发生微小位移，改变激光器与目标之间的外腔光程。返回激光腔的光与腔内光场发生自混合，输出信号随光程变化。</p><p>原论文讨论了两条路线。其一用连续小波变换定位脉搏转折点，再用 Hilbert 变换、相位展开和波形重建提取特征。另一条直接在小波时频图上定位特征。</p><a class="more" href="https://doi.org/10.1364/OE.534566" target="_blank" rel="noopener noreferrer">Zhao 等，Optics Express（2024）<svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
+<section id="engineering" class="topic"><span class="seq">07</span><h2 id=engineering-title>三层电路板与采样带宽</h2><div id="engineering-link" class="split-fig"><div><p>第二版硬件将电源管理、主控与无线通信放在底板，中间为激光头与板间连接，顶板负责激光恒流驱动、跨阻放大、低通滤波和 ADS8688 采集。</p><p>底板集成 ESP32-S3、Type-C、电池充放电及显示和按键接口。团队留存了 STEP 装配模型与制板文件。</p><a class="more" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noopener noreferrer">查看三层硬件模型<svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="grid-media c1 ">
+<figure><a class="zoom" href="./assets/hardware-v2-3d.png" data-zoom aria-label="放大查看第二版电路板的爆炸视图"><img width="1876" height="1246" src="./assets/previews/hardware-v2-3d.webp" alt="第二版电路板的爆炸视图" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>第二版电路板的爆炸视图</figcaption></figure></div></div>
+<details ><summary>查看底板和顶板原理图</summary><div class="panel"><div class="grid-media c2 ">
+<figure><a class="zoom" href="./assets/hardware-v2-base-schematic.png" data-zoom aria-label="放大查看底板电源与主控"><img width="3332" height="2362" src="./assets/previews/hardware-v2-base-schematic.webp" alt="底板电源与主控" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>底板电源与主控</figcaption></figure>
+<figure><a class="zoom" href="./assets/hardware-v2-top-schematic.png" data-zoom aria-label="放大查看顶板信号调理与采集"><img width="3422" height="2222" src="./assets/previews/hardware-v2-top-schematic.webp" alt="顶板信号调理与采集" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>顶板信号调理与采集</figcaption></figure></div></div></details><details class="compact-shots"><summary>展开早期样机的四张电路板实拍</summary><div class="panel"><div class="grid-media gallery-plus c2 portraits fit-all">
+<figure><a class="zoom" href="./assets/smi-controller.webp" data-zoom aria-label="放大查看主控板与屏幕接口"><img width="1280" height="1826" src="./assets/previews/smi-controller.webp" alt="主控板与屏幕接口" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>主控板与屏幕接口</figcaption></figure>
+<figure><a class="zoom" href="./assets/smi-interface.webp" data-zoom aria-label="放大查看转接板与信号接口"><img width="1282" height="1588" src="./assets/previews/smi-interface.webp" alt="转接板与信号接口" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>转接板与信号接口</figcaption></figure></div><div class="grid-media gallery-plus c2 portraits fit-all">
+<figure><a class="zoom" href="./assets/smi-probe-front.webp" data-zoom aria-label="放大查看探头电路板元件面"><img width="1280" height="1522" src="./assets/previews/smi-probe-front.webp" alt="探头电路板元件面" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>探头电路板元件面</figcaption></figure>
+<figure><a class="zoom" href="./assets/smi-probe-back.webp" data-zoom aria-label="放大查看探头背面及固定位置"><img width="1280" height="1707" src="./assets/previews/smi-probe-back.webp" alt="探头背面及固定位置" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>探头背面及固定位置</figcaption></figure></div></div></details><h3>8 秒采集应收到多少字节</h3><p>以早期单通道、16 位采样配置为例，每个样本占 2 字节。波形负载可直接用来核对接收是否完整。</p><pre tabindex="0"><code>40,000 点/秒 × 8 秒 = 320,000 点
+320,000 点 × 2 字节/点 = 640,000 字节</code></pre><p>用 8N1 格式时，1,152,000 baud 的理论上限为每秒 115,200 字节。原始波形每秒占 80,000 字节，仅发送负载约需 5.56 秒。实际传输还包含帧头和处理间隙。</p><p class="note">这组记录采用 8 秒采集。降至 20 kHz 后仍是 8 秒、约 16 万点。此后截取前 10 万点才得到 5 秒模型输入。国赛流程图另用 10 秒组窗。</p></section>
+<section id="challenges" class="topic"><span class="seq">08</span><h2 id=challenges-title>六次联调记录</h2><p>同一次测量可能在接收、解析、计算和归档的不同阶段出错。我用设备日志、原始字节数和实际波形分别检查。</p>
+<details open><summary>首包超时后，为什么重试也失败？</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>激光预热改为 2 秒后，首个 4,000 字节的数据块上传超时，之后的几次重试同样失败。</dd></div><div><dt>定位</dt><dd>接收服务只收到了请求头。回查 ESP32 代码，HTTP 请求报错后直接返回，异常连接仍可能被下一次重试复用。</dd></div><div><dt>处理与结果</dt><dd>在错误分支先关闭连接，让重试重新建连。保留 2 秒预热复测，上传恢复。</dd></div></dl></div></details>
+<details ><summary>帧头标了两路，实际只有一路</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>沿用 ch=2 的帧头解析，波形被拆进两路，相邻采样点交替落入不同通道。</dd></div><div><dt>定位</dt><dd>核对 STM32 的实际发送顺序。40 kHz 采样 8 秒共 32 万点，与收到的 64 万字节正好对应。</dd></div><div><dt>处理与结果</dt><dd>改为单通道 16 位解析，分别检查采样率、降采样和截窗。</dd></div></dl></div></details>
+<details ><summary>文件已上传，App 却没有记录</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>接收端保存了原始波形，日志仍提示本次测量缺少有效的使用者确认。</dd></div><div><dt>定位</dt><dd>对照接收日志和确认请求，定位到任务饥饿。负责测量确认的任务没有及时获得执行机会。</dd></div><div><dt>处理与结果</dt><dd>这次数据仅保存在服务端。修复上传重试后，仍需单独处理确认任务的调度和记录归属。</dd></div></dl></div></details>
+<details ><summary>开机第一段波形还没稳定</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>上电等待 1 秒后开始采集，ADC 输入端仍能看到启动暂态，第一段波形无法用于估算。</dd></div><div><dt>定位</dt><dd>隔直电容与等效电阻构成高通网络。减小电容会抬高截止频率，可能损失脉搏波形的低频分量。</dd></div><div><dt>处理与结果</dt><dd>优先把准备时间延长到 2 秒，给模拟前端留出稳定时间。</dd></div></dl></div></details>
+<details ><summary>请求成功，接收速度却跟不上</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>一次测量上传完成，但接收端累计收到的波形时长落后于实际经过的时间。</dd></div><div><dt>定位</dt><dd>把已收到的采样点数换算成时长，与同一时间轴上的理想实时进度逐段比较。</dd></div><div><dt>处理与结果</dt><dd>修正 HTTP 重试逻辑后复测，接收进度恢复。这次对比只反映该次采集中的上传节奏。</dd></div></dl></div></details>
+<details id="analog"><summary>示波器上只有几毫伏</summary><div class="panel"><dl class="facts"><div><dt>现象</dt><dd>早期样板的干涉信号很小。第一张示波器照片记录的峰峰值为 4.31 mV。</dd></div><div><dt>定位</dt><dd>检查前端运放通路，发现缺少隔直环节，小信号增益也不足。</dd></div><div><dt>处理与结果</dt><dd>在原板飞线补做隔直并调整增益。改动后捕获到约 52.0 mV 的峰峰值。</dd></div></dl><p><a href="#bench">对照飞线前后的示波器读数</a></p><p class="note">两张照片使用的示波器档位不同，读数仅用于记录调试过程，不能直接当作标定增益。</p></div></details></section>
+<section id="poster" class="topic"><span class="seq">09</span><h2 id=poster-title>iCAN 全国总决赛海报</h2><div class="split-fig"><div><p>整版海报记录了国赛阶段的样机结构、技术路线和演示结果。点击海报可放大查看。</p><p>参赛作品名为「脉迹 SMI 无袖带连续血压监测系统」。</p></div><div class="grid-media c1 ">
+<figure><a class="zoom" href="./assets/ican-national-poster-full.jpg" data-zoom aria-label="放大查看国赛海报，证书二维码已遮盖"><img width="1800" height="2700" src="./assets/previews/ican-national-poster-full.webp" alt="国赛海报，证书二维码已遮盖" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>国赛海报，证书二维码已遮盖</figcaption></figure></div></div></section>
+<section id="outcome" class="topic"><span class="seq">10</span><h2 id=outcome-title>获奖证书与验证进度</h2><div class="award-duo"><div class="grid-media gallery-plus c2 certs">
+<figure><a class="zoom" href="./assets/ican-national-first.webp" data-zoom aria-label="放大查看iCAN 创新赛道全国总决赛一等奖（节选）"><img width="1697" height="842" src="./assets/previews/ican-national-first.webp" alt="iCAN 创新赛道全国总决赛一等奖（节选）" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>iCAN 创新赛道全国总决赛一等奖（节选）</figcaption></figure>
 
+<figure><a class="zoom" href="./assets/optics-north-award.webp" data-zoom aria-label="放大查看全国大学生光电设计竞赛华北区一等奖"><img width="1280" height="1790" src="./assets/previews/optics-north-award.webp" alt="全国大学生光电设计竞赛华北区一等奖" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>全国大学生光电设计竞赛华北区一等奖</figcaption></figure></div></div><dl class="facts"><div><dt>后续验证</dt><dd>扩大带袖带参考值的实测样本，核对训练和部署阶段的输入配置，独立评估泛化误差。</dd></div></dl></section>
 
-    <div class="folio-rail-layout folio-rail-technical"><nav class="case-toc folio-side-toc" id="page-toc" aria-label="本页目录"><strong>本页目录</strong><button class="folio-toc-toggle" type="button" aria-controls="page-toc-list" aria-expanded="true" hidden>本页目录 <span aria-hidden="true">▾</span></button><ol id="page-toc-list"><li><a href="#theory"><span aria-hidden="true">01</span>光学原理</a></li><li><a href="#work"><span aria-hidden="true">02</span>我的工作</a></li><li><a href="#algorithm"><span aria-hidden="true">03</span>Beat-SA 算法</a></li><li><a href="#app"><span aria-hidden="true">04</span>App 界面</a></li><li><a href="#challenges"><span aria-hidden="true">05</span>排障记录</a></li><li><a href="#engineering"><span aria-hidden="true">06</span>采样与硬件</a></li><li><a href="#outcome"><span aria-hidden="true">07</span>获奖与验证</a></li></ol></nav><div class="folio-rail-main">
-
-<section class="chapter wrap" id="theory" aria-labelledby="theory-title">
-      <div class="chapter-title"><span class="number">01</span><div><p class="eyebrow">光学原理</p><h2 id="theory-title">从干涉信号提取脉搏信息</h2></div></div>
-      <div class="theory-grid">
-        <div class="prose">
-          <h3>激光自混合干涉（SMI）</h3>
-          <p>桡动脉搏动会引起体表微小运动，改变激光器与目标之间的外腔光程。目标反射或散射的光返回激光腔，与腔内光场发生自混合，使输出信号随之变化。测到的是光程变化，不是 PPG 测量的血容量变化。</p>
-          
-        </div>
-        <div class="research-method">
-          
-          <h3>论文方法</h3>
-          <p>论文的一条路线先用连续小波变换（CWT）定位脉搏转折点，再由 Hilbert 变换计算相位，经相位展开重建脉搏波，最后提取特征输入 CNN。另一条路线直接从 CWT 时频图提取特征，减少完整波形重建的步骤。</p>
-          
-        </div>
-      </div>
-      <p class="paper-source">研究背景：Zhao, Y. 等，<i>Optics Express</i> 32(24), 42213–42224 (2024)。<a href="https://doi.org/10.1364/OE.534566">阅读原论文</a></p>
-      <ol class="signal-path" aria-label="测量数据链路">
-        <li><b>采下来</b><span>激光头 → ADS8688 / STM32<br>把模拟信号变成连续采样点</span></li>
-        <li><b>传上去</b><span>串口 → ESP32 → HTTP<br>组织帧、上传并保留原始文件</span></li>
-        <li><b>算出来</b><span>服务器解析 → 算法调用<br>对齐采样率，输出估计结果</span></li>
-        <li><b>存下并回看</b><span>Express / MySQL → App<br>按设备与时间查询记录、波形</span></li>
-      </ol>
-    </section>
-
-    <section class="chapter wrap" id="work" aria-labelledby="work-title">
-      <div class="chapter-title"><span class="number">02</span><div><p class="eyebrow">分工</p><h2 id="work-title">我负责的工作</h2></div></div>
-      <div class="work-list">
-        <article><div class="work-label"><span>A / 应用层</span><h3>App 全部前后端</h3><small>uni-app · Vue 3 · Express · MySQL</small></div><div><p>开发登录与账户绑定、设备管理、健康记录和测量回看。共享设备按每次测量的实际使用者归档，而不是按设备所有者归档。</p><p>前端发布检查 7/7、后端测试 46/46，H5 构建通过；真机及微信发布仍需回归。</p></div></article>
-        <article><div class="work-label"><span>B / 通信层</span><h3>ESP32 到服务器的链路</h3><small>UART · 二进制帧 · HTTP 上传</small></div><div><p>ESP32 接收 STM32 的采样数据并上传。服务端校验帧、保存原始波形与元信息，再调用算法；估算异常时，可以重放同一次采集，分别排查传输、解析和模型。</p></div></article>
-        <article><div class="work-label"><span>C / 算法工程</span><h3>复现论文，尝试自注意力</h3><small>MATLAB Runtime · Python · 训练数据整理</small></div><div><p>以老师的论文为起点复现信号处理方法，研究连续心搏的自注意力，并将 Beat-SA 接入当前服务端代码。</p></div></article>
-      </div>
-    </section>
-
-    <section class="algorithm-section" id="algorithm" aria-labelledby="algorithm-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">03</span><div><p class="eyebrow">当前代码中的算法链路</p><h2 id="algorithm-title">Beat-SA：用连续心搏做血压估算</h2></div></div>
-      <p class="section-lead">我以老师论文的信号处理方法为起点，探索把自注意力用在连续心搏上。服务端先运行 CNN；CNN 未通过时，再尝试相位重建和 Beat-SA。</p>
-      <ol class="algorithm-flow" aria-label="Beat-SA 处理步骤">
-        <li><b>筛选原始波形</b><span>解析采样帧并检查有效信号。符合协议的短记录使用实际收到的数据，不补零拉长。</span></li>
-        <li><b>重建相位与脉搏</b><span>在时频图中跟踪脊线，再重建相位和脉搏波，检查信号是否符合脉搏特征。</span></li>
-        <li><b>提取逐搏特征</b><span>对合格心搏逐搏提取 5 项特征；每 5 搏组成一个窗口，下一窗口向前移动 2 搏。</span></li>
-        <li><b>在心搏之间做注意力</b><span>每搏投影到 64 维，加上位置编码，再用 4 头自注意力让窗口内的 5 搏交换信息。</span></li>
-        <li><b>输出两个估算值</b><span>对心搏表示取均值，一次输出收缩压和舒张压；多个窗口分别推理，再各取中位数。</span></li>
-      </ol>
-      <div class="algorithm-grid">
-        <article class="model-card" id="self-attention">
-          <h3>自注意力比较的是哪五个位置？</h3>
-          <div class="model-stack"><span>5 搏 × 5 特征</span><i>→</i><span>5 搏 × 64 维</span><i>→</i><span>4 头自注意力</span><i>→</i><span>SBP / DBP</span></div>
-          <p>序列的每个位置是一搏，不是一个手工特征。位置编码保留先后顺序；注意力在池化之前执行，所以不同心搏的表示能相互影响。</p>
-        </article>
-        <article class="model-card">
-          <h3>有效心搏不够时怎么处理？</h3>
-          <p>通过质量检查且只有 2–4 个有效心搏时，若相位回归给出合法结果，就用回归备用，并在诊断里记录路径和心搏数。不拼凑五搏；两条预测路径都不能给出合格结果时拒测。</p>
-        </article>
-      </div>
-    </div></section>
-
-    <section class="app-section" id="app" aria-labelledby="app-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">04</span><div><p class="eyebrow">2026.11</p><h2 id="app-title">App：测量、记录与回看</h2></div></div>
-      <p class="section-lead">「今日」「健康」「趋势」使用演示数据；「我的」保留原截图。</p>
-      <div class="app-gallery" aria-label="四个 App 界面"><figure><button class="image-button" data-lightbox type="button" aria-label="放大今日页"><img src="./assets/app-demo-today.png" loading="lazy" width="672" height="1408" alt="微光 App 今日页：测量入口与最近估算"></button><figcaption><h3>今日</h3><p>从首页发起测量，查看最近一次估算和生活解读入口。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大健康页"><img src="./assets/app-demo-health.png" loading="lazy" width="672" height="1408" alt="微光 App 健康页：每日目标和日常录入"></button><figcaption><h3>健康</h3><p>集中查看每日目标、感受和生活记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大趋势页"><img src="./assets/app-demo-trend.png" loading="lazy" width="672" height="1408" alt="微光 App 趋势页：日周月年与心率、血压切换"></button><figcaption><h3>趋势</h3><p>按日、周、月、年切换，回看存储记录。</p></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大新版我的页截图"><img width="1114" height="4096" data-folio-size loading="lazy" src="./assets/app-v2-profile.jpg" alt="新版 App 我的页：界面风格、使用模式、资料、设备、波形、隐私与家庭关怀入口"></button><figcaption><h3>我的</h3><p>统一管理个人资料、采集设备、历史波形、账户安全、隐私和家庭关怀。</p></figcaption></figure></div><div class="app-gallery-notes">      <div class="app-update-grid"><article><b>账户体系</b><span>短信 / 邮箱 / 微信登录与绑定、资料同步、头像裁剪</span></article><article><b>设备与数据</b><span>设备管理、测量记录、波形与趋势；共享设备按实际使用者归属</span></article><article><b>健康服务</b><span>睡眠与女性周期等健康流程，并由后端提供对应数据能力</span></article><article><b>多端发布</b><span>H5、App、微信小程序配置，以及隐私和法律页面</span></article></div>
-      <div class="app-engineering-notes"><article><b>接口调试与前后端联调</b><p>使用 Postman 调试 HTTP 接口，检查请求与响应，配合 App 与服务端联调。</p></article><article><b>共享设备的数据归属</b><p>设备绑定只表示授权关系；每次测量另记实际使用者，使家庭成员共用一台样机时，记录不会全部归到设备所有者名下。</p></article><article><b>AI 解读的输入边界</b><p>仅在用户选择后组合最近测量、每日目标和健康录入生成生活信息整理；不把示例值当真值，不输出诊断、治疗或风险预警结论。</p></article></div>
-      </div>
-      
-      
-    </div></section>
-
-    <section class="challenge-section" id="challenges" aria-labelledby="challenges-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">05</span><div><p class="eyebrow">联调记录 / 现象、证据与处理</p><h2 id="challenges-title">我们实际遇到过的问题</h2></div></div>
-      <p class="section-lead">我负责设备与服务端通信、数据解析和 App 串接。下面的联调记录区分了 HTTP 重试、操作系统调度、模拟前端启动和历史数据解析。</p>
-      <div class="challenge-list">
-        <article><header><p class="eyebrow">01 / ESP32 → 服务端</p><h3>首包超时后，HTTP 重试也连续失败</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>把激光预热从 1 秒改成 2 秒后，ESP32 能建立会话并通过证书校验，但首个 4,000 字节数据块上传超时，随后多次重试也失败。</dd></div>
-          <div><dt>怎么排查</dt><dd>对照设备和接收服务日志，服务端收到了请求头，但没读到正文。再查 ESP32 代码，发现 HTTP 传输失败后直接返回错误，没有关闭异常连接，重试仍可能沿用这条连接。</dd></div>
-          <div><dt>处理结果</dt><dd>回到 1 秒是对照排查。实际修复是在传输报错后先关闭异常连接，再返回错误，让下一次重试重新建立连接。保留 2 秒预热复测，上传恢复。修复针对的是失败后的重试，不把延长预热当作网络故障的根因。</dd></div>
-        </dl></article>
-        <article><header><p class="eyebrow">02 / 采集 → 算法输入</p><h3>旧帧头写着两路，固件实际只发一路</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>历史 STM32 帧头沿用 <code>ch=2</code>，但固件按顺序发送的是单通道 16 位采样。按双通道交织拆包，会把相邻样本误分到两路。</dd></div>
-          <div><dt>怎么排查</dt><dd>以固件发送行为为准，交叉核对采样率、采集时长和原始字节数。以历史 8 秒采集为例，40 kHz 单通道应有 32 万个点、64 万字节有效载荷。</dd></div>
-          <div><dt>处理结果</dt><dd>按单通道解析，并把采样率、降采样和截窗分开核对。这样不会把点数减少误当成采集时长缩短。</dd></div>
-        </dl></article>
-        <article><header><p class="eyebrow">03 / 服务端 → App</p><h3>设备上传成功，不等于 App 有本次记录</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>预热回退后上传恢复，但服务端仍提示没有有效的本次测量确认。</dd></div>
-          <div><dt>怎么排查</dt><dd>先把原始波形接收与 App 测量确认分开看日志，确认失败的是后者。后续定位到操作系统调度中的任务饥饿：测量确认链路上的任务没能及时获得执行机会，并不是原始波形没传上来。</dd></div>
-          <div><dt>处理结果</dt><dd>这次记录只留在服务端，没有归入 App。上传链路已恢复，但记录未归属是另一个调度问题，不能靠修 HTTP 重试一起解决。</dd></div>
-        </dl></article>
-        <article><header><p class="eyebrow">04 / 模拟前端 → ADC</p><h3>上电后的首轮波形还没稳定</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>部分上电联调中，等待 1 秒后开始采集，ADC 前的信号仍有启动暂态，首次 8 秒采集未能得到可用结果。</dd></div>
-          <div><dt>怎么分析</dt><dd>加入隔直后，耦合电容和它看到的等效电阻构成高通。电容越大，低频成分越不易被衰减，但启动暂态也可能更慢；贸然减小电容会抬高截止频率，可能改变原始脉搏波形。这不只是激光功率是否稳定的问题。</dd></div>
-          <div><dt>怎么处理</dt><dd>优先采用 2 秒准备时间，而不是先换小电容。准备时间用来等模拟前端稳定，电容取值则要兼顾波形的低频保真；不能把这两件事与网络超时混在一起。</dd></div>
-        </dl></article>
-        <article><header><p class="eyebrow">05 / 流式传输</p><h3>上传没报错，也可能跟不上采集</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>一次成功测量的日志里，服务端累计收到的采样时长明显落后于实际经过时间。</dd></div>
-          <div><dt>怎么排查</dt><dd>在相同时间轴上对照服务端收到的采样时长和理想实时上传线，区分“传得慢”和“请求失败”。这条曲线用来识别上传进度落后，不用来推断链路的带宽上限。</dd></div>
-          <div><dt>修复结果</dt><dd>修正 HTTP 重试逻辑后复测，上传进度不再落后。上传掉队与首包超时后连续重试失败，在同一次修复中得到解决。</dd></div>
-        </dl></article>
-        <article id="analog"><header><p class="eyebrow">06 / 光电信号 → 运放</p><h3>最初的干涉信号只有 3–4 mV</h3></header><dl>
-          <div><dt>怎么发现</dt><dd>调试早期样板时，干涉信号只有约 3–4 mV，幅度比预期小。</dd></div>
-          <div><dt>怎么排查</dt><dd>回查运放前端，发现两处设计问题：信号通路没有隔直，小信号增益也不够。前者会把直流分量带入后级，后者让想采集的交流干涉信号放大不足。</dd></div>
-          <div><dt>修复结果</dt><dd>在原板上通过飞线补做隔直、调整小信号增益，解决了干涉波形幅度过小的问题。这个修改针对信号调理；上电后要给耦合网络留出稳定时间，是后续另一个问题。</dd></div>
-        </dl><div class="scope-evidence"><h4>飞线前后 · 示波器实拍</h4><div class="scope-comparison"><figure><button class="image-button" data-lightbox type="button" aria-label="放大飞线前示波器照片"><img loading="lazy" width="1919" height="1080" src="./assets/scope-before.jpg" alt="飞线前，示波器峰峰值读数为 4.31 毫伏"></button><figcaption><strong>飞线前 · 4.31 mVpp</strong><span>屏幕设置：10 mV/div · 5 ms/div</span></figcaption></figure><figure><button class="image-button" data-lightbox type="button" aria-label="放大飞线后示波器照片"><img loading="lazy" width="1706" height="1279" src="./assets/scope-after.jpg" alt="飞线后，示波器峰峰值读数为 52.0 毫伏"></button><figcaption><strong>飞线后 · 52.0 mVpp</strong><span>屏幕设置：20 mV/div · 2 ms/div</span></figcaption></figure></div><p class="caption-note">档位不同，请比较峰峰值读数，而不是屏幕格数。这不是同条件增益标定。</p></div></article>
-      </div>
-    </div></section>
-
-    <section class="chapter wrap" id="engineering" aria-labelledby="engineering-title">
-      <div class="chapter-title"><span class="number">06</span><div><p class="eyebrow">工程实现 / 输入一致性与数据追溯</p><h2 id="engineering-title">采样、传输与硬件实现</h2></div></div>
-      <div class="sampling-strip"><div><strong>40 kHz</strong><span>单通道实际采样</span></div><div><strong>16 bit</strong><span>每点 2 字节</span></div><div><strong>1,152,000</strong><span>UART 波特率，不是采样率</span></div><div><strong>20 kHz</strong><span>模型输入的采样率</span></div></div>
-      <div class="engineering-grid"><div>
-        <h3>8 秒采集的带宽预算</h3>
-        <p>以下以历史 8 秒采集配置做带宽计算，不等同于国赛流程图中的 10 秒组窗。连续单通道采集，每个采样点占 2 字节：</p>
-        <div class="calculation"><p><b>40,000 点/秒 × 8 秒</b><span>= 320,000 个采样点</span></p><p><b>320,000 点 × 2 字节</b><span>= 640,000 字节（不含帧头）</span></p></div>
-        <p>若 UART 使用 8N1，每字节含起始位和停止位，共占 10 bit。1,152,000 baud 对应理论上限 115,200 字节/秒；连续采样负载为 80,000 字节/秒。只算负载的理想发送时间约 5.56 秒，还要留出帧头、处理间隙与实际通信开销，不能把它当作完整测量耗时。</p>
-        <p>40 kHz 的 8 秒数据降到 20 kHz 后约为 160,000 点，时长仍是 8 秒。该历史适配路径再取前 100,000 点，才得到模型使用的 5 秒输入。<strong>降采样是改变点数，不是让 8 秒自动变成 4 秒。</strong></p>
-      </div><div class="engineering-notes">
-        
-        <article><h3>为什么必须保存原始帧？</h3><p>只保存血压结果就无法复查输入。原始二进制与元信息一起保留，便于离线重放、核对字节数和重新解析；重传去重与算法队列则用于减少重复任务和文件互相覆盖。</p></article>
-        <article><h3>数据库在这里负责什么？</h3><p><code>users</code> 保存账户，<code>user_devices</code> 保存用户与设备的绑定关系，<code>user_health_data</code> 保存测量结果。后端按鉴权身份、设备和时间查询，App 再呈现记录与聚合趋势；原始波形文件与结构化结果分开管理。</p></article>
-      </div></div>
-      <div class="hardware-v2"><div class="hardware-v2-copy"><p class="eyebrow">SECOND-GENERATION HARDWARE / 2026.11</p><h3>第二版三层硬件</h3><p>新硬件采用底板、激光头板与顶板三层结构。底板集成 ESP32-S3、Type-C、电池充放电、升压 / 降压、Wi-Fi 天线、显示与按键接口；顶板承担 ADS8688 采集、输入滤波、跨阻放大与低通滤波，并提供激光恒流驱动和模拟电源；中间激光头板完成光学接口与板间连接。</p><p>已归档三层 STEP 模型、按键板和激光板 Gerber，以及 PDF / FreeCAD 工程资料。</p><a class="hardware-museum-link" href="https://chenyidan2006.github.io/maiji-hardware-museum/" target="_blank" rel="noreferrer"><strong>查看三层硬件模型 ↗</strong></a></div><div class="hardware-v2-gallery"><figure><button class="image-button" data-lightbox type="button" aria-label="放大第二版三层电路板3D建模图"><img width="1876" height="1246" data-folio-size loading="lazy" src="./assets/hardware-v2-3d.png" alt="第二版底板、激光头板与顶板三层电路板3D展开建模示意图"></button><figcaption>三层电路板 3D 建模 · 展开视图</figcaption></figure></div></div>
-      
-    </section>
-
-    <section class="outcome" id="outcome" aria-labelledby="outcome-title"><div class="wrap">
-      <div class="chapter-title"><span class="number">07</span><div><p class="eyebrow">结果与下一步</p><h2 id="outcome-title">获奖与验证</h2></div></div>
-      <div class="outcome-grid"><div class="award-gallery"><a href="./smi.html#poster"><img loading="lazy" src="./assets/ican-national-poster-full.jpg" width="1800" height="2700" alt="脉迹知康国赛整版海报"><span>查看国赛整版海报</span></a></div><div>
-        <h3>竞赛与立项</h3><p>团队获第二十届 iCAN 大学生创新创业大赛全国总决赛创新赛道一等奖。此前获 2026 年 iCAN 北京赛区二等奖及第十四届全国大学生光电设计竞赛华北区赛一等奖。iCAN 参赛项目名称为“脉迹 SMI 无袖带连续血压监测系统”。项目另获全国大学生创新创业训练计划立项，目前仍在实施中。</p>
-        <dl class="status-list"><div><dt>已经形成</dt><dd>采集原型、ESP32 上传、服务器算法调用、数据库与 App 展示的工程链路；2026 年 11 月归档第二版结构件、Gerber 制板资料及新版 App/后端代码。</dd></div><div><dt>正在完善</dt><dd>新版 App 的多端发布与真实设备回归、第二版硬件整机联调、采集与模型输入的一致性，以及服务器部署版本同步。</dd></div><div><dt>仍需验证</dt><dd>扩大带袖带参考值的真实样本；确认模型输入与原始训练流程的一致性；独立评估泛化误差。演示兜底与占位数据不能算作算法有效结果。</dd></div></dl>
-        <p class="boundary">这是科研与竞赛原型，未完成临床验证，不用于诊断。</p>
-      </div></div>
-      
-    </div></section>
-  </div></div>
-</main>
-  <footer class="wrap"><a href="./home.html">← 返回作品集</a><span>内容更新于 2026.12.07</span></footer>
-  <dialog class="lightbox" aria-label="图片原图预览"><div class="lightbox-toolbar" aria-label="图片缩放工具"><button class="lightbox-close" type="button" aria-label="关闭图片预览">关闭 ×</button><button type="button" data-zoom-out aria-label="缩小图片">−</button><button type="button" data-zoom-fit>适应宽度</button><button type="button" data-zoom-original>100% 原图</button><button type="button" data-zoom-in aria-label="放大图片">＋</button><output class="lightbox-zoom" aria-live="polite">100%</output></div><div class="lightbox-stage"><img alt="" draggable="false"></div><p class="lightbox-caption"></p></dialog>
-  <script src="./script.js"></script>
-</body>
-</html>
+<div class="related"><a class="more" href="./index.html#smi"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回列表</a><a class="next" href="./fpga.html"><small>接着看</small>FPGA 多功能计算器<svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div></main>
+ <dialog class="viewer" aria-label="图片查看器"><div class="bar"><span class="number"></span><span class="caption"></span><button type="button" class="icon quit" aria-label="关闭图片"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="frame"><img alt="" decoding="async"></div><div class="vtools"><button type="button" class="icon prev" aria-label="上一张"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icon less" aria-label="缩小"><svg aria-hidden="true" class="i i-minus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19"/></svg></button><button class="fit">适应窗口</button><button class="icon plus" aria-label="放大"><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></button><button type="button" class="icon next-img" aria-label="下一张"><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a class="raw" rel="noopener" target="_blank">原图 <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog><footer class="foot wrap"><span>© 2026 陈一丹</span><a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">GitHub <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ <a href="#top">回到顶部 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer></body></html>
