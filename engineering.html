@@ -1,30 +1,574 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>课程基础与工程笔记 · 陈一丹</title><meta name="description" content="我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。"><meta name="theme-color" content="#0a1118">
-<link rel="canonical" href="https://chenyidan2006.github.io/cv/engineering.html">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="课程基础与工程笔记 · 陈一丹"><meta property="og:description" content="我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。">
-<meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://chenyidan2006.github.io/cv/engineering.html"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="./yidan.svg">
-<script>try{if(localStorage.getItem('yc-light')==='true')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="./studio.css"><script defer src="./studio.js"></script>
-</head><body id="top" class="casepage">
-<a class="skip" href="#main">跳到正文</a>
-<header class="sitehead"><div class="wrap topbar">
-<a class="identity" aria-label="陈一丹，返回首页" href="./index.html"><svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true"><path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z"/><path d="M24 23h6v6h-6z"/></svg><span>Yidan Chen</span></a>
-<nav id="nav" class="nav" aria-label="主导航"><a href="./index.html#top">首页</a><a href="./index.html#projects">精选项目</a><a href="./index.html#coursework">课程实验</a><a href="./index.html#about" aria-current="location">关于我</a></nav>
-<div class="tools"><button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题"><svg aria-hidden="true" class="i i-theme" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" class="i i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><a href="https://github.com/chenyidan2006" class="icon github" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"/></svg></a>
-<a class="cv-link" data-resume href="./assets/chen-yidan-resume.pdf" target="_blank" rel="noopener">详细简历 PDF <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button type="button" class="icon menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div></header><main id="main" class="wrap detail"><div id="content"><a class="back" href="./index.html#about"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回首页</a>
- <section class="case-hero full"><div class="case-intro"><a class="case-role" href="./index.html#projects" hidden></a><div class="kicker">电子信息工程　2028 届本科生</div><h1>课程基础与工程笔记</h1><p>我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。</p><ul class="tags"><li>数字系统</li><li>信号处理</li><li>嵌入式开发</li></ul></div></section><div class="columns"><aside id="page-toc" class="rail"><button class="toc-button" type="button" aria-expanded="false" aria-controls="page-toc-list">本页目录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><p>本页目录</p><nav id="page-toc-list" aria-label="本页目录"><a href="#smi"><small>01</small>采集与通信</a><a href="#road"><small>02</small>实车联调</a><a href="#display"><small>03</small>显示节拍实测</a><a href="#courses"><small>04</small>专业课程</a></nav></aside><div class="reading">
-<section id="smi" class="topic"><span class="seq">01</span><h2>有了波形，为什么没有记录？</h2><p>设备端显示上传成功，App 的历史列表却是空的。接收服务确实保存了文件。继续查测量日志，才发现上传时没有有效的使用者确认，后台无法把这段数据归到用户账户下。</p><p>排查时我把几个问题分开看。接收字节数与采样配置是否吻合？算法能否读到完整波形？本次测量是否已经确认归属？这样就能区分传输、解析和业务状态之间的故障。</p><a class="more" href="./smi.html#challenges">查看脉迹知康的六次排障 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></section>
-<section id="road" class="topic"><span class="seq">02</span><h2>路面变了，车为什么开始跑偏？</h2><p>相机角度决定图像里的车道中心，底盘转向还受车速和轮胎抓地力影响。调小车时，我先对齐车载画面、分割结果和巡线偏差，再对照控制节点输出与车辆动作。这样可以缩小排查范围，决定下一次试跑要改哪一个参数。</p><a class="more" href="./road-recognition.html#debug">查看赛道实拍与联调记录 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></section>
-<section class="topic" id="display"><span class="seq">03</span><h2>为什么滚动停了一秒，数字还一直亮着？</h2><p>我把超出八位的结果先锁存在 BCD 寄存器里。滚动控制决定从哪里开始读八个字符，扫描控制决定这一拍点亮其中哪一位。两个模块同时运行。</p><dl class="facts"><div><dt>扫描看哪一位亮</dt><dd>50 MHz 时钟下，8,192 个周期选通一位，约 163.84 μs。完整扫一轮约为 1.31 ms，约每秒 763 轮。</dd></div><div><dt>滚动看内容何时变</dt><dd>第一次填满八位时保留 1 秒，之后每 0.5 秒移动一个字符。每次移动之间，八位数码管已经完整扫描了约 381 轮。</dd></div></dl><p>如果数字顺序整体错了一位，我先查窗口读取起点。如果某个位置一直不亮，我再查该位的位选、段码和连接。</p><a class="more" href="./fpga.html#board-demo">看上板连续运算和滚动实拍 ↗</a></section>
-<section id="courses" class="topic"><span class="seq">04</span><h2>课程基础</h2><dl class="facts"><div><dt>电子与电路</dt><dd>电路与系统、电子电路、数字电路、固体电子学、电磁学Ⅰ。</dd></div><div><dt>数学与编程</dt><dd>线性代数、概率与统计、C 语言、Java、数据结构与算法。</dd></div><div><dt>本学期</dt><dd>数字系统设计、微控制器、信号与系统、电子线路与原理、操作系统、电磁学Ⅱ。</dd></div></dl><a class="more" href="./coursework.html">查看 STM32、C 与 COMSOL 实验 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></section>
+<!-- 工程笔记。按问题记录排查思路和课程基础。
+  手动修改时可搜索下方中文注释定位内容。
+  样式在 studio.css，岗位资料及交互在 studio.js。
+  图片原图在 assets，页面预览在 assets/previews。 -->
 
-<div class="related"><a class="more" href="./index.html#about"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回首页</a><a class="next" href="./fpga.html"><small>接着看</small>FPGA 多功能计算器<svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div></main>
- <dialog class="viewer" aria-label="图片查看器"><div class="bar"><span class="number"></span><span class="caption"></span><button type="button" class="icon quit" aria-label="关闭图片"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="frame"><img alt="" decoding="async"></div><div class="vtools"><button type="button" class="icon prev" aria-label="上一张"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icon less" aria-label="缩小"><svg aria-hidden="true" class="i i-minus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19"/></svg></button><button class="fit">适应窗口</button><button class="icon plus" aria-label="放大"><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></button><button type="button" class="icon next-img" aria-label="下一张"><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a class="raw" rel="noopener" target="_blank">原图 <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog><footer class="foot wrap"><span>© 2026 陈一丹</span><a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">GitHub <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
- <a href="#top">回到顶部 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer></body></html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>课程基础与工程笔记 · 陈一丹</title>
+    <meta
+      name="description"
+      content="我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。"
+    />
+    <meta name="theme-color" content="#0a1118" />
+    <link rel="canonical" href="https://chenyidan2006.github.io/cv/engineering.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="课程基础与工程笔记 · 陈一丹" />
+    <meta
+      property="og:description"
+      content="我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。"
+    />
+    <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://chenyidan2006.github.io/cv/engineering.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./yidan.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('yc-light') === 'true')
+          document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+
+    <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
+    <link rel="stylesheet" href="./studio.css" />
+    <script defer src="./studio.js"></script>
+  </head>
+  <body id="top" class="casepage">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- 顶部导航。data-resume 会让简历链接跟随所选岗位，改文案时请保留这个属性。 -->
+    <header class="sitehead">
+      <div class="wrap topbar">
+        <a class="identity" aria-label="陈一丹，返回首页" href="./index.html">
+          <svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z" />
+            <path d="M24 23h6v6h-6z" />
+          </svg>
+          <span>Yidan Chen</span>
+        </a>
+        <nav id="nav" class="nav" aria-label="主导航">
+          <a href="./index.html#top">首页</a>
+          <a href="./index.html#projects">精选项目</a>
+          <a href="./index.html#coursework">课程实验</a>
+          <a href="./index.html#about" aria-current="location">关于我</a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题">
+            <svg
+              aria-hidden="true"
+              class="i i-theme"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+            </svg>
+          </button>
+          <a
+            href="https://github.com/chenyidan2006"
+            class="icon github"
+            aria-label="GitHub 个人主页"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-github"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cv-link"
+            data-resume
+            href="./assets/chen-yidan-resume.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            详细简历 PDF
+            <svg
+              aria-hidden="true"
+              class="i i-open"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="icon menu"
+            aria-label="展开导航"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18M3 17h18" /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 5 14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap detail">
+      <div id="content">
+        <a class="back" href="./index.html#about">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          返回首页
+        </a>
+
+        <!-- 项目开场。这里修改默认标题、角色、日期和简介；岗位切换可能用 studio.js 中的 cards 覆盖简介。 -->
+        <section class="case-hero full">
+          <div class="case-intro">
+            <a class="case-role" href="./index.html#projects" hidden></a>
+            <div class="kicker">电子信息工程　2028 届本科生</div>
+            <h1>课程基础与工程笔记</h1>
+            <p>
+              我喜欢从实物上的一个异常开始，找到能解释它的波形、日志或状态变化。这些笔记记录了测量归属、巡线偏差和数码管显示的排查过程。
+            </p>
+            <ul class="tags">
+              <li>数字系统</li>
+              <li>信号处理</li>
+              <li>嵌入式开发</li>
+            </ul>
+          </div>
+        </section>
+        <div class="columns">
+          <aside id="page-toc" class="rail">
+            <button
+              class="toc-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="page-toc-list"
+            >
+              本页目录
+              <svg
+                aria-hidden="true"
+                class="i i-down"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </button>
+            <p>本页目录</p>
+            <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
+            <nav id="page-toc-list" aria-label="本页目录">
+              <a href="#smi">
+                <small>01</small>
+                采集与通信
+              </a>
+              <a href="#road">
+                <small>02</small>
+                实车联调
+              </a>
+              <a href="#display">
+                <small>03</small>
+                显示节拍实测
+              </a>
+              <a href="#courses">
+                <small>04</small>
+                专业课程
+              </a>
+            </nav>
+          </aside>
+          <div class="reading">
+            <!-- 章节 · 有了波形，为什么没有记录？。本章 id 为 smi，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="smi" class="topic">
+              <span class="seq">01</span>
+              <h2>有了波形，为什么没有记录？</h2>
+              <p>
+                设备端显示上传成功，App
+                的历史列表却是空的。接收服务确实保存了文件。继续查测量日志，才发现上传时没有有效的使用者确认，后台无法把这段数据归到用户账户下。
+              </p>
+              <p>
+                排查时我把几个问题分开看。接收字节数与采样配置是否吻合？算法能否读到完整波形？本次测量是否已经确认归属？这样就能区分传输、解析和业务状态之间的故障。
+              </p>
+              <a class="more" href="./smi.html#challenges">
+                查看脉迹知康的六次排障
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </section>
+
+            <!-- 章节 · 路面变了，车为什么开始跑偏？。本章 id 为 road，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="road" class="topic">
+              <span class="seq">02</span>
+              <h2>路面变了，车为什么开始跑偏？</h2>
+              <p>
+                相机角度决定图像里的车道中心，底盘转向还受车速和轮胎抓地力影响。调小车时，我先对齐车载画面、分割结果和巡线偏差，再对照控制节点输出与车辆动作。这样可以缩小排查范围，决定下一次试跑要改哪一个参数。
+              </p>
+              <a class="more" href="./road-recognition.html#debug">
+                查看赛道实拍与联调记录
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </section>
+
+            <!-- 章节 · 为什么滚动停了一秒，数字还一直亮着？。本章 id 为 display，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section class="topic" id="display">
+              <span class="seq">03</span>
+              <h2>为什么滚动停了一秒，数字还一直亮着？</h2>
+              <p>
+                我把超出八位的结果先锁存在 BCD
+                寄存器里。滚动控制决定从哪里开始读八个字符，扫描控制决定这一拍点亮其中哪一位。两个模块同时运行。
+              </p>
+              <dl class="facts">
+                <div>
+                  <dt>扫描看哪一位亮</dt>
+                  <dd>
+                    50 MHz 时钟下，8,192 个周期选通一位，约 163.84 μs。完整扫一轮约为 1.31
+                    ms，约每秒 763 轮。
+                  </dd>
+                </div>
+                <div>
+                  <dt>滚动看内容何时变</dt>
+                  <dd>
+                    第一次填满八位时保留 1 秒，之后每 0.5
+                    秒移动一个字符。每次移动之间，八位数码管已经完整扫描了约 381 轮。
+                  </dd>
+                </div>
+              </dl>
+              <p>
+                如果数字顺序整体错了一位，我先查窗口读取起点。如果某个位置一直不亮，我再查该位的位选、段码和连接。
+              </p>
+              <a class="more" href="./fpga.html#board-demo">看上板连续运算和滚动实拍 ↗</a>
+            </section>
+
+            <!-- 章节 · 课程基础。本章 id 为 courses，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="courses" class="topic">
+              <span class="seq">04</span>
+              <h2>课程基础</h2>
+              <dl class="facts">
+                <div>
+                  <dt>电子与电路</dt>
+                  <dd>电路与系统、电子电路、数字电路、固体电子学、电磁学Ⅰ。</dd>
+                </div>
+                <div>
+                  <dt>数学与编程</dt>
+                  <dd>线性代数、概率与统计、C 语言、Java、数据结构与算法。</dd>
+                </div>
+                <div>
+                  <dt>本学期</dt>
+                  <dd>数字系统设计、微控制器、信号与系统、电子线路与原理、操作系统、电磁学Ⅱ。</dd>
+                </div>
+              </dl>
+              <a class="more" href="./coursework.html">
+                查看 STM32、C 与 COMSOL 实验
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </section>
+
+            <!-- 页尾的返回与下一项目链接；选定岗位时，JavaScript 会自动调整“接着看”的去向。 -->
+            <div class="related">
+              <a class="more" href="./index.html#about">
+                <svg
+                  aria-hidden="true"
+                  class="i i-back"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                返回首页
+              </a>
+              <a class="next" href="./fpga.html">
+                <small>接着看</small>
+                FPGA 多功能计算器
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="viewer" aria-label="图片查看器">
+      <div class="bar">
+        <span class="number"></span>
+        <span class="caption"></span>
+        <button type="button" class="icon quit" aria-label="关闭图片">
+          <svg
+            aria-hidden="true"
+            class="i i-close"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="frame"><img alt="" decoding="async" /></div>
+      <div class="vtools">
+        <button type="button" class="icon prev" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="icon less" aria-label="缩小">
+          <svg
+            aria-hidden="true"
+            class="i i-minus"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12H19" />
+          </svg>
+        </button>
+        <button class="fit">适应窗口</button>
+        <button class="icon plus" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="i i-zoom"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" class="icon next-img" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="i i-arrow"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <a class="raw" rel="noopener" target="_blank">
+          原图
+          <svg
+            aria-hidden="true"
+            class="i i-open"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <footer class="foot wrap">
+      <span>© 2026 陈一丹</span>
+      <a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">
+        GitHub
+        <svg
+          aria-hidden="true"
+          class="i i-open"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
+      <a href="#top">
+        回到顶部
+        <svg
+          aria-hidden="true"
+          class="i i-up"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>

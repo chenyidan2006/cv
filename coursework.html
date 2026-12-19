@@ -1,45 +1,995 @@
 <!doctype html>
+<!-- 课程实验。包含 STM32、C 语言游戏和 COMSOL 仿真。
+  手动修改时可搜索下方中文注释定位内容。
+  样式在 studio.css，岗位资料及交互在 studio.js。
+  图片原图在 assets，页面预览在 assets/previews。 -->
+
 <html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>课程实验 · 陈一丹</title><meta name="description" content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。"><meta name="theme-color" content="#0a1118">
-<link rel="canonical" href="https://chenyidan2006.github.io/cv/coursework.html">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="课程实验 · 陈一丹"><meta property="og:description" content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。">
-<meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://chenyidan2006.github.io/cv/coursework.html"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="./yidan.svg">
-<script>try{if(localStorage.getItem('yc-light')==='true')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="./studio.css"><script defer src="./studio.js"></script>
-</head><body id="top" class="casepage">
-<a class="skip" href="#main">跳到正文</a>
-<header class="sitehead"><div class="wrap topbar">
-<a class="identity" aria-label="陈一丹，返回首页" href="./index.html"><svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true"><path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z"/><path d="M24 23h6v6h-6z"/></svg><span>Yidan Chen</span></a>
-<nav id="nav" class="nav" aria-label="主导航"><a href="./index.html#top">首页</a><a href="./index.html#projects">精选项目</a><a href="./index.html#coursework" aria-current="location">课程实验</a><a href="./index.html#about">关于我</a></nav>
-<div class="tools"><button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题"><svg aria-hidden="true" class="i i-theme" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" class="i i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><a href="https://github.com/chenyidan2006" class="icon github" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"/></svg></a>
-<a class="cv-link" data-resume href="./assets/chen-yidan-resume.pdf" target="_blank" rel="noopener">详细简历 PDF <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button type="button" class="icon menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div></header><main id="main" class="wrap detail"><div id="content"><a class="back" href="./index.html#coursework"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回课程实验</a>
- <section class="case-hero full"><div class="case-intro"><a class="case-role" href="./index.html#projects" hidden></a><div class="kicker">北京工业大学　电子信息工程</div><h1>课程实验</h1><p>按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。</p><ul class="tags"><li>STM32</li><li>C</li><li>CMake</li><li>COMSOL</li></ul></div></section><div class="columns"><aside id="page-toc" class="rail"><button class="toc-button" type="button" aria-expanded="false" aria-controls="page-toc-list">本页目录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><p>本页目录</p><nav id="page-toc-list" aria-label="本页目录"><a href="#stm32"><small>01</small>STM32 测距</a><a href="#c-game"><small>02</small>C 语言蛇梯棋</a><a href="#em"><small>03</small>电磁场仿真</a></nav></aside><div class="reading">
-<section id="stm32" class="topic"><span class="seq">01</span><h2 id=stm32-title>按下按键，测距为什么停了？</h2><div class="split-fig"><div><p>把 HC-SR04 接到 NUCLEO-F446RE 上，串口持续输出距离，按下 B1 切换厘米和英寸。我写了两个版本的中断回调，观察哪些操作会让主循环停下来。</p><p>PA8 发出触发脉冲，轮询 PB0 上的回波电平。用 DWT 计时得到脉宽，再按声波往返距离换算单程距离。等待回波的超时设为 30 ms。</p></div><div class="grid-media c1 ">
-<figure><a class="zoom" href="./assets/stm32-wiring.jpg" data-zoom aria-label="放大查看开发板、测距模块与 ST-LINK 连接"><img width="1280" height="1707" src="./assets/previews/stm32-wiring.webp" alt="开发板、测距模块与 ST-LINK 连接" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>开发板、测距模块与 ST-LINK 连接</figcaption></figure></div></div><div class="grid-media c2 ">
-<figure><a class="zoom" href="./assets/stm32-serial-cm.jpg" data-zoom aria-label="放大查看Serial Monitor 输出厘米读数"><img width="1707" height="1280" src="./assets/previews/stm32-serial-cm.webp" alt="Serial Monitor 输出厘米读数" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>Serial Monitor 输出厘米读数</figcaption></figure>
-<figure><a class="zoom" href="./assets/stm32-serial-in.jpg" data-zoom aria-label="放大查看另一次测试中的英寸读数"><img width="1707" height="1280" src="./assets/previews/stm32-serial-in.webp" alt="另一次测试中的英寸读数" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>另一次测试中的英寸读数</figcaption></figure></div><h3>同一块板，两种中断回调</h3><p>B1 在 PC13 上触发下降沿中断。短回调只改变单位标志，用 150 ms 的间隔消抖，测距和串口发送仍交给主循环。另一版在中断中点亮 LED 并等待约一秒，串口读数随之暂停，退出中断后才继续更新。</p>
-<details ><summary>查看短回调代码与开发环境</summary><div class="panel"><pre tabindex="0"><code>/* 短回调中的单位切换 */
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>课程实验 · 陈一丹</title>
+    <meta
+      name="description"
+      content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。"
+    />
+    <meta name="theme-color" content="#0a1118" />
+    <link rel="canonical" href="https://chenyidan2006.github.io/cv/coursework.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="课程实验 · 陈一丹" />
+    <meta
+      property="og:description"
+      content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。"
+    />
+    <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://chenyidan2006.github.io/cv/coursework.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./yidan.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('yc-light') === 'true')
+          document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+
+    <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
+    <link rel="stylesheet" href="./studio.css" />
+    <script defer src="./studio.js"></script>
+  </head>
+  <body id="top" class="casepage">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- 顶部导航。data-resume 会让简历链接跟随所选岗位，改文案时请保留这个属性。 -->
+    <header class="sitehead">
+      <div class="wrap topbar">
+        <a class="identity" aria-label="陈一丹，返回首页" href="./index.html">
+          <svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z" />
+            <path d="M24 23h6v6h-6z" />
+          </svg>
+          <span>Yidan Chen</span>
+        </a>
+        <nav id="nav" class="nav" aria-label="主导航">
+          <a href="./index.html#top">首页</a>
+          <a href="./index.html#projects">精选项目</a>
+          <a href="./index.html#coursework" aria-current="location">课程实验</a>
+          <a href="./index.html#about">关于我</a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题">
+            <svg
+              aria-hidden="true"
+              class="i i-theme"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+            </svg>
+          </button>
+          <a
+            href="https://github.com/chenyidan2006"
+            class="icon github"
+            aria-label="GitHub 个人主页"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-github"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cv-link"
+            data-resume
+            href="./assets/chen-yidan-resume.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            详细简历 PDF
+            <svg
+              aria-hidden="true"
+              class="i i-open"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="icon menu"
+            aria-label="展开导航"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18M3 17h18" /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 5 14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap detail">
+      <div id="content">
+        <a class="back" href="./index.html#coursework">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          返回课程实验
+        </a>
+
+        <!-- 项目开场。这里修改默认标题、角色、日期和简介；岗位切换可能用 studio.js 中的 cards 覆盖简介。 -->
+        <section class="case-hero full">
+          <div class="case-intro">
+            <a class="case-role" href="./index.html#projects" hidden></a>
+            <div class="kicker">北京工业大学　电子信息工程</div>
+            <h1>课程实验</h1>
+            <p>
+              按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。
+            </p>
+            <ul class="tags">
+              <li>STM32</li>
+              <li>C</li>
+              <li>CMake</li>
+              <li>COMSOL</li>
+            </ul>
+          </div>
+        </section>
+        <div class="columns">
+          <aside id="page-toc" class="rail">
+            <button
+              class="toc-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="page-toc-list"
+            >
+              本页目录
+              <svg
+                aria-hidden="true"
+                class="i i-down"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </button>
+            <p>本页目录</p>
+            <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
+            <nav id="page-toc-list" aria-label="本页目录">
+              <a href="#stm32">
+                <small>01</small>
+                STM32 测距
+              </a>
+              <a href="#c-game">
+                <small>02</small>
+                C 语言蛇梯棋
+              </a>
+              <a href="#em">
+                <small>03</small>
+                电磁场仿真
+              </a>
+            </nav>
+          </aside>
+          <div class="reading">
+            <!-- 章节 · 按下按键，测距为什么停了？。本章 id 为 stm32，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="stm32" class="topic">
+              <span class="seq">01</span>
+              <h2 id="stm32-title">按下按键，测距为什么停了？</h2>
+              <div class="split-fig">
+                <div>
+                  <p>
+                    把 HC-SR04 接到 NUCLEO-F446RE 上，串口持续输出距离，按下 B1
+                    切换厘米和英寸。我写了两个版本的中断回调，观察哪些操作会让主循环停下来。
+                  </p>
+                  <p>
+                    PA8 发出触发脉冲，轮询 PB0 上的回波电平。用 DWT
+                    计时得到脉宽，再按声波往返距离换算单程距离。等待回波的超时设为 30 ms。
+                  </p>
+                </div>
+                <div class="grid-media c1">
+                  <!-- 图片 · 开发板、测距模块与 ST-LINK 连接。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/stm32-wiring.jpg"
+                      data-zoom
+                      aria-label="放大查看开发板、测距模块与 ST-LINK 连接"
+                    >
+                      <img
+                        width="1280"
+                        height="1707"
+                        src="./assets/previews/stm32-wiring.webp"
+                        alt="开发板、测距模块与 ST-LINK 连接"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>开发板、测距模块与 ST-LINK 连接</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="grid-media c2">
+                <!-- 图片 · Serial Monitor 输出厘米读数。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/stm32-serial-cm.jpg"
+                    data-zoom
+                    aria-label="放大查看Serial Monitor 输出厘米读数"
+                  >
+                    <img
+                      width="1707"
+                      height="1280"
+                      src="./assets/previews/stm32-serial-cm.webp"
+                      alt="Serial Monitor 输出厘米读数"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>Serial Monitor 输出厘米读数</figcaption>
+                </figure>
+
+                <!-- 图片 · 另一次测试中的英寸读数。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/stm32-serial-in.jpg"
+                    data-zoom
+                    aria-label="放大查看另一次测试中的英寸读数"
+                  >
+                    <img
+                      width="1707"
+                      height="1280"
+                      src="./assets/previews/stm32-serial-in.webp"
+                      alt="另一次测试中的英寸读数"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>另一次测试中的英寸读数</figcaption>
+                </figure>
+              </div>
+              <h3>同一块板，两种中断回调</h3>
+              <p>
+                B1 在 PC13 上触发下降沿中断。短回调只改变单位标志，用 150 ms
+                的间隔消抖，测距和串口发送仍交给主循环。另一版在中断中点亮 LED
+                并等待约一秒，串口读数随之暂停，退出中断后才继续更新。
+              </p>
+              <details>
+                <summary>查看短回调代码与开发环境</summary>
+                <div class="panel">
+                  <pre tabindex="0"><code>/* 短回调中的单位切换 */
 distance_unit_inches ^= 1U;
 
 /* 主循环读取标志并输出距离 */
-PrintDistance(distance_unit_inches);</code></pre><p>通过 STM32CubeMX 配置 GPIO、USART2 和 EXTI，使用 CMake、Ninja 与 ARM GCC 构建工程。ST-LINK 通过 SWD 下载调试，串口波特率为 115200。</p></div></details><p class="note">回调缩短后，主循环中的回波轮询和串口发送仍有等待时间。这两张照片只记录了单位切换，现场没有同步记录尺量参考值。</p></section>
-<section id="c-game" class="topic"><span class="seq">02</span><h2>蛇梯棋存档里少不了谁的回合</h2><p>这是一款我独立用 C 写的命令行多人游戏。开局可以设置棋盘边长、蛇和梯子的数量。轮到玩家掷骰子时，先按点数移动，再根据落点决定是否跳转到其他格子。</p><p>只存棋盘和棋子位置，重启后就不知道该由谁掷骰子。我把当前玩家和回合也写入文件。下面这次测试中，第一位玩家走到第 5 格后存档，重新启动再读档，轮到第二位玩家继续。</p><div class="grid-media c2 ">
-<figure><a class="zoom" href="./assets/course-run-snake.png" data-zoom aria-label="放大查看第一位玩家掷完骰子，轮到第二位"><img width="840" height="622" src="./assets/previews/course-run-snake.webp" alt="第一位玩家掷完骰子，轮到第二位" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>第一位玩家掷完骰子，轮到第二位</figcaption></figure>
-<figure><a class="zoom" href="./assets/course-run-resume.png" data-zoom aria-label="放大查看读档后棋盘、位置和当前玩家都已恢复"><img width="840" height="277" src="./assets/previews/course-run-resume.webp" alt="读档后棋盘、位置和当前玩家都已恢复" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>读档后棋盘、位置和当前玩家都已恢复</figcaption></figure></div></section>
-<section id="em" class="topic"><span class="seq">03</span><h2>从电场分布到局部热点</h2><p>我用 COMSOL 分别观察边缘场、趋肤效应、光纤模式与微波加热。读图时先看物理量和色标，再比较空间分布。</p><div id="electro-magnet-pair"><h3>边缘效应与趋肤效应</h3><span id="skin-effect"></span><div class="grid-media c2 ">
-<figure><a class="zoom" href="./assets/course-em-fringing.png" data-zoom aria-label="放大查看平行板电容的电势等值线在极板边缘向外弯曲。"><img width="1077" height="533" src="./assets/previews/course-em-fringing.webp" alt="平行板电容的电势等值线在极板边缘向外弯曲。" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>平行板电容的电势等值线在极板边缘向外弯曲。</figcaption></figure>
-<figure><a class="zoom" href="./assets/course-em-skin.png" data-zoom aria-label="放大查看20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。"><img width="894" height="533" src="./assets/previews/course-em-skin.webp" alt="20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。</figcaption></figure></div></div><div id="fiber-modes"><h3>同一根光纤里的两种模式</h3><p>基模的电场模在纤芯中心最强。另一幅图展示纵向电场和纵向磁场，适合观察高阶模的空间结构。两幅图的颜色代表不同物理量。</p><div class="grid-media c2 ">
-<figure><a class="zoom" href="./assets/course-em-fiber.png" data-zoom aria-label="放大查看基模，电场模 |E|，有效折射率约 1.4457"><img width="894" height="527" src="./assets/previews/course-em-fiber.webp" alt="基模，电场模 |E|，有效折射率约 1.4457" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>基模，电场模 |E|，有效折射率约 1.4457</figcaption></figure>
-<figure><a class="zoom" href="./assets/course-em-fiber-longitudinal.png" data-zoom aria-label="放大查看高阶模，纵向分量 Eᶻ 与 Hᶻ"><img width="894" height="527" src="./assets/previews/course-em-fiber-longitudinal.webp" alt="高阶模，纵向分量 Eᶻ 与 Hᶻ" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>高阶模，纵向分量 Eᶻ 与 Hᶻ</figcaption></figure></div></div><div id="microwave"><h3>微波炉里的马铃薯为什么受热不均？</h3><p>从矩形波导馈入 2.45 GHz 的 TE₁₀ 模，反射叠加后，腔内电场强弱不一。我把马铃薯中的电磁损耗密度作为热源，分别计算加热 5 秒和 10 秒后的温度。截面上的热点说明，仅靠中心温度很难反映整个样品的受热情况。</p><div class="grid-media c3 ">
-<figure><a class="zoom" href="./assets/course-em-oven-field.png" data-zoom aria-label="放大查看炉腔中的电场分布"><img width="901" height="533" src="./assets/previews/course-em-oven-field.webp" alt="炉腔中的电场分布" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>炉腔中的电场分布</figcaption></figure>
-<figure><a class="zoom" href="./assets/course-em-oven-loss.png" data-zoom aria-label="放大查看样品中的电磁损耗密度"><img width="901" height="533" src="./assets/previews/course-em-oven-loss.webp" alt="样品中的电磁损耗密度" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>样品中的电磁损耗密度</figcaption></figure>
-<figure><a class="zoom" href="./assets/course-em-oven-temperature.png" data-zoom aria-label="放大查看加热 10 秒后的温度仿真"><img width="901" height="533" src="./assets/previews/course-em-oven-temperature.webp" alt="加热 10 秒后的温度仿真" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>加热 10 秒后的温度仿真</figcaption></figure></div></div></section>
-<div class="related"><a class="more" href="./index.html#coursework"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回列表</a><a class="next" href="./engineering.html"><small>接着看</small>课程基础与工程笔记<svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div></main>
- <dialog class="viewer" aria-label="图片查看器"><div class="bar"><span class="number"></span><span class="caption"></span><button type="button" class="icon quit" aria-label="关闭图片"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="frame"><img alt="" decoding="async"></div><div class="vtools"><button type="button" class="icon prev" aria-label="上一张"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icon less" aria-label="缩小"><svg aria-hidden="true" class="i i-minus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19"/></svg></button><button class="fit">适应窗口</button><button class="icon plus" aria-label="放大"><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></button><button type="button" class="icon next-img" aria-label="下一张"><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a class="raw" rel="noopener" target="_blank">原图 <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog><footer class="foot wrap"><span>© 2026 陈一丹</span><a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">GitHub <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
- <a href="#top">回到顶部 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer></body></html>
+PrintDistance(distance_unit_inches);</code></pre>
+                  <p>
+                    通过 STM32CubeMX 配置 GPIO、USART2 和 EXTI，使用 CMake、Ninja 与 ARM GCC
+                    构建工程。ST-LINK 通过 SWD 下载调试，串口波特率为 115200。
+                  </p>
+                </div>
+              </details>
+              <p class="note">
+                回调缩短后，主循环中的回波轮询和串口发送仍有等待时间。这两张照片只记录了单位切换，现场没有同步记录尺量参考值。
+              </p>
+            </section>
+
+            <!-- 章节 · 蛇梯棋存档里少不了谁的回合。本章 id 为 c-game，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="c-game" class="topic">
+              <span class="seq">02</span>
+              <h2>蛇梯棋存档里少不了谁的回合</h2>
+              <p>
+                这是一款我独立用 C
+                写的命令行多人游戏。开局可以设置棋盘边长、蛇和梯子的数量。轮到玩家掷骰子时，先按点数移动，再根据落点决定是否跳转到其他格子。
+              </p>
+              <p>
+                只存棋盘和棋子位置，重启后就不知道该由谁掷骰子。我把当前玩家和回合也写入文件。下面这次测试中，第一位玩家走到第
+                5 格后存档，重新启动再读档，轮到第二位玩家继续。
+              </p>
+              <div class="grid-media c2">
+                <!-- 图片 · 第一位玩家掷完骰子，轮到第二位。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/course-run-snake.png"
+                    data-zoom
+                    aria-label="放大查看第一位玩家掷完骰子，轮到第二位"
+                  >
+                    <img
+                      width="840"
+                      height="622"
+                      src="./assets/previews/course-run-snake.webp"
+                      alt="第一位玩家掷完骰子，轮到第二位"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>第一位玩家掷完骰子，轮到第二位</figcaption>
+                </figure>
+
+                <!-- 图片 · 读档后棋盘、位置和当前玩家都已恢复。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/course-run-resume.png"
+                    data-zoom
+                    aria-label="放大查看读档后棋盘、位置和当前玩家都已恢复"
+                  >
+                    <img
+                      width="840"
+                      height="277"
+                      src="./assets/previews/course-run-resume.webp"
+                      alt="读档后棋盘、位置和当前玩家都已恢复"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>读档后棋盘、位置和当前玩家都已恢复</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- 章节 · 从电场分布到局部热点。本章 id 为 em，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="em" class="topic">
+              <span class="seq">03</span>
+              <h2>从电场分布到局部热点</h2>
+              <p>
+                我用 COMSOL
+                分别观察边缘场、趋肤效应、光纤模式与微波加热。读图时先看物理量和色标，再比较空间分布。
+              </p>
+              <div id="electro-magnet-pair">
+                <h3>边缘效应与趋肤效应</h3>
+                <span id="skin-effect"></span>
+                <div class="grid-media c2">
+                  <!-- 图片 · 平行板电容的电势等值线在极板边缘向外弯曲。。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-fringing.png"
+                      data-zoom
+                      aria-label="放大查看平行板电容的电势等值线在极板边缘向外弯曲。"
+                    >
+                      <img
+                        width="1077"
+                        height="533"
+                        src="./assets/previews/course-em-fringing.webp"
+                        alt="平行板电容的电势等值线在极板边缘向外弯曲。"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>平行板电容的电势等值线在极板边缘向外弯曲。</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-skin.png"
+                      data-zoom
+                      aria-label="放大查看20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。"
+                    >
+                      <img
+                        width="894"
+                        height="533"
+                        src="./assets/previews/course-em-skin.webp"
+                        alt="20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>
+                      20 kHz 下铁球中的感应电流。底色表示磁通密度模，箭头表示电流密度。
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div id="fiber-modes">
+                <h3>同一根光纤里的两种模式</h3>
+                <p>
+                  基模的电场模在纤芯中心最强。另一幅图展示纵向电场和纵向磁场，适合观察高阶模的空间结构。两幅图的颜色代表不同物理量。
+                </p>
+                <div class="grid-media c2">
+                  <!-- 图片 · 基模，电场模 |E|，有效折射率约 1.4457。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-fiber.png"
+                      data-zoom
+                      aria-label="放大查看基模，电场模 |E|，有效折射率约 1.4457"
+                    >
+                      <img
+                        width="894"
+                        height="527"
+                        src="./assets/previews/course-em-fiber.webp"
+                        alt="基模，电场模 |E|，有效折射率约 1.4457"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>基模，电场模 |E|，有效折射率约 1.4457</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 高阶模，纵向分量 Eᶻ 与 Hᶻ。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-fiber-longitudinal.png"
+                      data-zoom
+                      aria-label="放大查看高阶模，纵向分量 Eᶻ 与 Hᶻ"
+                    >
+                      <img
+                        width="894"
+                        height="527"
+                        src="./assets/previews/course-em-fiber-longitudinal.webp"
+                        alt="高阶模，纵向分量 Eᶻ 与 Hᶻ"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>高阶模，纵向分量 Eᶻ 与 Hᶻ</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div id="microwave">
+                <h3>微波炉里的马铃薯为什么受热不均？</h3>
+                <p>
+                  从矩形波导馈入 2.45 GHz 的 TE₁₀
+                  模，反射叠加后，腔内电场强弱不一。我把马铃薯中的电磁损耗密度作为热源，分别计算加热
+                  5 秒和 10 秒后的温度。截面上的热点说明，仅靠中心温度很难反映整个样品的受热情况。
+                </p>
+                <div class="grid-media c3">
+                  <!-- 图片 · 炉腔中的电场分布。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-oven-field.png"
+                      data-zoom
+                      aria-label="放大查看炉腔中的电场分布"
+                    >
+                      <img
+                        width="901"
+                        height="533"
+                        src="./assets/previews/course-em-oven-field.webp"
+                        alt="炉腔中的电场分布"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>炉腔中的电场分布</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 样品中的电磁损耗密度。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-oven-loss.png"
+                      data-zoom
+                      aria-label="放大查看样品中的电磁损耗密度"
+                    >
+                      <img
+                        width="901"
+                        height="533"
+                        src="./assets/previews/course-em-oven-loss.webp"
+                        alt="样品中的电磁损耗密度"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>样品中的电磁损耗密度</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 加热 10 秒后的温度仿真。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/course-em-oven-temperature.png"
+                      data-zoom
+                      aria-label="放大查看加热 10 秒后的温度仿真"
+                    >
+                      <img
+                        width="901"
+                        height="533"
+                        src="./assets/previews/course-em-oven-temperature.webp"
+                        alt="加热 10 秒后的温度仿真"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>加热 10 秒后的温度仿真</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <!-- 页尾的返回与下一项目链接；选定岗位时，JavaScript 会自动调整“接着看”的去向。 -->
+            <div class="related">
+              <a class="more" href="./index.html#coursework">
+                <svg
+                  aria-hidden="true"
+                  class="i i-back"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                返回列表
+              </a>
+              <a class="next" href="./engineering.html">
+                <small>接着看</small>
+                课程基础与工程笔记
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="viewer" aria-label="图片查看器">
+      <div class="bar">
+        <span class="number"></span>
+        <span class="caption"></span>
+        <button type="button" class="icon quit" aria-label="关闭图片">
+          <svg
+            aria-hidden="true"
+            class="i i-close"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="frame"><img alt="" decoding="async" /></div>
+      <div class="vtools">
+        <button type="button" class="icon prev" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="icon less" aria-label="缩小">
+          <svg
+            aria-hidden="true"
+            class="i i-minus"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12H19" />
+          </svg>
+        </button>
+        <button class="fit">适应窗口</button>
+        <button class="icon plus" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="i i-zoom"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" class="icon next-img" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="i i-arrow"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <a class="raw" rel="noopener" target="_blank">
+          原图
+          <svg
+            aria-hidden="true"
+            class="i i-open"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <footer class="foot wrap">
+      <span>© 2026 陈一丹</span>
+      <a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">
+        GitHub
+        <svg
+          aria-hidden="true"
+          class="i i-open"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
+      <a href="#top">
+        回到顶部
+        <svg
+          aria-hidden="true"
+          class="i i-up"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>

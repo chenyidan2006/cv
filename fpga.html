@@ -1,57 +1,1544 @@
 <!doctype html>
+<!-- FPGA 计算器项目。包含网页交互演示、仿真波形和上板照片。
+  手动修改时可搜索下方中文注释定位内容。
+  样式在 studio.css，岗位资料及交互在 studio.js。
+  图片原图在 assets，页面预览在 assets/previews。 -->
+
 <html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FPGA 多功能计算器 · 陈一丹</title><meta name="description" content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。"><meta name="theme-color" content="#0a1118">
-<link rel="canonical" href="https://chenyidan2006.github.io/cv/fpga.html">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="FPGA 多功能计算器 · 陈一丹"><meta property="og:description" content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。">
-<meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://chenyidan2006.github.io/cv/fpga.html"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="./yidan.svg">
-<script>try{if(localStorage.getItem('yc-light')==='true')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="./studio.css"><script defer src="./studio.js"></script>
-</head><body id="top" class="casepage">
-<a class="skip" href="#main">跳到正文</a>
-<header class="sitehead"><div class="wrap topbar">
-<a class="identity" aria-label="陈一丹，返回首页" href="./index.html"><svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true"><path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z"/><path d="M24 23h6v6h-6z"/></svg><span>Yidan Chen</span></a>
-<nav id="nav" class="nav" aria-label="主导航"><a href="./index.html#top">首页</a><a href="./index.html#projects" aria-current="location">精选项目</a><a href="./index.html#coursework">课程实验</a><a href="./index.html#about">关于我</a></nav>
-<div class="tools"><button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题"><svg aria-hidden="true" class="i i-theme" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" class="i i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><a href="https://github.com/chenyidan2006" class="icon github" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"/></svg></a>
-<a class="cv-link" data-resume href="./assets/chen-yidan-resume.pdf" target="_blank" rel="noopener">详细简历 PDF <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button type="button" class="icon menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div></header><main id="main" class="wrap detail"><div id="content"><a class="back" href="./index.html#fpga"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回精选项目</a>
- <section class="case-hero"><div class="case-intro"><a class="case-role" href="./index.html#projects" hidden></a><div class="kicker">数字系统设计团队课设　2026.12</div><h1>FPGA 多功能计算器</h1><p>我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。</p><ul class="tags"><li>Verilog HDL</li><li>Vivado</li><li>Artix-7 XC7A35T</li></ul><div class="actions"><a class="btn primary" href="#demo">试算一遍 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="more" href="#board-demo">实板记录 <svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><a class="cover zoom" href="./assets/fpga-board-photo.jpg" data-zoom><img width="1707" height="1280" src="./assets/previews/fpga-board-photo.webp" alt="ZDXH-EDA7A35 实验箱，左上角为八位数码管" decoding="async" loading="eager"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a></section><div class="columns"><aside id="page-toc" class="rail"><button class="toc-button" type="button" aria-expanded="false" aria-controls="page-toc-list">本页目录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><p>本页目录</p><nav id="page-toc-list" aria-label="本页目录"><a href="#demo"><small>01</small>交互演示</a><a href="#design-notes"><small>02</small>控制与数据通路</a><a href="#verification"><small>03</small>仿真验证</a><a href="#vivado-evidence"><small>04</small>综合与上板</a><a href="#board-demo"><small>05</small>实板操作记录</a></nav></aside><div class="reading">
-<section id="demo" class="topic"><span class="seq">01</span><h2>八个显示位，一台计算器</h2><div class="lab" id="calculator" tabindex="0" aria-label="计算器，支持数字、加减、按位运算、等号和退格键"><div><div class="lcd"><div class="expr"></div><output class="sr" aria-live="polite" aria-label="计算结果">0</output><svg class="digits" viewBox="0 0 268 52" fill="currentColor" aria-hidden="true"></svg></div><div class="keys"><button type="button" data-key="C" title="清零" aria-label="清零" class="func">C</button><button type="button" data-key="⌫" title="退格" aria-label="退格" class="func">⌫</button><button type="button" data-key="&amp;" title="按位与" aria-label="按位与" class="func">&amp;</button><button type="button" data-key="|" title="按位或" aria-label="按位或" class="func">|</button><button type="button" data-key="7" title="7" aria-label="7" class="digit">7</button><button type="button" data-key="8" title="8" aria-label="8" class="digit">8</button><button type="button" data-key="9" title="9" aria-label="9" class="digit">9</button><button type="button" data-key="⊕" title="按位异或" aria-label="按位异或" class="func">⊕</button><button type="button" data-key="4" title="4" aria-label="4" class="digit">4</button><button type="button" data-key="5" title="5" aria-label="5" class="digit">5</button><button type="button" data-key="6" title="6" aria-label="6" class="digit">6</button><button type="button" data-key="−" title="减" aria-label="减" class="func">−</button><button type="button" data-key="1" title="1" aria-label="1" class="digit">1</button><button type="button" data-key="2" title="2" aria-label="2" class="digit">2</button><button type="button" data-key="3" title="3" aria-label="3" class="digit">3</button><button type="button" data-key="+" title="加" aria-label="加" class="func">+</button><button type="button" data-key="~" title="32 位按位取反" aria-label="32 位按位取反" class="func">~</button><button type="button" data-key="0" title="0" aria-label="0" class="digit">0</button><button type="button" data-key="=" title="等于" aria-label="等于" class="func">=</button></div></div><div><div class="state"></div><h3>试试连续输入</h3><p>点按键盘，或运行下面的例子。非负且不超过八位的结果能接着算。</p>
- <button class="sample" data-run="8+5=+6=−5=">连续运算　8 + 5 = + 6 = − 5 =</button>
- <button class="sample" data-run="3−5=">负数显示　3 − 5 =</button>
- <button class="sample" data-run="123456789">输入第九位，试试退格</button>
- <button class="sample" data-run="5~">十位滚动　对 5 按位取反</button>
- <span role="status" class="calc-status"></span></div></div><p class="note">这是按项目交互规则编写的网页演示，C 和退格分成了两个键。实板用 K3 的长短按区分清零和退格。RTL 仿真波形与实物照片见下文。</p></section>
-<section id="design-notes" class="topic"><span class="seq">02</span><h2 id=blocks>为什么按住一个键只计算一次？</h2><div class="split-fig"><div><p>按键按下的时间远长于 50 MHz 时钟的一个周期。如果控制器在每个高电平周期都接收数字，按一次就会填满整屏。我在键盘与控制器之间只传一次按键事件，键值告诉控制器按了什么，单拍标志告诉它哪一拍可以读。</p>
-<h3>从扫描一列到确认一次按键</h3><p>每列停留 50 μs，扫完四列要 200 μs。连续 50 轮读数一致，才得到一次稳定判断，合计约 10 ms。确认后，<code>flag</code> 只保持一个 20 ns 时钟周期。这样消抖时间和运算触发时间可以分别检查。</p><h3>先画状态，再写 Verilog</h3><p>同一颗数字键在输入第一个数、输入第二个数和查看结果时，含义各不相同。我先用手绘 FSM 和 ASM 确定每一拍该更新哪个寄存器，再把按键事件接到控制器。</p><p>InputA、InputB 分别处理两路输入。按下等号后进入 SHOW，alu_go 只拉高一拍。随后进入 FINISH，决定复用结果还是开始新表达式。</p></div><div class="grid-media c1 ">
-<figure><a class="zoom" href="./assets/fpga-fsm-asm.jpg" data-zoom aria-label="放大查看手绘状态机与 ASM 草图"><img width="1080" height="1567" src="./assets/previews/fpga-fsm-asm.webp" alt="手绘状态机与 ASM 草图" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>手绘状态机与 ASM 草图</figcaption></figure></div></div><dl class="facts"><div><dt>矩阵键盘</dt><dd>4 列 × 5 行，用 9 条信号线识别 20 个键。行输入先经过两级寄存器同步，在整轮扫描结束后判断按下或释放，K3 再按持续时间区分退格和清零。</dd></div><div><dt>运算通路</dt><dd>两路 BCD 操作数并行转为二进制后输入 32 位 ALU。以 3 − 5 为例，符号模块把负号和幅值 2 分开交给显示端。</dd></div><div><dt>显示驱动</dt><dd>50 MHz 时钟下，每位选通 8192 个周期，整屏一轮约 1.31 ms。滚动窗口每 0.5 秒移动一位，首次填满停留 1 秒。</dd></div></dl><div class="grid-media gallery-plus c1 paper">
-<figure id="photo-fpga-datapath"><a class="zoom" href="./assets/fpga-datapath.webp" data-zoom aria-label="放大查看计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。"><img width="1342" height="764" src="./assets/previews/fpga-datapath.webp" alt="计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。</figcaption></figure></div><details class="compact-shots"><summary>键盘原理图与 K3 长短按时序</summary><div class="panel"><div class="grid-media gallery-plus c2 paper paired">
-<figure><a class="zoom" href="./assets/fpga-key-matrix.webp" data-zoom aria-label="放大查看五行四列矩阵键盘连接图"><img width="795" height="702" src="./assets/previews/fpga-key-matrix.webp" alt="五行四列矩阵键盘连接图" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>五行四列矩阵键盘连接图</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-timing.webp" data-zoom aria-label="放大查看K3 的按下、持续与释放时序示意"><img width="1169" height="973" src="./assets/previews/fpga-timing.webp" alt="K3 的按下、持续与释放时序示意" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>K3 的按下、持续与释放时序示意</figcaption></figure></div></div></details></section>
-<section id="verification" class="topic"><span class="seq">03</span><h2 id=verify>逐拍核对输入、执行脉冲与符号</h2><p>在 Vivado Simulator 中输入 27 + 5 和 3 − 5 等序列，检查 key_value、opc_out、alu_go 和 negative。按下等号后只允许触发一次运算。</p><div class="grid-media c1 ">
-<figure id="photo-fpga-controller-waveform"><a class="zoom" href="./assets/fpga-controller-waveform.png" data-zoom aria-label="放大查看控制器 Testbench 波形，点击可放大信号名和时间轴"><img width="1393" height="886" src="./assets/previews/fpga-controller-waveform.webp" alt="控制器 Testbench 波形，点击可放大信号名和时间轴" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>控制器 Testbench 波形，点击可放大信号名和时间轴</figcaption></figure></div><div id="lab4-xsim"><h3 id="lab4-xsim-title">扩展功能的自检用例</h3><div class="grid-media c3 ">
-<figure><a class="zoom" href="./assets/fpga-lab4-controller.png" data-zoom aria-label="放大查看控制器复用上一次的结果"><img width="1280" height="752" src="./assets/previews/fpga-lab4-controller.webp" alt="控制器复用上一次的结果" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>控制器复用上一次的结果</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-keypad.png" data-zoom aria-label="放大查看短按退格与长按清零"><img width="1280" height="752" src="./assets/previews/fpga-lab4-keypad.webp" alt="短按退格与长按清零" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>短按退格与长按清零</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-bcd.png" data-zoom aria-label="放大查看BCD 转换的 11 项检查"><img width="1280" height="752" src="./assets/previews/fpga-lab4-bcd.webp" alt="BCD 转换的 11 项检查" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>BCD 转换的 11 项检查</figcaption></figure></div></div><p class="note">同一组输入，我先查寄存器里存的数，再查这一拍选中的数码管和段码。这个顺序能把运算错误和显示错误分开。</p><h3 id="polarity">仿真读错了位，先改测试还是改电路？</h3>
-<p>数码管的 Testbench 和 RTL 曾对位选有效电平作出不同假设。若测试端把未选中的七位当成有效位，哪怕 BCD 结果正确，拼出的数字也会错。我把问题退回到实验箱原理图，分开核对位选和段选。共阳极数码管的段线低电平点亮，位选还要看外部驱动电路。</p><p>逐拍检查时，我先找扫描索引为 0 的一拍，确认选中的是最右边的个位，再核对这一位的段码。一次截屏只能看到一位，连续看完 8 次位选，才能判断整屏的顺序和前导零消隐。</p></section>
-<section id="vivado-evidence" class="topic"><span class="seq">04</span><h2 id=evidence-title>从顶层连线到实验箱</h2><p>在 Vivado 的 Block Design 里连接键盘、控制器、转换模块、ALU 与八位数码管，绑定管脚并完成综合与布局布线。</p><div class="grid-media c1 ">
-<figure><a class="zoom" href="./assets/fpga-vivado-top-level.png" data-zoom aria-label="放大查看Vivado 顶层模块与两路 BCD 转换通路"><img width="1494" height="724" src="./assets/previews/fpga-vivado-top-level.webp" alt="Vivado 顶层模块与两路 BCD 转换通路" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>Vivado 顶层模块与两路 BCD 转换通路</figcaption></figure></div><div class="grid-media c2 ">
-<figure><a class="zoom" href="./assets/fpga-vivado-package.png" data-zoom aria-label="放大查看封装引脚与 I/O Bank 分区"><img width="1918" height="1131" src="./assets/previews/fpga-vivado-package.webp" alt="封装引脚与 I/O Bank 分区" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>封装引脚与 I/O Bank 分区</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-vivado-device.png" data-zoom aria-label="放大查看器件资源视图，截取于布线过程中"><img width="1918" height="1125" src="./assets/previews/fpga-vivado-device.webp" alt="器件资源视图，截取于布线过程中" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>器件资源视图，截取于布线过程中</figcaption></figure></div><div id="board"><h3 id="board-photo">JTAG 下载与时序检查</h3><p>Hardware Manager 记录了 XC7A35T 下载完成，器件启动状态为 HIGH。早期实现报告显示使用 1,074 个 Slice LUT、257 个 Slice 寄存器，BRAM 和 DSP 用量均为 0。</p></div><p class="note">后续扩展版本在 50 MHz 约束下的最差建立余量为 −9.936 ns，尚未实现时序收敛。以下照片记录的是板上观察到的功能。</p></section>
-<section id="board-demo" class="topic"><span class="seq">05</span><h2 id=board-demo-title>按一次等号后，接着算</h2><p>从同一段实板录像中取出三个画面。第一次输入 8 + 5，后面两次直接按运算符，把上次结果写回操作数 A。</p><div class="grid-media c3 stage">
-<figure id="photo-fpga-lab4-chain-1"><a class="zoom" href="./assets/fpga-lab4-chain-1.jpg" data-zoom aria-label="放大查看8 + 5，显示 13"><img width="1280" height="720" src="./assets/previews/fpga-lab4-chain-1.webp" alt="8 + 5，显示 13" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>8 + 5，显示 13</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-chain-2.jpg" data-zoom aria-label="放大查看接着加 6，显示 19"><img width="1280" height="720" src="./assets/previews/fpga-lab4-chain-2.webp" alt="接着加 6，显示 19" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>接着加 6，显示 19</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-chain-3.jpg" data-zoom aria-label="放大查看接着减 5，显示 14"><img width="1280" height="720" src="./assets/previews/fpga-lab4-chain-3.webp" alt="接着减 5，显示 14" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>接着减 5，显示 14</figcaption></figure></div><h3>输入超限与负数</h3><p>第九位输入触发 E，原操作数仍保留。短按一次 K3 恢复原数，再短按一次才删除末位。长按约一秒则清空。</p><div class="grid-media c2 stage">
-<figure><a class="zoom" href="./assets/fpga-lab4-error.jpg" data-zoom aria-label="放大查看超限提示 E"><img width="853" height="320" src="./assets/previews/fpga-lab4-error.webp" alt="超限提示 E" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>超限提示 E</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-negative.jpg" data-zoom aria-label="放大查看负数结果 −2"><img width="853" height="320" src="./assets/previews/fpga-lab4-negative.webp" alt="负数结果 −2" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>负数结果 −2</figcaption></figure></div><h3>十位结果怎么显示</h3><p>对 5 作 32 位按位取反，十进制结果为 4294967290。滚动逻辑移动的是完整结果的读取位置，数码管的位扫描在这期间持续运行。</p><div class="grid-media c2 strip">
-<figure><a class="zoom" href="./assets/fpga-lab4-scroll-1.jpg" data-zoom aria-label="放大查看滚动实拍 1"><img width="747" height="150" src="./assets/previews/fpga-lab4-scroll-1.webp" alt="滚动实拍 1" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>滚动实拍 1</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-scroll-2.jpg" data-zoom aria-label="放大查看滚动实拍 2"><img width="737" height="147" src="./assets/previews/fpga-lab4-scroll-2.webp" alt="滚动实拍 2" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>滚动实拍 2</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-scroll-3.jpg" data-zoom aria-label="放大查看滚动实拍 3"><img width="734" height="139" src="./assets/previews/fpga-lab4-scroll-3.webp" alt="滚动实拍 3" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>滚动实拍 3</figcaption></figure>
-<figure><a class="zoom" href="./assets/fpga-lab4-scroll-4.jpg" data-zoom aria-label="放大查看滚动实拍 4"><img width="756" height="143" src="./assets/previews/fpga-lab4-scroll-4.webp" alt="滚动实拍 4" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>滚动实拍 4</figcaption></figure></div></section>
-<div class="related"><a class="more" href="./index.html#fpga"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回列表</a><a class="next" href="./road-recognition.html"><small>接着看</small>城市道路识别小车<svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div></main>
- <dialog class="viewer" aria-label="图片查看器"><div class="bar"><span class="number"></span><span class="caption"></span><button type="button" class="icon quit" aria-label="关闭图片"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="frame"><img alt="" decoding="async"></div><div class="vtools"><button type="button" class="icon prev" aria-label="上一张"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icon less" aria-label="缩小"><svg aria-hidden="true" class="i i-minus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19"/></svg></button><button class="fit">适应窗口</button><button class="icon plus" aria-label="放大"><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></button><button type="button" class="icon next-img" aria-label="下一张"><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a class="raw" rel="noopener" target="_blank">原图 <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog><footer class="foot wrap"><span>© 2026 陈一丹</span><a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">GitHub <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
- <a href="#top">回到顶部 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FPGA 多功能计算器 · 陈一丹</title>
+    <meta
+      name="description"
+      content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。"
+    />
+    <meta name="theme-color" content="#0a1118" />
+    <link rel="canonical" href="https://chenyidan2006.github.io/cv/fpga.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="FPGA 多功能计算器 · 陈一丹" />
+    <meta
+      property="og:description"
+      content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。"
+    />
+    <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://chenyidan2006.github.io/cv/fpga.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./yidan.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('yc-light') === 'true')
+          document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+
+    <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
+    <link rel="stylesheet" href="./studio.css" />
+    <script defer src="./studio.js"></script>
+  </head>
+  <body id="top" class="casepage">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- 顶部导航。data-resume 会让简历链接跟随所选岗位，改文案时请保留这个属性。 -->
+    <header class="sitehead">
+      <div class="wrap topbar">
+        <a class="identity" aria-label="陈一丹，返回首页" href="./index.html">
+          <svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z" />
+            <path d="M24 23h6v6h-6z" />
+          </svg>
+          <span>Yidan Chen</span>
+        </a>
+        <nav id="nav" class="nav" aria-label="主导航">
+          <a href="./index.html#top">首页</a>
+          <a href="./index.html#projects" aria-current="location">精选项目</a>
+          <a href="./index.html#coursework">课程实验</a>
+          <a href="./index.html#about">关于我</a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题">
+            <svg
+              aria-hidden="true"
+              class="i i-theme"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+            </svg>
+          </button>
+          <a
+            href="https://github.com/chenyidan2006"
+            class="icon github"
+            aria-label="GitHub 个人主页"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-github"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cv-link"
+            data-resume
+            href="./assets/chen-yidan-resume.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            详细简历 PDF
+            <svg
+              aria-hidden="true"
+              class="i i-open"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="icon menu"
+            aria-label="展开导航"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18M3 17h18" /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 5 14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap detail">
+      <div id="content">
+        <a class="back" href="./index.html#fpga">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          返回精选项目
+        </a>
+
+        <!-- 项目开场。这里修改默认标题、角色、日期和简介；岗位切换可能用 studio.js 中的 cards 覆盖简介。 -->
+        <section class="case-hero">
+          <div class="case-intro">
+            <a class="case-role" href="./index.html#projects" hidden></a>
+            <div class="kicker">数字系统设计团队课设　2026.12</div>
+            <h1>FPGA 多功能计算器</h1>
+            <p>
+              我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35
+              实验箱上，验证了矩阵键盘输入和八位数码管显示。
+            </p>
+            <ul class="tags">
+              <li>Verilog HDL</li>
+              <li>Vivado</li>
+              <li>Artix-7 XC7A35T</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="#demo">
+                试算一遍
+                <svg
+                  aria-hidden="true"
+                  class="i i-down"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 4v16m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+              <a class="more" href="#board-demo">
+                实板记录
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <!-- 项目封面图。同步替换 href 原图、img.src 预览图；首页主图使用同一照片时也要一起更新。 -->
+          <a class="cover zoom" href="./assets/fpga-board-photo.jpg" data-zoom>
+            <img
+              width="1707"
+              height="1280"
+              src="./assets/previews/fpga-board-photo.webp"
+              alt="ZDXH-EDA7A35 实验箱，左上角为八位数码管"
+              decoding="async"
+              loading="eager"
+            />
+            <span>
+              <svg
+                aria-hidden="true"
+                class="i i-zoom"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6M10 7v6m-3-3h6" />
+              </svg>
+            </span>
+          </a>
+        </section>
+        <div class="columns">
+          <aside id="page-toc" class="rail">
+            <button
+              class="toc-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="page-toc-list"
+            >
+              本页目录
+              <svg
+                aria-hidden="true"
+                class="i i-down"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </button>
+            <p>本页目录</p>
+            <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
+            <nav id="page-toc-list" aria-label="本页目录">
+              <a href="#demo">
+                <small>01</small>
+                交互演示
+              </a>
+              <a href="#design-notes">
+                <small>02</small>
+                控制与数据通路
+              </a>
+              <a href="#verification">
+                <small>03</small>
+                仿真验证
+              </a>
+              <a href="#vivado-evidence">
+                <small>04</small>
+                综合与上板
+              </a>
+              <a href="#board-demo">
+                <small>05</small>
+                实板操作记录
+              </a>
+            </nav>
+          </aside>
+          <div class="reading">
+            <!-- 章节 · 八个显示位，一台计算器。本章 id 为 demo，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="demo" class="topic">
+              <span class="seq">01</span>
+              <h2>八个显示位，一台计算器</h2>
+              <div
+                class="lab"
+                id="calculator"
+                tabindex="0"
+                aria-label="计算器，支持数字、加减、按位运算、等号和退格键"
+              >
+                <div>
+                  <div class="lcd">
+                    <div class="expr"></div>
+                    <output class="sr" aria-live="polite" aria-label="计算结果">0</output>
+                    <svg
+                      class="digits"
+                      viewBox="0 0 268 52"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    ></svg>
+                  </div>
+                  <div class="keys">
+                    <button type="button" data-key="C" title="清零" aria-label="清零" class="func">
+                      C
+                    </button>
+                    <button type="button" data-key="⌫" title="退格" aria-label="退格" class="func">
+                      ⌫
+                    </button>
+                    <button
+                      type="button"
+                      data-key="&amp;"
+                      title="按位与"
+                      aria-label="按位与"
+                      class="func"
+                    >
+                      &amp;
+                    </button>
+                    <button
+                      type="button"
+                      data-key="|"
+                      title="按位或"
+                      aria-label="按位或"
+                      class="func"
+                    >
+                      |
+                    </button>
+                    <button type="button" data-key="7" title="7" aria-label="7" class="digit">
+                      7
+                    </button>
+                    <button type="button" data-key="8" title="8" aria-label="8" class="digit">
+                      8
+                    </button>
+                    <button type="button" data-key="9" title="9" aria-label="9" class="digit">
+                      9
+                    </button>
+                    <button
+                      type="button"
+                      data-key="⊕"
+                      title="按位异或"
+                      aria-label="按位异或"
+                      class="func"
+                    >
+                      ⊕
+                    </button>
+                    <button type="button" data-key="4" title="4" aria-label="4" class="digit">
+                      4
+                    </button>
+                    <button type="button" data-key="5" title="5" aria-label="5" class="digit">
+                      5
+                    </button>
+                    <button type="button" data-key="6" title="6" aria-label="6" class="digit">
+                      6
+                    </button>
+                    <button type="button" data-key="−" title="减" aria-label="减" class="func">
+                      −
+                    </button>
+                    <button type="button" data-key="1" title="1" aria-label="1" class="digit">
+                      1
+                    </button>
+                    <button type="button" data-key="2" title="2" aria-label="2" class="digit">
+                      2
+                    </button>
+                    <button type="button" data-key="3" title="3" aria-label="3" class="digit">
+                      3
+                    </button>
+                    <button type="button" data-key="+" title="加" aria-label="加" class="func">
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      data-key="~"
+                      title="32 位按位取反"
+                      aria-label="32 位按位取反"
+                      class="func"
+                    >
+                      ~
+                    </button>
+                    <button type="button" data-key="0" title="0" aria-label="0" class="digit">
+                      0
+                    </button>
+                    <button type="button" data-key="=" title="等于" aria-label="等于" class="func">
+                      =
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <div class="state"></div>
+                  <h3>试试连续输入</h3>
+                  <p>点按键盘，或运行下面的例子。非负且不超过八位的结果能接着算。</p>
+                  <button class="sample" data-run="8+5=+6=−5=">
+                    连续运算　8 + 5 = + 6 = − 5 =
+                  </button>
+                  <button class="sample" data-run="3−5=">负数显示　3 − 5 =</button>
+                  <button class="sample" data-run="123456789">输入第九位，试试退格</button>
+                  <button class="sample" data-run="5~">十位滚动　对 5 按位取反</button>
+                  <span role="status" class="calc-status"></span>
+                </div>
+              </div>
+              <p class="note">
+                这是按项目交互规则编写的网页演示，C 和退格分成了两个键。实板用 K3
+                的长短按区分清零和退格。RTL 仿真波形与实物照片见下文。
+              </p>
+            </section>
+
+            <!-- 章节 · 为什么按住一个键只计算一次？。本章 id 为 design-notes，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="design-notes" class="topic">
+              <span class="seq">02</span>
+              <h2 id="blocks">为什么按住一个键只计算一次？</h2>
+              <div class="split-fig">
+                <div>
+                  <p>
+                    按键按下的时间远长于 50 MHz
+                    时钟的一个周期。如果控制器在每个高电平周期都接收数字，按一次就会填满整屏。我在键盘与控制器之间只传一次按键事件，键值告诉控制器按了什么，单拍标志告诉它哪一拍可以读。
+                  </p>
+                  <h3>从扫描一列到确认一次按键</h3>
+                  <p>
+                    每列停留 50 μs，扫完四列要 200 μs。连续 50
+                    轮读数一致，才得到一次稳定判断，合计约 10 ms。确认后，
+                    <code>flag</code>
+                    只保持一个 20 ns 时钟周期。这样消抖时间和运算触发时间可以分别检查。
+                  </p>
+                  <h3>先画状态，再写 Verilog</h3>
+                  <p>
+                    同一颗数字键在输入第一个数、输入第二个数和查看结果时，含义各不相同。我先用手绘
+                    FSM 和 ASM 确定每一拍该更新哪个寄存器，再把按键事件接到控制器。
+                  </p>
+                  <p>
+                    InputA、InputB 分别处理两路输入。按下等号后进入 SHOW，alu_go
+                    只拉高一拍。随后进入 FINISH，决定复用结果还是开始新表达式。
+                  </p>
+                </div>
+                <div class="grid-media c1">
+                  <!-- 图片 · 手绘状态机与 ASM 草图。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/fpga-fsm-asm.jpg"
+                      data-zoom
+                      aria-label="放大查看手绘状态机与 ASM 草图"
+                    >
+                      <img
+                        width="1080"
+                        height="1567"
+                        src="./assets/previews/fpga-fsm-asm.webp"
+                        alt="手绘状态机与 ASM 草图"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>手绘状态机与 ASM 草图</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <dl class="facts">
+                <div>
+                  <dt>矩阵键盘</dt>
+                  <dd>
+                    4 列 × 5 行，用 9 条信号线识别 20
+                    个键。行输入先经过两级寄存器同步，在整轮扫描结束后判断按下或释放，K3
+                    再按持续时间区分退格和清零。
+                  </dd>
+                </div>
+                <div>
+                  <dt>运算通路</dt>
+                  <dd>
+                    两路 BCD 操作数并行转为二进制后输入 32 位 ALU。以 3 − 5
+                    为例，符号模块把负号和幅值 2 分开交给显示端。
+                  </dd>
+                </div>
+                <div>
+                  <dt>显示驱动</dt>
+                  <dd>
+                    50 MHz 时钟下，每位选通 8192 个周期，整屏一轮约 1.31 ms。滚动窗口每 0.5
+                    秒移动一位，首次填满停留 1 秒。
+                  </dd>
+                </div>
+              </dl>
+              <div class="grid-media gallery-plus c1 paper">
+                <!-- 图片 · 计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                <figure id="photo-fpga-datapath">
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-datapath.webp"
+                    data-zoom
+                    aria-label="放大查看计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。"
+                  >
+                    <img
+                      width="1342"
+                      height="764"
+                      src="./assets/previews/fpga-datapath.webp"
+                      alt="计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>
+                    计算器数据通路。蓝线传递数据，橙线传递控制事件，绿线用于结果回写。
+                  </figcaption>
+                </figure>
+              </div>
+              <details class="compact-shots">
+                <summary>键盘原理图与 K3 长短按时序</summary>
+                <div class="panel">
+                  <div class="grid-media gallery-plus c2 paper paired">
+                    <!-- 图片 · 五行四列矩阵键盘连接图。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/fpga-key-matrix.webp"
+                        data-zoom
+                        aria-label="放大查看五行四列矩阵键盘连接图"
+                      >
+                        <img
+                          width="795"
+                          height="702"
+                          src="./assets/previews/fpga-key-matrix.webp"
+                          alt="五行四列矩阵键盘连接图"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>五行四列矩阵键盘连接图</figcaption>
+                    </figure>
+
+                    <!-- 图片 · K3 的按下、持续与释放时序示意。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/fpga-timing.webp"
+                        data-zoom
+                        aria-label="放大查看K3 的按下、持续与释放时序示意"
+                      >
+                        <img
+                          width="1169"
+                          height="973"
+                          src="./assets/previews/fpga-timing.webp"
+                          alt="K3 的按下、持续与释放时序示意"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>K3 的按下、持续与释放时序示意</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- 章节 · 逐拍核对输入、执行脉冲与符号。本章 id 为 verification，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="verification" class="topic">
+              <span class="seq">03</span>
+              <h2 id="verify">逐拍核对输入、执行脉冲与符号</h2>
+              <p>
+                在 Vivado Simulator 中输入 27 + 5 和 3 − 5 等序列，检查 key_value、opc_out、alu_go
+                和 negative。按下等号后只允许触发一次运算。
+              </p>
+              <div class="grid-media c1">
+                <!-- 图片 · 控制器 Testbench 波形，点击可放大信号名和时间轴。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                <figure id="photo-fpga-controller-waveform">
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-controller-waveform.png"
+                    data-zoom
+                    aria-label="放大查看控制器 Testbench 波形，点击可放大信号名和时间轴"
+                  >
+                    <img
+                      width="1393"
+                      height="886"
+                      src="./assets/previews/fpga-controller-waveform.webp"
+                      alt="控制器 Testbench 波形，点击可放大信号名和时间轴"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>控制器 Testbench 波形，点击可放大信号名和时间轴</figcaption>
+                </figure>
+              </div>
+              <div id="lab4-xsim">
+                <h3 id="lab4-xsim-title">扩展功能的自检用例</h3>
+                <div class="grid-media c3">
+                  <!-- 图片 · 控制器复用上一次的结果。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/fpga-lab4-controller.png"
+                      data-zoom
+                      aria-label="放大查看控制器复用上一次的结果"
+                    >
+                      <img
+                        width="1280"
+                        height="752"
+                        src="./assets/previews/fpga-lab4-controller.webp"
+                        alt="控制器复用上一次的结果"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>控制器复用上一次的结果</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 短按退格与长按清零。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/fpga-lab4-keypad.png"
+                      data-zoom
+                      aria-label="放大查看短按退格与长按清零"
+                    >
+                      <img
+                        width="1280"
+                        height="752"
+                        src="./assets/previews/fpga-lab4-keypad.webp"
+                        alt="短按退格与长按清零"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>短按退格与长按清零</figcaption>
+                  </figure>
+
+                  <!-- 图片 · BCD 转换的 11 项检查。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/fpga-lab4-bcd.png"
+                      data-zoom
+                      aria-label="放大查看BCD 转换的 11 项检查"
+                    >
+                      <img
+                        width="1280"
+                        height="752"
+                        src="./assets/previews/fpga-lab4-bcd.webp"
+                        alt="BCD 转换的 11 项检查"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>BCD 转换的 11 项检查</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <p class="note">
+                同一组输入，我先查寄存器里存的数，再查这一拍选中的数码管和段码。这个顺序能把运算错误和显示错误分开。
+              </p>
+              <h3 id="polarity">仿真读错了位，先改测试还是改电路？</h3>
+              <p>
+                数码管的 Testbench 和 RTL
+                曾对位选有效电平作出不同假设。若测试端把未选中的七位当成有效位，哪怕 BCD
+                结果正确，拼出的数字也会错。我把问题退回到实验箱原理图，分开核对位选和段选。共阳极数码管的段线低电平点亮，位选还要看外部驱动电路。
+              </p>
+              <p>
+                逐拍检查时，我先找扫描索引为 0
+                的一拍，确认选中的是最右边的个位，再核对这一位的段码。一次截屏只能看到一位，连续看完
+                8 次位选，才能判断整屏的顺序和前导零消隐。
+              </p>
+            </section>
+
+            <!-- 章节 · 从顶层连线到实验箱。本章 id 为 vivado-evidence，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="vivado-evidence" class="topic">
+              <span class="seq">04</span>
+              <h2 id="evidence-title">从顶层连线到实验箱</h2>
+              <p>
+                在 Vivado 的 Block Design 里连接键盘、控制器、转换模块、ALU
+                与八位数码管，绑定管脚并完成综合与布局布线。
+              </p>
+              <div class="grid-media c1">
+                <!-- 图片 · Vivado 顶层模块与两路 BCD 转换通路。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-vivado-top-level.png"
+                    data-zoom
+                    aria-label="放大查看Vivado 顶层模块与两路 BCD 转换通路"
+                  >
+                    <img
+                      width="1494"
+                      height="724"
+                      src="./assets/previews/fpga-vivado-top-level.webp"
+                      alt="Vivado 顶层模块与两路 BCD 转换通路"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>Vivado 顶层模块与两路 BCD 转换通路</figcaption>
+                </figure>
+              </div>
+              <div class="grid-media c2">
+                <!-- 图片 · 封装引脚与 I/O Bank 分区。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-vivado-package.png"
+                    data-zoom
+                    aria-label="放大查看封装引脚与 I/O Bank 分区"
+                  >
+                    <img
+                      width="1918"
+                      height="1131"
+                      src="./assets/previews/fpga-vivado-package.webp"
+                      alt="封装引脚与 I/O Bank 分区"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>封装引脚与 I/O Bank 分区</figcaption>
+                </figure>
+
+                <!-- 图片 · 器件资源视图，截取于布线过程中。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-vivado-device.png"
+                    data-zoom
+                    aria-label="放大查看器件资源视图，截取于布线过程中"
+                  >
+                    <img
+                      width="1918"
+                      height="1125"
+                      src="./assets/previews/fpga-vivado-device.webp"
+                      alt="器件资源视图，截取于布线过程中"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>器件资源视图，截取于布线过程中</figcaption>
+                </figure>
+              </div>
+              <div id="board">
+                <h3 id="board-photo">JTAG 下载与时序检查</h3>
+                <p>
+                  Hardware Manager 记录了 XC7A35T 下载完成，器件启动状态为
+                  HIGH。早期实现报告显示使用 1,074 个 Slice LUT、257 个 Slice 寄存器，BRAM 和 DSP
+                  用量均为 0。
+                </p>
+              </div>
+              <p class="note">
+                后续扩展版本在 50 MHz 约束下的最差建立余量为 −9.936
+                ns，尚未实现时序收敛。以下照片记录的是板上观察到的功能。
+              </p>
+            </section>
+
+            <!-- 章节 · 按一次等号后，接着算。本章 id 为 board-demo，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="board-demo" class="topic">
+              <span class="seq">05</span>
+              <h2 id="board-demo-title">按一次等号后，接着算</h2>
+              <p>
+                从同一段实板录像中取出三个画面。第一次输入 8 +
+                5，后面两次直接按运算符，把上次结果写回操作数 A。
+              </p>
+              <div class="grid-media c3 stage">
+                <!-- 图片 · 8 + 5，显示 13。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                <figure id="photo-fpga-lab4-chain-1">
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-chain-1.jpg"
+                    data-zoom
+                    aria-label="放大查看8 + 5，显示 13"
+                  >
+                    <img
+                      width="1280"
+                      height="720"
+                      src="./assets/previews/fpga-lab4-chain-1.webp"
+                      alt="8 + 5，显示 13"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>8 + 5，显示 13</figcaption>
+                </figure>
+
+                <!-- 图片 · 接着加 6，显示 19。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-chain-2.jpg"
+                    data-zoom
+                    aria-label="放大查看接着加 6，显示 19"
+                  >
+                    <img
+                      width="1280"
+                      height="720"
+                      src="./assets/previews/fpga-lab4-chain-2.webp"
+                      alt="接着加 6，显示 19"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>接着加 6，显示 19</figcaption>
+                </figure>
+
+                <!-- 图片 · 接着减 5，显示 14。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-chain-3.jpg"
+                    data-zoom
+                    aria-label="放大查看接着减 5，显示 14"
+                  >
+                    <img
+                      width="1280"
+                      height="720"
+                      src="./assets/previews/fpga-lab4-chain-3.webp"
+                      alt="接着减 5，显示 14"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>接着减 5，显示 14</figcaption>
+                </figure>
+              </div>
+              <h3>输入超限与负数</h3>
+              <p>
+                第九位输入触发 E，原操作数仍保留。短按一次 K3
+                恢复原数，再短按一次才删除末位。长按约一秒则清空。
+              </p>
+              <div class="grid-media c2 stage">
+                <!-- 图片 · 超限提示 E。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-error.jpg"
+                    data-zoom
+                    aria-label="放大查看超限提示 E"
+                  >
+                    <img
+                      width="853"
+                      height="320"
+                      src="./assets/previews/fpga-lab4-error.webp"
+                      alt="超限提示 E"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>超限提示 E</figcaption>
+                </figure>
+
+                <!-- 图片 · 负数结果 −2。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-negative.jpg"
+                    data-zoom
+                    aria-label="放大查看负数结果 −2"
+                  >
+                    <img
+                      width="853"
+                      height="320"
+                      src="./assets/previews/fpga-lab4-negative.webp"
+                      alt="负数结果 −2"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>负数结果 −2</figcaption>
+                </figure>
+              </div>
+              <h3>十位结果怎么显示</h3>
+              <p>
+                对 5 作 32 位按位取反，十进制结果为
+                4294967290。滚动逻辑移动的是完整结果的读取位置，数码管的位扫描在这期间持续运行。
+              </p>
+              <div class="grid-media c2 strip">
+                <!-- 图片 · 滚动实拍 1。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-scroll-1.jpg"
+                    data-zoom
+                    aria-label="放大查看滚动实拍 1"
+                  >
+                    <img
+                      width="747"
+                      height="150"
+                      src="./assets/previews/fpga-lab4-scroll-1.webp"
+                      alt="滚动实拍 1"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>滚动实拍 1</figcaption>
+                </figure>
+
+                <!-- 图片 · 滚动实拍 2。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-scroll-2.jpg"
+                    data-zoom
+                    aria-label="放大查看滚动实拍 2"
+                  >
+                    <img
+                      width="737"
+                      height="147"
+                      src="./assets/previews/fpga-lab4-scroll-2.webp"
+                      alt="滚动实拍 2"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>滚动实拍 2</figcaption>
+                </figure>
+
+                <!-- 图片 · 滚动实拍 3。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-scroll-3.jpg"
+                    data-zoom
+                    aria-label="放大查看滚动实拍 3"
+                  >
+                    <img
+                      width="734"
+                      height="139"
+                      src="./assets/previews/fpga-lab4-scroll-3.webp"
+                      alt="滚动实拍 3"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>滚动实拍 3</figcaption>
+                </figure>
+
+                <!-- 图片 · 滚动实拍 4。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/fpga-lab4-scroll-4.jpg"
+                    data-zoom
+                    aria-label="放大查看滚动实拍 4"
+                  >
+                    <img
+                      width="756"
+                      height="143"
+                      src="./assets/previews/fpga-lab4-scroll-4.webp"
+                      alt="滚动实拍 4"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>滚动实拍 4</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- 页尾的返回与下一项目链接；选定岗位时，JavaScript 会自动调整“接着看”的去向。 -->
+            <div class="related">
+              <a class="more" href="./index.html#fpga">
+                <svg
+                  aria-hidden="true"
+                  class="i i-back"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                返回列表
+              </a>
+              <a class="next" href="./road-recognition.html">
+                <small>接着看</small>
+                城市道路识别小车
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="viewer" aria-label="图片查看器">
+      <div class="bar">
+        <span class="number"></span>
+        <span class="caption"></span>
+        <button type="button" class="icon quit" aria-label="关闭图片">
+          <svg
+            aria-hidden="true"
+            class="i i-close"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="frame"><img alt="" decoding="async" /></div>
+      <div class="vtools">
+        <button type="button" class="icon prev" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="icon less" aria-label="缩小">
+          <svg
+            aria-hidden="true"
+            class="i i-minus"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12H19" />
+          </svg>
+        </button>
+        <button class="fit">适应窗口</button>
+        <button class="icon plus" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="i i-zoom"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" class="icon next-img" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="i i-arrow"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <a class="raw" rel="noopener" target="_blank">
+          原图
+          <svg
+            aria-hidden="true"
+            class="i i-open"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <footer class="foot wrap">
+      <span>© 2026 陈一丹</span>
+      <a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">
+        GitHub
+        <svg
+          aria-hidden="true"
+          class="i i-open"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
+      <a href="#top">
+        回到顶部
+        <svg
+          aria-hidden="true"
+          class="i i-up"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>

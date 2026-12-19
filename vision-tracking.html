@@ -1,66 +1,839 @@
 <!doctype html>
+<!-- 视觉学习路线、共享单车原型、冰球检测与轨迹预测。
+  手动修改时可搜索下方中文注释定位内容。
+  样式在 studio.css，岗位资料及交互在 studio.js。
+  图片原图在 assets，页面预览在 assets/previews。 -->
+
 <html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>运动目标检测与轨迹预测 · 陈一丹</title><meta name="description" content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。"><meta name="theme-color" content="#0a1118">
-<link rel="canonical" href="https://chenyidan2006.github.io/cv/vision-tracking.html">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="运动目标检测与轨迹预测 · 陈一丹"><meta property="og:description" content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。">
-<meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://chenyidan2006.github.io/cv/vision-tracking.html"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="./yidan.svg">
-<script>try{if(localStorage.getItem('yc-light')==='true')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="./studio.css"><script defer src="./studio.js"></script>
-</head><body id="top" class="casepage">
-<a class="skip" href="#main">跳到正文</a>
-<header class="sitehead"><div class="wrap topbar">
-<a class="identity" aria-label="陈一丹，返回首页" href="./index.html"><svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true"><path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z"/><path d="M24 23h6v6h-6z"/></svg><span>Yidan Chen</span></a>
-<nav id="nav" class="nav" aria-label="主导航"><a href="./index.html#top">首页</a><a href="./index.html#projects" aria-current="location">精选项目</a><a href="./index.html#coursework">课程实验</a><a href="./index.html#about">关于我</a></nav>
-<div class="tools"><button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题"><svg aria-hidden="true" class="i i-theme" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" class="i i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><a href="https://github.com/chenyidan2006" class="icon github" aria-label="GitHub 个人主页" target="_blank" rel="noopener"><svg aria-hidden="true" class="i i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"/></svg></a>
-<a class="cv-link" data-resume href="./assets/chen-yidan-resume.pdf" target="_blank" rel="noopener">详细简历 PDF <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-<button type="button" class="icon menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div></header><main id="main" class="wrap detail"><div id="content"><a class="back" href="./index.html#vision"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回精选项目</a>
- <section class="case-hero"><div class="case-intro"><a class="case-role" href="./index.html#projects" hidden></a><div class="kicker">项目负责人　2024.12 — 2026.02</div><h1>运动目标检测与轨迹预测</h1><p>我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。</p><ul class="tags"><li>YOLOv8</li><li>ByteTrack</li><li>OpenCV</li><li>NumPy</li></ul><div class="actions"><a class="btn primary" href="#journey">我的视觉学习路线</a><a class="more" href="#overview">mAP50 = 0.855　查看评估 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></div><a class="cover zoom" href="./assets/vision-tracking-result.png" data-zoom><img width="983" height="600" src="./assets/previews/vision-tracking-result.webp" alt="检测、跟踪 ID 与预测曲线" decoding="async" loading="eager"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a></section><div class="columns"><aside id="page-toc" class="rail"><button class="toc-button" type="button" aria-expanded="false" aria-controls="page-toc-list">本页目录 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button><p>本页目录</p><nav id="page-toc-list" aria-label="本页目录"><a href="#journey"><small>01</small>视觉学习路线</a><a href="#photos"><small>02</small>单目相机选型</a><a href="#overview"><small>03</small>检测与评估</a><a href="#implementation"><small>04</small>跟踪与预测</a><a href="#output"><small>05</small>交互与输出</a></nav></aside><div class="reading">
-<section class="topic" id="journey"><span class="seq">01</span><h2>从第一张检测框到一辆能巡线的小车</h2><div class="timeline">
-<div id="vision-2024"><span>2024</span><h3>刚入学，我先学会读模型的输出</h3>
-<p>最初我用 PyTorch 跑已有的 YOLO 和 Transformer 示例，改输入，看输出张量对应图像中的什么位置。做第一次目标检测答辩时，团队用 LabelImg 手工标了约 500 张图，再用 YOLOv8 训练、验证。我开始对照原图看错例，调高置信度阈值后，一部分误检消失了，小目标也更容易被漏掉。后来我会把查准率、召回率和 F1 曲线放在一起看。</p></div>
-<div id="vision-2025"><span>2025</span><h3>从一张照片里数车，到连续画面里追球</h3>
-<p>负责共享单车识别项目时，我想知道一片停车区里各有多少辆车。车把和车轮经常互相遮挡，所以我把原图、检测框和分品牌计数并排放在界面上，调节阈值时能直接看出哪一辆被漏掉或多算。为了让队友不用配置桌面界面也能试，我在比较 PyQt 和 Streamlit 后，用 Streamlit 做了交互原型。</p>
-<figure class="bike-demo" id="photo-vision-bike"><a class="zoom" href="./assets/vision-bike.png" data-zoom aria-label="放大查看共享单车检测原型"><img width="635" height="367" src="./assets/previews/vision-bike.png" alt="共享单车原图、品牌检测框、数量和置信度滑块" loading="lazy" decoding="async"></a><figcaption>共享单车识别原型。对照左右两幅图，核查品牌分类和计数。</figcaption></figure>
-<p>换到冰球场，单帧检测回答不了“这一帧的球和上一帧的是同一个吗”。我开始用 OpenCV 逐帧回放，把 ByteTrack 分配的 ID 和历史点画回原视频。确认轨迹接得上，再拿过去的位置预测接下来的几帧。</p></div>
-<div id="vision-2026"><span>2026</span><h3>让视觉输出参与每一次转向</h3>
-<p>做城市道路识别小车时，检测框已经不能描述弯道的走向。我改用 U-Net 保留车道线轮廓，在 Jetson Nano 上把掩膜变成左右边线和巡线偏差。过去回放视频是为了找漏检，这次还得对照同一时刻的节点消息和车身动作，判断问题来自图像、通信还是底盘。</p>
-<a class="more" href="./road-recognition.html#contribution">看我怎样从掩膜计算巡线偏差 ↗</a></div></div></section>
-<section id="photos" class="topic"><span class="seq">02</span><h2 id=photos-title>为什么用单目相机跟踪冰球</h2><p>我考虑过双目方案。但缩比球场上的运动大多在同一平面内，当时要验证的是画面内的方向和短期轨迹。双目还要处理两路同步和小目标匹配，我先用一台固定相机，把遮挡和快速变向这两个问题单独拿出来看。为了看出轨迹从哪一帧开始偏离，我把每个目标的 ID、走过的路线和预测出来的路线叠在了原视频上。</p><div class="grid-media c2 ">
-<figure id="photo-vision-experiment-setup"><a class="zoom" href="./assets/vision-experiment-setup.jpg" data-zoom aria-label="放大查看相机、电脑与缩比冰球实验场地"><img width="877" height="658" src="./assets/previews/vision-experiment-setup.webp" alt="相机、电脑与缩比冰球实验场地" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>相机、电脑与缩比冰球实验场地</figcaption></figure>
-<figure><a class="zoom" href="./assets/vision-person-track.png" data-zoom aria-label="放大查看运动员模型的检测框与历史轨迹"><img width="977" height="624" src="./assets/previews/vision-person-track.webp" alt="运动员模型的检测框与历史轨迹" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>运动员模型的检测框与历史轨迹</figcaption></figure></div><div class="split-fig"><div><h3>从摄像机的位置看球场</h3><p>俯视画面里，冰球和运动员模型只占很小一块。我把原始画面与带框结果对照，检查目标位置是否跟着实际运动变化。</p></div><div class="grid-media gallery-plus c1 ">
-<figure id="photo-ice-field"><a class="zoom" href="./assets/ice-field.webp" data-zoom aria-label="放大查看缩比球场与冰球的相对位置"><img width="786" height="590" src="./assets/previews/ice-field.webp" alt="缩比球场与冰球的相对位置" loading="lazy" decoding="async"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>缩比球场与冰球的相对位置</figcaption></figure></div></div></section>
-<section id="overview" class="topic"><span class="seq">03</span><h2 id=overview-title>检测模型的评估结果</h2><div class="score"><strong>0.855</strong><span>YOLOv8 · mAP50<small>IoU 阈值 0.50</small></span></div><p>我训练了 YOLOv8 检测模型，区分画面中的运动员模型和冰球。这里的 mAP50 衡量目标检测效果。跟踪 ID 能否保持一致、轨迹能预测多远，需要分别评估。</p></section>
-<section id="implementation" class="topic"><span class="seq">04</span><h2 id=implementation-title>如何把检测框连成一条轨迹</h2><p>一次遮挡后，框又出现在球上，预测线却可能突然拐走。我把回放停在遮挡前后，先看框有没有漏，再看跟踪 ID 是否换了，最后才看拟合残差。漏框时检查检测阈值，有框却换了 ID 时检查跨帧匹配。只有历史点属于同一个目标，调整拟合方法才有意义。</p>
-<details open><summary>01　用 ByteTrack 关联相邻帧</summary><div class="panel"><p>持续跟踪时保留上一帧状态，按 ID 分开记录每个目标的框中心。运动员模型和冰球分别维护各自的位置历史。</p><pre tabindex="0"><code>results = model.track(
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>运动目标检测与轨迹预测 · 陈一丹</title>
+    <meta
+      name="description"
+      content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。"
+    />
+    <meta name="theme-color" content="#0a1118" />
+    <link rel="canonical" href="https://chenyidan2006.github.io/cv/vision-tracking.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="运动目标检测与轨迹预测 · 陈一丹" />
+    <meta
+      property="og:description"
+      content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。"
+    />
+    <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://chenyidan2006.github.io/cv/vision-tracking.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./yidan.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('yc-light') === 'true')
+          document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+
+    <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
+    <link rel="stylesheet" href="./studio.css" />
+    <script defer src="./studio.js"></script>
+  </head>
+  <body id="top" class="casepage">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- 顶部导航。data-resume 会让简历链接跟随所选岗位，改文案时请保留这个属性。 -->
+    <header class="sitehead">
+      <div class="wrap topbar">
+        <a class="identity" aria-label="陈一丹，返回首页" href="./index.html">
+          <svg viewBox="0 0 32 32" width="33" height="33" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h7l7 12L23 2h7L19 20v10h-6V20Z" />
+            <path d="M24 23h6v6h-6z" />
+          </svg>
+          <span>Yidan Chen</span>
+        </a>
+        <nav id="nav" class="nav" aria-label="主导航">
+          <a href="./index.html#top">首页</a>
+          <a href="./index.html#projects" aria-current="location">精选项目</a>
+          <a href="./index.html#coursework">课程实验</a>
+          <a href="./index.html#about">关于我</a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="icon theme" aria-label="切换明暗主题" title="切换主题">
+            <svg
+              aria-hidden="true"
+              class="i i-theme"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+              /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" />
+            </svg>
+          </button>
+          <a
+            href="https://github.com/chenyidan2006"
+            class="icon github"
+            aria-label="GitHub 个人主页"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-github"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M12 .7C5.6.7.5 5.9.5 12.3c0 5 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.1 0 1.8 1.2 1.8 1.2 1 1.8 2.6 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.2 11.2 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.4 4.4 0 0 1 1.2 3.1c0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.7-10.9C23.5 5.9 18.4.7 12 .7Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="cv-link"
+            data-resume
+            href="./assets/chen-yidan-resume.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            详细简历 PDF
+            <svg
+              aria-hidden="true"
+              class="i i-open"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M5 5h14v14" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="icon menu"
+            aria-label="展开导航"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              aria-hidden="true"
+              class="i i-menu"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18M3 17h18" /></svg
+            ><svg
+              aria-hidden="true"
+              class="i i-close"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 5 14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap detail">
+      <div id="content">
+        <a class="back" href="./index.html#vision">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+          返回精选项目
+        </a>
+
+        <!-- 项目开场。这里修改默认标题、角色、日期和简介；岗位切换可能用 studio.js 中的 cards 覆盖简介。 -->
+        <section class="case-hero">
+          <div class="case-intro">
+            <a class="case-role" href="./index.html#projects" hidden></a>
+            <div class="kicker">项目负责人　2024.12 — 2026.02</div>
+            <h1>运动目标检测与轨迹预测</h1>
+            <p>
+              我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用
+              ByteTrack 关联不同帧中的同一目标。
+            </p>
+            <ul class="tags">
+              <li>YOLOv8</li>
+              <li>ByteTrack</li>
+              <li>OpenCV</li>
+              <li>NumPy</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="#journey">我的视觉学习路线</a>
+              <a class="more" href="#overview">
+                mAP50 = 0.855　查看评估
+                <svg
+                  aria-hidden="true"
+                  class="i i-down"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 4v16m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <!-- 项目封面图。同步替换 href 原图、img.src 预览图；首页主图使用同一照片时也要一起更新。 -->
+          <a class="cover zoom" href="./assets/vision-tracking-result.png" data-zoom>
+            <img
+              width="983"
+              height="600"
+              src="./assets/previews/vision-tracking-result.webp"
+              alt="检测、跟踪 ID 与预测曲线"
+              decoding="async"
+              loading="eager"
+            />
+            <span>
+              <svg
+                aria-hidden="true"
+                class="i i-zoom"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6M10 7v6m-3-3h6" />
+              </svg>
+            </span>
+          </a>
+        </section>
+        <div class="columns">
+          <aside id="page-toc" class="rail">
+            <button
+              class="toc-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="page-toc-list"
+            >
+              本页目录
+              <svg
+                aria-hidden="true"
+                class="i i-down"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </button>
+            <p>本页目录</p>
+            <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
+            <nav id="page-toc-list" aria-label="本页目录">
+              <a href="#journey">
+                <small>01</small>
+                视觉学习路线
+              </a>
+              <a href="#photos">
+                <small>02</small>
+                单目相机选型
+              </a>
+              <a href="#overview">
+                <small>03</small>
+                检测与评估
+              </a>
+              <a href="#implementation">
+                <small>04</small>
+                跟踪与预测
+              </a>
+              <a href="#output">
+                <small>05</small>
+                交互与输出
+              </a>
+            </nav>
+          </aside>
+          <div class="reading">
+            <!-- 章节 · 从第一张检测框到一辆能巡线的小车。本章 id 为 journey，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section class="topic" id="journey">
+              <span class="seq">01</span>
+              <h2>从第一张检测框到一辆能巡线的小车</h2>
+              <div class="timeline">
+                <div id="vision-2024">
+                  <span>2024</span>
+                  <h3>刚入学，我先学会读模型的输出</h3>
+                  <p>
+                    最初我用 PyTorch 跑已有的 YOLO 和 Transformer
+                    示例，改输入，看输出张量对应图像中的什么位置。做第一次目标检测答辩时，团队用
+                    LabelImg 手工标了约 500 张图，再用 YOLOv8
+                    训练、验证。我开始对照原图看错例，调高置信度阈值后，一部分误检消失了，小目标也更容易被漏掉。后来我会把查准率、召回率和
+                    F1 曲线放在一起看。
+                  </p>
+                </div>
+                <div id="vision-2025">
+                  <span>2025</span>
+                  <h3>从一张照片里数车，到连续画面里追球</h3>
+                  <p>
+                    负责共享单车识别项目时，我想知道一片停车区里各有多少辆车。车把和车轮经常互相遮挡，所以我把原图、检测框和分品牌计数并排放在界面上，调节阈值时能直接看出哪一辆被漏掉或多算。为了让队友不用配置桌面界面也能试，我在比较
+                    PyQt 和 Streamlit 后，用 Streamlit 做了交互原型。
+                  </p>
+
+                  <!-- 图片 · 共享单车识别原型。对照左右两幅图，核查品牌分类和计数。。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                  <figure class="bike-demo" id="photo-vision-bike">
+                    <a
+                      class="zoom"
+                      href="./assets/vision-bike.png"
+                      data-zoom
+                      aria-label="放大查看共享单车检测原型"
+                    >
+                      <img
+                        width="635"
+                        height="367"
+                        src="./assets/previews/vision-bike.png"
+                        alt="共享单车原图、品牌检测框、数量和置信度滑块"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                    <figcaption>共享单车识别原型。对照左右两幅图，核查品牌分类和计数。</figcaption>
+                  </figure>
+                  <p>
+                    换到冰球场，单帧检测回答不了“这一帧的球和上一帧的是同一个吗”。我开始用 OpenCV
+                    逐帧回放，把 ByteTrack 分配的 ID
+                    和历史点画回原视频。确认轨迹接得上，再拿过去的位置预测接下来的几帧。
+                  </p>
+                </div>
+                <div id="vision-2026">
+                  <span>2026</span>
+                  <h3>让视觉输出参与每一次转向</h3>
+                  <p>
+                    做城市道路识别小车时，检测框已经不能描述弯道的走向。我改用 U-Net
+                    保留车道线轮廓，在 Jetson Nano
+                    上把掩膜变成左右边线和巡线偏差。过去回放视频是为了找漏检，这次还得对照同一时刻的节点消息和车身动作，判断问题来自图像、通信还是底盘。
+                  </p>
+                  <a class="more" href="./road-recognition.html#contribution">
+                    看我怎样从掩膜计算巡线偏差 ↗
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <!-- 章节 · 为什么用单目相机跟踪冰球。本章 id 为 photos，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="photos" class="topic">
+              <span class="seq">02</span>
+              <h2 id="photos-title">为什么用单目相机跟踪冰球</h2>
+              <p>
+                我考虑过双目方案。但缩比球场上的运动大多在同一平面内，当时要验证的是画面内的方向和短期轨迹。双目还要处理两路同步和小目标匹配，我先用一台固定相机，把遮挡和快速变向这两个问题单独拿出来看。为了看出轨迹从哪一帧开始偏离，我把每个目标的
+                ID、走过的路线和预测出来的路线叠在了原视频上。
+              </p>
+              <div class="grid-media c2">
+                <!-- 图片 · 相机、电脑与缩比冰球实验场地。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                <figure id="photo-vision-experiment-setup">
+                  <a
+                    class="zoom"
+                    href="./assets/vision-experiment-setup.jpg"
+                    data-zoom
+                    aria-label="放大查看相机、电脑与缩比冰球实验场地"
+                  >
+                    <img
+                      width="877"
+                      height="658"
+                      src="./assets/previews/vision-experiment-setup.webp"
+                      alt="相机、电脑与缩比冰球实验场地"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>相机、电脑与缩比冰球实验场地</figcaption>
+                </figure>
+
+                <!-- 图片 · 运动员模型的检测框与历史轨迹。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/vision-person-track.png"
+                    data-zoom
+                    aria-label="放大查看运动员模型的检测框与历史轨迹"
+                  >
+                    <img
+                      width="977"
+                      height="624"
+                      src="./assets/previews/vision-person-track.webp"
+                      alt="运动员模型的检测框与历史轨迹"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>运动员模型的检测框与历史轨迹</figcaption>
+                </figure>
+              </div>
+              <div class="split-fig">
+                <div>
+                  <h3>从摄像机的位置看球场</h3>
+                  <p>
+                    俯视画面里，冰球和运动员模型只占很小一块。我把原始画面与带框结果对照，检查目标位置是否跟着实际运动变化。
+                  </p>
+                </div>
+                <div class="grid-media gallery-plus c1">
+                  <!-- 图片 · 缩比球场与冰球的相对位置。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                  <figure id="photo-ice-field">
+                    <a
+                      class="zoom"
+                      href="./assets/ice-field.webp"
+                      data-zoom
+                      aria-label="放大查看缩比球场与冰球的相对位置"
+                    >
+                      <img
+                        width="786"
+                        height="590"
+                        src="./assets/previews/ice-field.webp"
+                        alt="缩比球场与冰球的相对位置"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>缩比球场与冰球的相对位置</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <!-- 章节 · 检测模型的评估结果。本章 id 为 overview，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="overview" class="topic">
+              <span class="seq">03</span>
+              <h2 id="overview-title">检测模型的评估结果</h2>
+              <div class="score">
+                <strong>0.855</strong>
+                <span>
+                  YOLOv8 · mAP50
+                  <small>IoU 阈值 0.50</small>
+                </span>
+              </div>
+              <p>
+                我训练了 YOLOv8 检测模型，区分画面中的运动员模型和冰球。这里的 mAP50
+                衡量目标检测效果。跟踪 ID 能否保持一致、轨迹能预测多远，需要分别评估。
+              </p>
+            </section>
+
+            <!-- 章节 · 如何把检测框连成一条轨迹。本章 id 为 implementation，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="implementation" class="topic">
+              <span class="seq">04</span>
+              <h2 id="implementation-title">如何把检测框连成一条轨迹</h2>
+              <p>
+                一次遮挡后，框又出现在球上，预测线却可能突然拐走。我把回放停在遮挡前后，先看框有没有漏，再看跟踪
+                ID 是否换了，最后才看拟合残差。漏框时检查检测阈值，有框却换了 ID
+                时检查跨帧匹配。只有历史点属于同一个目标，调整拟合方法才有意义。
+              </p>
+              <details open>
+                <summary>01　用 ByteTrack 关联相邻帧</summary>
+                <div class="panel">
+                  <p>
+                    持续跟踪时保留上一帧状态，按 ID
+                    分开记录每个目标的框中心。运动员模型和冰球分别维护各自的位置历史。
+                  </p>
+                  <pre tabindex="0"><code>results = model.track(
     frame,
     persist=True,
     conf=conf_threshold,
     iou=0.4,
     verbose=False,
     tracker=&quot;bytetrack.yaml&quot;
-)</code></pre></div></details>
-<details ><summary>02　用历史位置做短期外推</summary><div class="panel"><p>以帧序号为自变量，分别拟合图像中的横、纵坐标。运动突然变化、拟合残差超过阈值时，回退到线性拟合，减小多项式外推的偏移。</p><pre tabindex="0"><code>history = list(self.trajectories[track_id])
+)</code></pre>
+                </div>
+              </details>
+              <details>
+                <summary>02　用历史位置做短期外推</summary>
+                <div class="panel">
+                  <p>
+                    以帧序号为自变量，分别拟合图像中的横、纵坐标。运动突然变化、拟合残差超过阈值时，回退到线性拟合，减小多项式外推的偏移。
+                  </p>
+                  <pre tabindex="0"><code>history = list(self.trajectories[track_id])
 x_coords = [p[0] for p in history]
 y_coords = [p[1] for p in history]
 t = np.arange(len(history))
 
 x_poly = np.polyfit(t, x_coords, poly_degree)
-y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre></div></details>
-<details ><summary>03　把历史轨迹画回视频</summary><div class="panel"><p>用 NumPy 整理坐标数组，交给 OpenCV 绘制折线。用不同颜色区分已经观测到的位置和模型预测的位置。</p><pre tabindex="0"><code>track.append((center_x, center_y))
+y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre>
+                </div>
+              </details>
+              <details>
+                <summary>03　把历史轨迹画回视频</summary>
+                <div class="panel">
+                  <p>
+                    用 NumPy 整理坐标数组，交给 OpenCV
+                    绘制折线。用不同颜色区分已经观测到的位置和模型预测的位置。
+                  </p>
+                  <pre tabindex="0"><code>track.append((center_x, center_y))
 points = np.array(track).astype(np.int32) \
     .reshape(-1, 1, 2)
 cv2.polylines(
     a_frame, [points], isClosed=False,
     color=(255, 0, 255), thickness=2
-)</code></pre></div></details><p class="note">预测只覆盖画面内的短期二维运动。实拍与界面取自结题材料，代码摘自另行保留的处理脚本。</p></section>
-<section id="output" class="topic"><span class="seq">05</span><h2 id=output-title>回放、区域提示与结果保存</h2><div class="split-fig"><div><p>用快捷键切换图像预处理、运动区域和辅助显示。画面中的红框标出监控区域，便于回看提示出现的时刻。</p><p>通过 OpenCV VideoWriter 保存带标注的视频，也可以按键截取当前帧，核对当时的检测和预测结果。</p></div><div class="grid-media c1 ">
-<figure><a class="zoom" href="./assets/vision-monitor-alert.png" data-zoom aria-label="放大查看监控区域与碰撞提示画面"><img width="1113" height="684" src="./assets/previews/vision-monitor-alert.webp" alt="监控区域与碰撞提示画面" decoding="async" loading="lazy"><span><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a><figcaption>监控区域与碰撞提示画面</figcaption></figure></div></div></section>
+)</code></pre>
+                </div>
+              </details>
+              <p class="note">
+                预测只覆盖画面内的短期二维运动。实拍与界面取自结题材料，代码摘自另行保留的处理脚本。
+              </p>
+            </section>
 
-<div class="related"><a class="more" href="./index.html#vision"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回列表</a><a class="next" href="./coursework.html"><small>接着看</small>课程实验<svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div></main>
- <dialog class="viewer" aria-label="图片查看器"><div class="bar"><span class="number"></span><span class="caption"></span><button type="button" class="icon quit" aria-label="关闭图片"><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="frame"><img alt="" decoding="async"></div><div class="vtools"><button type="button" class="icon prev" aria-label="上一张"><svg aria-hidden="true" class="i i-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="icon less" aria-label="缩小"><svg aria-hidden="true" class="i i-minus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H19"/></svg></button><button class="fit">适应窗口</button><button class="icon plus" aria-label="放大"><svg aria-hidden="true" class="i i-zoom" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></button><button type="button" class="icon next-img" aria-label="下一张"><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><a class="raw" rel="noopener" target="_blank">原图 <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></dialog><footer class="foot wrap"><span>© 2026 陈一丹</span><a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">GitHub <svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
- <a href="#top">回到顶部 <svg aria-hidden="true" class="i i-up" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer></body></html>
+            <!-- 章节 · 回放、区域提示与结果保存。本章 id 为 output，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="output" class="topic">
+              <span class="seq">05</span>
+              <h2 id="output-title">回放、区域提示与结果保存</h2>
+              <div class="split-fig">
+                <div>
+                  <p>
+                    用快捷键切换图像预处理、运动区域和辅助显示。画面中的红框标出监控区域，便于回看提示出现的时刻。
+                  </p>
+                  <p>
+                    通过 OpenCV VideoWriter
+                    保存带标注的视频，也可以按键截取当前帧，核对当时的检测和预测结果。
+                  </p>
+                </div>
+                <div class="grid-media c1">
+                  <!-- 图片 · 监控区域与碰撞提示画面。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/vision-monitor-alert.png"
+                      data-zoom
+                      aria-label="放大查看监控区域与碰撞提示画面"
+                    >
+                      <img
+                        width="1113"
+                        height="684"
+                        src="./assets/previews/vision-monitor-alert.webp"
+                        alt="监控区域与碰撞提示画面"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>监控区域与碰撞提示画面</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <!-- 页尾的返回与下一项目链接；选定岗位时，JavaScript 会自动调整“接着看”的去向。 -->
+            <div class="related">
+              <a class="more" href="./index.html#vision">
+                <svg
+                  aria-hidden="true"
+                  class="i i-back"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg>
+                返回列表
+              </a>
+              <a class="next" href="./coursework.html">
+                <small>接着看</small>
+                课程实验
+                <svg
+                  aria-hidden="true"
+                  class="i i-arrow"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h17m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="viewer" aria-label="图片查看器">
+      <div class="bar">
+        <span class="number"></span>
+        <span class="caption"></span>
+        <button type="button" class="icon quit" aria-label="关闭图片">
+          <svg
+            aria-hidden="true"
+            class="i i-close"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="frame"><img alt="" decoding="async" /></div>
+      <div class="vtools">
+        <button type="button" class="icon prev" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="i i-back"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
+        <button class="icon less" aria-label="缩小">
+          <svg
+            aria-hidden="true"
+            class="i i-minus"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12H19" />
+          </svg>
+        </button>
+        <button class="fit">适应窗口</button>
+        <button class="icon plus" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="i i-zoom"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" class="icon next-img" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="i i-arrow"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12h17m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <a class="raw" rel="noopener" target="_blank">
+          原图
+          <svg
+            aria-hidden="true"
+            class="i i-open"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <footer class="foot wrap">
+      <span>© 2026 陈一丹</span>
+      <a href="https://github.com/chenyidan2006" rel="noopener" target="_blank">
+        GitHub
+        <svg
+          aria-hidden="true"
+          class="i i-open"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
+      <a href="#top">
+        回到顶部
+        <svg
+          aria-hidden="true"
+          class="i i-up"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>
