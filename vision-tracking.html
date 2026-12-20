@@ -585,7 +585,7 @@ y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre></div></details>
 <div class="vt-legend"><span><i></i>历史观测</span><span><i></i>二次拟合候选</span><span><i></i>采用的预测</span></div>
 <div class="vt-metrics" aria-live="polite"><div><small>二次拟合残差 RMSE</small><strong id="vt-residual">—</strong></div><div><small>演示采用的预测方式</small><strong id="vt-model">二次多项式</strong></div></div>
 <p id="vt-explain">历史点平滑变化时，二次拟合能够描述轨迹的弯曲趋势。</p>
-<p class="vt-lab-note">示意使用 6 个合成历史点、二次拟合、6 px 残差阈值与最近 3 点线性外推，展示切换机制；不是原工程参数或实测轨迹。</p>
+<p class="vt-lab-note">示意使用 6 个合成历史点、二次拟合、5 px 残差阈值与最近 3 点线性外推，展示切换机制；不是原工程参数或实测轨迹。</p>
 </div>
 <h3>04 · 如何检查跟踪和预测错误</h3>
 <dl class="facts"><div><dt>检测层</dt><dd>先对照原始视频检查漏框、错框和小目标识别，再调整检测阈值。</dd></div><div><dt>关联层</dt><dd>检测框仍然存在但轨迹突然断开时，回看遮挡前后的 Track ID，检查是否发生关联中断。</dd></div><div><dt>预测层</dt><dd>确认历史点属于同一目标后，再观察拟合残差、轨迹方向及外推结果；避免把检测或关联问题误认为拟合算法问题。</dd></div></dl>
@@ -861,7 +861,7 @@ y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre></div></details>
  function draw(key){
   const pts=scenes[key],ts=pts.map((_,i)=>i),q=model(pts,ts,2);
   const rmse=Math.sqrt(pts.reduce((sum,p,i)=>{const z=at(q,i);return sum+(p[0]-z[0])**2+(p[1]-z[1])**2;},0)/pts.length);
-  const fallback=rmse>6,m=fallback?model(pts.slice(-3),ts.slice(-3),1):q;
+  const fallback=rmse>5,m=fallback?model(pts.slice(-3),ts.slice(-3),1):q;
   const pred=[6,7,8].map(t=>at(m,t));
   byId('vt-actual').setAttribute('d',path(pts));byId('vt-fit').setAttribute('d',path(Array.from({length:21},(_,i)=>at(q,i/4))));
   byId('vt-forecast').setAttribute('d',path([pts[pts.length-1],...pred]));circles('vt-points',pts,3.2);circles('vt-future',pred,2.5);
