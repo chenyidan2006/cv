@@ -109,7 +109,7 @@
           '时频分析|相位重建|Beat-SA|Python',
         ],
         vision: [
-          '以目标 ID 组织历史坐标，用 NumPy 分别拟合横纵位置，理解多项式外推与残差超限时线性回退的适用范围。',
+          '以目标 ID 组织历史坐标，用 NumPy 分别拟合横纵位置，结合低速、减速与方向一致性判断调整预测。',
           'NumPy|轨迹拟合|ByteTrack',
         ],
       },
@@ -302,7 +302,7 @@
       ],
       cards: {
         vision: [
-          '入学初期的视觉实践：从 YOLOv8 检测与 ByteTrack 跨帧跟踪，到按 ID 管理历史坐标、拟合短期轨迹，并通过残差判断切换预测方法。检测 mAP50 为 0.855。',
+          '入学初期的视觉实践：从 YOLOv8 检测与 ByteTrack 跨帧跟踪，到按 ID 管理历史坐标、拟合短期轨迹，并结合速度与方向一致性判断调整预测方法。检测 mAP50 为 0.855。',
           'PyTorch|YOLOv8|OpenCV|ByteTrack',
         ],
         road: [
@@ -378,6 +378,49 @@
       ]),
     );
 
+  // 课程实践独立于项目排序；按岗位筛选，保留全部方向入口。
+  const courseProfiles = {
+    all: ['stm32','stm32-analog','c-game','electronics','circuits','data-structures','signals','em'],
+    algorithm: ['signals','data-structures','stm32-analog','circuits'],
+    fullstack: ['data-structures','c-game'],
+    robotics: ['stm32','stm32-analog','data-structures','signals','c-game'],
+    fpga: ['stm32','stm32-analog','electronics','circuits'],
+    hardware: ['electronics','circuits','stm32-analog','stm32','em'],
+    vision: ['data-structures','signals','c-game'],
+  };
+  function personalizeCourses(key) {
+    const order = courseProfiles[key] || courseProfiles.all;
+    const grid = q('#coursework .mini-grid');
+    const summary = key === 'all' ? '全部课程实践与工程基础' : profiles[key].title + '方向 · 相关课程实践';
+    const allLink = offline ? '?page=coursework&role=all' : './coursework.html';
+    if (grid) {
+      const items = qa('[data-course]', grid);
+      items.forEach(a => { a.hidden = !order.includes(a.dataset.course); });
+      order.forEach(id => { const a = items.find(a => a.dataset.course === id); if (a) grid.append(a); });
+      const label = q('#course-filter-summary'), count = q('#course-count'), more = q('#course-all-home');
+      if (label) label.textContent = summary;
+      if (count) count.textContent = String(order.length).padStart(2, '0');
+      if (more) { more.hidden = key === 'all'; more.href = allLink; }
+    }
+    const coursePage = q('#course-role-summary');
+    if (!coursePage) return;
+    // Direct links to a section remain readable even when outside the recommended subset.
+    const chosen = Array.from(new Set([...order, ...courseProfiles.all.filter(id => location.hash === '#' + id)]));
+    const reading = q('.reading'), toc = q('#page-toc-list');
+    const sections = qa('.reading > .topic'), links = qa('#page-toc-list > a');
+    sections.forEach(section => { section.hidden = !chosen.includes(section.id); });
+    links.forEach(link => { link.hidden = !chosen.includes(link.hash.slice(1)); });
+    chosen.forEach((id,i) => {
+      const section = sections.find(s=>s.id===id), link=links.find(a=>a.hash==='#'+id);
+      if (!section || !link) return;
+      const num=String(i+1).padStart(2,'0');
+      q('.seq',section).textContent=num; q('small',link).textContent=num;
+      reading.insertBefore(section,q('.related',reading)); toc.append(link);
+    });
+    coursePage.textContent=summary; coursePage.hidden=false;
+    const more=q('#course-all-link'); if(more){more.hidden=key==='all';more.href=allLink;}
+  }
+
   // 根据所选岗位更新简介、项目次序、标签、详情目录和 PDF 链接。修改展示内容优先编辑 profiles。
   function personalize(key, manual = false) {
     const view = profiles[key],
@@ -386,6 +429,7 @@
     root.dataset.role = key;
     document.title = selected ? originalTitle + ' · ' + view.title : originalTitle;
     linksToPages.forEach(([a, link]) => a.setAttribute('href', roleHref(link, key)));
+    personalizeCourses(key);
 
     // 简历文件名。默认 chen-yidan-resume.pdf，其余是 chen-yidan-resume-岗位键名.pdf；只替换同名 PDF 不用改代码。
     const pdf = 'chen-yidan-resume' + (selected ? '-' + key : '') + '.pdf';
