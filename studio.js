@@ -164,18 +164,18 @@
     robotics: {
       title: '机器人',
       order: ['road', 'vision', 'smi', 'fpga'],
-      bio: '我担任三人团队队长及主要研发者，在已有机器人平台上开展接续研发，逐模块理解和调通 U-Net、YOLO、ROS、PID 与底盘控制，完成 Jetson Nano 双视觉链路的部署和实车联调。',
-      headline: '从视觉感知到整车闭环控制',
+      bio: '我担任三人团队队长，主要改动集中在 ROS 通信接口与整车联调，连接 DeepStream-YOLO、U-Net、PID、行为决策及底盘驱动，打通 C++ 与 Python 节点间的消息传递。',
+      headline: 'ROS 通信与整车闭环控制',
       steps: [
         [
           '双模型边缘推理',
-          'U-Net 与 YOLO 分别完成车道感知和目标检测，通过 TensorRT 与 DeepStream 接入车载系统。',
+          'U-Net 与 YOLO 分别完成车道感知和目标检测，我重点适配推理结果与 ROS 控制链路的接口。',
           'road#training',
         ],
         [
           'ROS 与 PID 控制',
           '将视觉偏差送入 PID，将目标检测和深度数据送入策略节点，统一生成底盘运动指令。',
-          'road#implementation',
+          'road#ros-interfaces',
         ],
         [
           '实车联调与系统优化',
@@ -185,7 +185,7 @@
       ],
       cards: {
         road: [
-          '三人团队队长及主要研发者，基于已有工程完成 U-Net / YOLO 双视觉链路的理解、复现与部署，联调 ROS 节点、PID 巡线、赛段策略和底盘通信。',
+          '三人团队队长，主要负责 ROS 通信适配及整车联调，连接 DeepStream C++ 检测解析、Python 行为决策、PID 巡线与底盘接口，实现跨语言消息传递及状态反馈。',
           'ROS|PID|TensorRT|DeepStream|Jetson Nano',
         ],
         vision: [
@@ -306,7 +306,7 @@
           'PyTorch|YOLOv8|OpenCV|ByteTrack',
         ],
         road: [
-          '基于已有小车工程接续研发，集成 U-Net 语义分割、YOLO 目标检测、几何后处理与 TensorRT / DeepStream 推理，经 ROS 接入整车控制。',
+          '主要负责视觉推理与整车控制之间的 ROS 通信适配，连接 U-Net、YOLO、TensorRT / DeepStream 与 Python 决策节点，并完成系统联调。',
           'U-Net|YOLO|TensorRT|DeepStream|ROS',
         ],
         smi: [
