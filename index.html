@@ -5000,18 +5000,18 @@
               <div class="deck-stage">
                 <!-- 主图 1。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
                 <a href="./road-recognition.html" class="card-photo contain curated-photo" data-slide aria-label="小车赛道过弯实拍"><img width="972" height="534" src="./assets/previews/road-car-track.webp" alt="小车赛道过弯实拍" decoding="async" loading="eager" /></a>
-                <a href="./road-recognition.html#photo-road-detection-examples" class="card-photo contain curated-photo" data-slide hidden aria-label="赛道交通标志检测结果"><img width="1228" height="921" src="./assets/previews/road-detection-examples.webp" alt="赛道交通标志检测结果" decoding="async" loading="lazy" /></a>
-                <a href="./road-recognition.html#photos" class="card-photo contain curated-photo" data-slide hidden aria-label="实车与交通标志联调"><img width="596" height="795" src="./assets/previews/road-car-sign-check.webp" alt="实车与交通标志联调" decoding="async" loading="lazy" /></a>
-                <a href="./road-recognition.html#build" class="card-photo contain curated-photo" data-slide hidden aria-label="车身侧视与相机安装结构"><img width="677" height="903" src="./assets/previews/road-side.webp" alt="车身侧视与相机安装结构" decoding="async" loading="lazy" /></a>
+                <a href="./road-recognition.html#training" class="card-photo contain curated-photo" data-slide hidden aria-label="U-Net 车道线分割样例（原始掩膜）"><img width="1200" height="675" src="./assets/previews/road-unet-gallery.svg" alt="U-Net 车道线分割样例（原始掩膜）" decoding="async" loading="lazy" /></a>
+                <a href="./road-recognition.html#ros-interfaces" class="card-photo contain curated-photo" data-slide hidden aria-label="ROS 节点通信与接口适配示意"><img width="1200" height="675" src="./assets/previews/road-ros-gallery.svg" alt="ROS 节点通信与接口适配示意" decoding="async" loading="lazy" /></a>
+                <a href="./road-recognition.html#photo-road-detection-examples" class="card-photo contain curated-photo" data-slide hidden aria-label="YOLO 赛道交通标志检测结果"><img width="1228" height="921" src="./assets/previews/road-detection-examples.webp" alt="YOLO 赛道交通标志检测结果" decoding="async" loading="lazy" /></a>
                 <a href="./road-recognition.html#award" class="corner">全国总决赛三等奖</a>
               </div>
               <div class="deck-controls" hidden>
                 <!-- 缩略图。按上方主图的相同顺序修改 src；data-thumb 从 0 连续编号，按钮说明也一起更新。 -->
                 <div class="deck-thumbs" role="group" aria-label="城市道路识别小车图集，选择照片">
                   <button type="button" data-thumb="0" aria-label="第 1 张，小车赛道过弯实拍" aria-pressed="true" tabindex="0" title="小车赛道过弯实拍"><img src="./assets/previews/road-car-track.webp" alt="" width="972" height="534" loading="lazy" decoding="async" draggable="false" /></button>
-                  <button type="button" data-thumb="1" aria-label="第 2 张，赛道交通标志检测结果" aria-pressed="false" tabindex="-1" title="赛道交通标志检测结果"><img src="./assets/previews/road-detection-examples.webp" alt="" width="1228" height="921" loading="lazy" decoding="async" draggable="false" /></button>
-                  <button type="button" data-thumb="2" aria-label="第 3 张，实车与交通标志联调" aria-pressed="false" tabindex="-1" title="实车与交通标志联调"><img src="./assets/previews/road-car-sign-check.webp" alt="" width="596" height="795" loading="lazy" decoding="async" draggable="false" /></button>
-                  <button type="button" data-thumb="3" aria-label="第 4 张，车身侧视与相机安装结构" aria-pressed="false" tabindex="-1" title="车身侧视与相机安装结构"><img src="./assets/previews/road-side.webp" alt="" width="677" height="903" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="1" aria-label="第 2 张，U-Net 车道线分割样例（原始掩膜）" aria-pressed="false" tabindex="-1" title="U-Net 车道线分割样例（原始掩膜）"><img src="./assets/previews/road-unet-gallery.svg" alt="" width="1200" height="675" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="2" aria-label="第 3 张，ROS 节点通信与接口适配示意" aria-pressed="false" tabindex="-1" title="ROS 节点通信与接口适配示意"><img src="./assets/previews/road-ros-gallery.svg" alt="" width="1200" height="675" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="3" aria-label="第 4 张，YOLO 赛道交通标志检测结果" aria-pressed="false" tabindex="-1" title="YOLO 赛道交通标志检测结果"><img src="./assets/previews/road-detection-examples.webp" alt="" width="1228" height="921" loading="lazy" decoding="async" draggable="false" /></button>
                 </div>
                 <div class="deck-steps">
                   <button data-prev type="button" aria-label="城市道路识别小车，上一张">
@@ -5080,15 +5080,15 @@
                   </svg>
                 </h3>
                 <p>
-                  三人团队队长，主要负责 ROS 通信接口开发与整车联调，连接 U-Net、DeepStream-YOLO、PID、行为决策与底盘驱动，实现 C++ 与 Python 节点间的消息传递。
+                  三人团队队长，负责 ROS 通信接口开发与整车联调。在 Jetson Nano 上连接已有 U-Net、YOLO 视觉推理与 PID 控制模块，打通 DeepStream C++ 发布端、Python 决策节点及底盘指令链路。
                 </p>
                 <ul class="tags">
                   <li>ROS</li>
-                  <li>PID</li>
-                  <li>U-Net</li>
-                  <li>YOLO</li>
-                  <li>TensorRT</li>
+                  <li>C++ / Python</li>
+                  <li>Jetson Nano</li>
                   <li>DeepStream</li>
+                  <li>TensorRT</li>
+                  <li>PID</li>
                 </ul>
               </div>
             </a>
