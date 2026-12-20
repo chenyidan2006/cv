@@ -203,29 +203,29 @@
     fpga: {
       title: 'FPGA',
       order: ['fpga', 'smi', 'road', 'vision'],
-      bio: '我用 Verilog 做过矩阵键盘和八位数码管显示。从按键消抖、单拍触发到结果回写，我用状态图、仿真波形和实验箱逐项核对。',
-      headline: '按住一次等号，怎样只算一次？',
+      bio: '我与同学依据指导书独立完成 FPGA 计算器整机，从 RTL 架构、FSM、组合数据通路到外设驱动，并通过 Testbench、Vivado 实现和实板验证核对设计。',
+      headline: '从 RTL 模块设计到 FPGA 实现与验证',
       steps: [
         [
-          '把按键变成一次事件',
-          '每列扫描 50 μs，连续 50 轮确认一次稳定输入，约需 10 ms。送给控制器的标志只保留 20 ns。',
-          'fpga#design-notes',
+          '建立模块与数据通路',
+          '设计矩阵键盘、FSM、并行 BCD 转换、32 位 ALU 与八位显示，将按键事件、操作数和结果回写连接成完整 RTL 系统。',
+          'fpga#architecture',
         ],
         [
-          '沿波形检查执行时刻',
-          '分别看键值、操作码和执行脉冲，检查等号有没有重复触发，再核对负号和段码。',
+          '逐模块验证 RTL',
+          '用 Testbench 检查输入同步、单周期执行、数制转换、段码及连续运算，定位状态机优先级和符号回用问题。',
           'fpga#verification',
         ],
         [
-          '用板上结果检查回写',
-          '依次计算 8 + 5、再加 6、再减 5。显示从 13 到 19 再到 14，验证上一结果能接着算。',
-          'fpga#board-demo',
+          '实现与时序分析',
+          '完成综合布线与 JTAG 下载，结合实板功能及 STA 报告区分功能正确性和建立时间约束，分析跨模块关键路径。',
+          'fpga#debug',
         ],
       ],
       cards: {
         fpga: [
-          '手绘 FSM 和 ASM 确定寄存器更新顺序，用 Testbench 核对执行脉冲，再上板验证长按、连续运算和滚动显示。',
-          'Verilog HDL|Vivado|Testbench|Artix-7',
+          '双人团队依据指导书独立完成整机 RTL，涵盖 FSM、32 位 ALU、两路 BCD 转换及键盘显示驱动，开展 Testbench 回归、Vivado 实现和实板验证。',
+          'Verilog HDL|FSM|Testbench|Vivado|STA',
         ],
         smi: [
           '从采样时钟、数据位宽推算负载，核对单通道采样点与实际发送顺序，定位双通道帧头造成的解析错误。',
@@ -233,7 +233,7 @@
         ],
       },
       focus: {
-        fpga: ['design-notes', 'verification', 'board-demo', 'vivado-evidence'],
+        fpga: ['contribution', 'architecture', 'design-notes', 'verification', 'debug', 'vivado-evidence', 'board-demo', 'demo'],
         smi: ['engineering', 'challenges'],
       },
     },
@@ -273,7 +273,7 @@
       },
       focus: {
         smi: ['bench', 'engineering', 'challenges', 'theory'],
-        fpga: ['verification', 'vivado-evidence', 'board-demo'],
+        fpga: ['contribution', 'architecture', 'verification', 'vivado-evidence', 'debug', 'board-demo'],
       },
     },
 
