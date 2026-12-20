@@ -164,7 +164,7 @@
     robotics: {
       title: '机器人',
       order: ['road', 'vision', 'smi', 'fpga'],
-      bio: '我带队做了一辆识别城市道路的小车，负责把 U-Net 车道线分割部署到 Jetson Nano，再和队友对着画面、节点消息和车轮动作标定巡线。',
+      bio: '我担任三人团队队长及主要研发者，负责车道分割训练、巡线算法、Jetson Nano 部署、ROS 通信及实车标定，打通视觉感知到车辆控制的链路。',
       headline: '小车跑偏时，我先查哪一帧？',
       steps: [
         [
@@ -185,7 +185,7 @@
       ],
       cards: {
         road: [
-          '队长，负责车道感知和实车标定。将分割掩膜拟合为边线，按车道可见性计算偏差，经 ROS 传给控制节点。',
+          '队长及主要研发者，负责 U-Net 训练、巡线后处理与车载部署。通过近场裁剪、边线拟合及单侧丢线分支计算偏差，集成 ROS 并完成实车联调。',
           'Jetson Nano|TensorRT|ROS|U-Net',
         ],
         vision: [
@@ -306,7 +306,7 @@
           'PyTorch|YOLOv8|OpenCV|ByteTrack',
         ],
         road: [
-          '从矩形框转向像素级分割。补采弯道和逆光样本，训练 U-Net，经 ONNX 和 TensorRT 部署到车载平台。',
+          '负责车道分割训练与巡线算法开发，补采弯道和逆光样本，结合掩膜分带统计与二次曲线拟合计算控制偏差，并完成 TensorRT 车载部署。',
           'U-Net|ONNX|TensorRT|Jetson Nano',
         ],
         smi: [
