@@ -185,8 +185,8 @@
       ],
       cards: {
         road: [
-          '三人团队队长，主要负责 ROS 通信适配及整车联调，连接 DeepStream C++ 检测解析、Python 行为决策、PID 巡线与底盘接口，实现跨语言消息传递及状态反馈。',
-          'ROS|PID|TensorRT|DeepStream|Jetson Nano',
+          '三人团队队长，负责 ROS 通信接口开发及整车联调。基于 Jetson Nano 的已有双视觉框架，打通 DeepStream C++ 发布端与 Python 决策节点，连接巡线偏差、PID 指令及底盘控制，验证跨节点消息流与状态反馈。',
+          'ROS|C++ / Python|Jetson Nano|DeepStream|TensorRT|PID',
         ],
         vision: [
           '从单相机视频中提取目标位置，逐帧回放定位遮挡后的 ID 切换和运动突变造成的外推偏移。',
