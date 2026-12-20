@@ -11,7 +11,7 @@
     <title>城市道路识别小车 · 陈一丹</title>
     <meta
       name="description"
-      content="三人团队队长及主要研发者，负责车道线分割训练、巡线算法、Jetson Nano 部署及整车联调，构建视觉偏差计算、PID 巡线、交通标志与深度信息辅助的赛段控制链路。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
+      content="三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/road-recognition.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="城市道路识别小车 · 陈一丹" />
     <meta
       property="og:description"
-      content="三人团队队长及主要研发者，负责车道线分割训练、巡线算法、Jetson Nano 部署及整车联调，构建视觉偏差计算、PID 巡线、交通标志与深度信息辅助的赛段控制链路。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
+      content="三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
     />
     <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,6 +38,20 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js"></script>
+  <style id="road-system-style">
+.road-architecture{border:1px solid var(--rule);border-radius:16px;padding:clamp(12px,2.5vw,24px);margin:24px 0;background:var(--bg)}
+.road-arch-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:13px;color:var(--accent);font-weight:600}
+.road-branches,.road-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.road-branch{min-width:0;display:flex;flex-direction:column}
+.road-node{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:6px;padding:14px 8px;min-height:84px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;overflow-wrap:anywhere}
+.road-node small{font-size:11px;color:var(--accent);letter-spacing:.03em}.road-node strong{font-size:clamp(13px,1.8vw,17px);line-height:1.4}.road-node span{font-size:12px;line-height:1.5}
+.road-node.ai,.road-node.control{border-color:var(--accent)}
+.road-node.actuator{border-style:dashed}.road-down{color:var(--accent);text-align:center;font-size:18px;line-height:1.5}.road-topic{font:11px/1.5 var(--mono);color:var(--accent);text-align:center;overflow-wrap:anywhere;padding:7px 2px;min-height:42px}.road-node.wide,.road-topic.wide{width:min(100%,530px);margin-inline:auto}.road-down.merge{white-space:pre;overflow:hidden}
+.road-feedback,.road-loop{font-size:12px;text-align:center;margin:10px 0;line-height:1.5}.road-feedback{color:var(--accent);border:1px dashed var(--rule);border-radius:8px;padding:7px}
+.road-build-steps{list-style:none;padding:0;counter-reset:stage;margin:20px 0}.road-build-steps li{counter-increment:stage;display:grid;grid-template-columns:32px 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}.road-build-steps li:before{content:counter(stage,decimal-leading-zero);color:var(--accent);font:13px var(--mono);grid-row:span 2;align-self:center}.road-build-steps li span{font-size:14px;line-height:1.6}
+.road-pid-flow{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:18px 0}.road-pid-flow div{flex:1;min-width:0;padding:12px 6px;border:1px solid var(--rule);border-radius:8px;text-align:center}.road-pid-flow small,.road-pid-flow strong{display:block}.road-pid-flow small,.road-pid-flow>span{color:var(--accent)}.road-pid-flow strong{font-size:14px;overflow-wrap:anywhere}.road-stream{display:grid;gap:4px;max-width:500px;margin:18px auto;text-align:center}.road-stream>div{padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-weight:600}.road-stream small{font-weight:400;font-size:12px}.road-stream>span{color:var(--accent)}
+@media(max-width:480px){.road-branches,.road-compare{gap:6px}.road-node{padding:10px 5px}.road-node span{font-size:11px}.road-topic{font-size:10px}.road-down.merge{letter-spacing:-2px}.road-architecture{padding:10px}.road-arch-head{font-size:11px}}
+</style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -202,21 +216,15 @@
         <section class="case-hero">
           <div class="case-intro">
             <a class="case-role" href="./index.html#projects" hidden></a>
-            <div class="kicker">队长 · 主要研发者　2026.04 — 2026.08</div>
+            <div class="kicker">队长 · 机器人软件与边缘 AI　2026.04 — 2026.08</div>
             <h1>城市道路识别小车</h1>
             <p>
-              三人团队队长及主要研发者，负责车道线分割训练、巡线算法、Jetson Nano 部署及整车联调，构建视觉偏差计算、PID 巡线、交通标志与深度信息辅助的赛段控制链路。团队获中国机器人及人工智能大赛全国总决赛三等奖。
+              三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。
             </p>
-            <ul class="tags">
-              <li>U-Net</li>
-              <li>ONNX</li>
-              <li>TensorRT</li>
-              <li>ROS</li>
-              <li>Jetson Nano</li>
-            </ul>
+            <ul class="tags"><li>ROS</li><li>PID</li><li>U-Net</li><li>YOLOv5</li><li>TensorRT</li><li>DeepStream</li><li>Jetson Nano</li></ul>
             <div class="actions">
-              <a class="btn primary" href="#contribution">看巡线实现</a>
-              <a class="more" href="#debug">实车排查 ↘</a>
+              <a class="btn primary" href="#implementation">系统架构</a>
+              <a class="more" href="#debug">实车联调 ↘</a>
             </div>
           </div>
           <!-- 项目封面图。同步替换 href 原图、img.src 预览图；首页主图使用同一照片时也要一起更新。 -->
@@ -275,633 +283,74 @@
             <p>本页目录</p>
             <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
             <nav id="page-toc-list" aria-label="本页目录">
-              <a href="#contribution">
-                <small>01</small>
-                个人职责与巡线算法
-              </a>
-              <a href="#training">
-                <small>02</small>
-                模型训练与部署
-              </a>
-              <a href="#photos">
-                <small>03</small>
-                样机与赛道实测
-              </a>
-              <a href="#debug">
-                <small>04</small>
-                实车联调与排障
-              </a>
-              <a href="#implementation">
-                <small>05</small>
-                ROS 与赛段控制
-              </a>
-              <a href="#build">
-                <small>06</small>
-                硬件平台与底盘
-              </a>
-              <a href="#award">
-                <small>07</small>
-                竞赛成果
-              </a>
+              <a href="#contribution"><small>01</small>项目背景与个人研发</a>
+              <a href="#implementation"><small>02</small>整车架构与 ROS</a>
+              <a href="#training"><small>03</small>双模型部署与优化</a>
+              <a href="#lane-algorithm"><small>04</small>U-Net 巡线算法</a>
+              <a href="#debug"><small>05</small>实车联调与排障</a>
+              <a href="#photos"><small>06</small>样机与赛道实测</a>
+              <a href="#build"><small>07</small>硬件平台与底盘</a>
+              <a href="#award"><small>08</small>竞赛成果</a>
             </nav>
           </aside>
           <div class="reading">
             <!-- 章节 · 个人职责与巡线算法开发。本章 id 为 contribution，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section class="topic" id="contribution">
               <span class="seq">01</span>
-              <h2>个人职责与巡线算法开发</h2>
-              <p>
-                项目由三名同学组队参赛，我担任队长并承担主要研发工作。目标不是仅在图像中识别车道线，而是让小车根据连续的视觉输入完成巡线，并在比赛规定的赛段中响应交通标志。
-              </p>
-              <h3>我的主要研发工作</h3>
-              <p>
-                项目没有严格划分固定模块，我的主要工作覆盖视觉模型、巡线后处理、车载部署及整车联调。
-              </p>
+              <h2>项目背景与个人研发</h2>
+              <p>这是三人团队的机器人竞赛项目，我担任队长及主要研发者。项目基于学长已有的硬件平台与程序框架。我希望不只是运行已有工程，而是理解每个模块为何存在、输入输出是什么，以及如何把各个环节完整走通，最终面向实际赛道进行部署和联调。</p>
               <dl class="facts">
-                <div><dt>视觉算法开发</dt><dd>完成车道图像采集、标注、数据增强与 U-Net 分割模型训练，针对阴影、逆光和弯道样本调整训练数据。</dd></div>
-                <div><dt>巡线算法开发</dt><dd>实现从分割掩膜到巡线偏差的几何后处理，包括近场 ROI、左右区域拼接、分带直方图、局部窗口像素筛选、二次曲线拟合及单双侧巡线模式。</dd></div>
-                <div><dt>边缘部署与系统联调</dt><dd>在 Jetson Nano 上集成 TensorRT FP16 推理，联调视觉节点、PID 速度节点、赛段策略节点及底盘接口，检查偏差、转向指令与车辆运动的对应关系。</dd></div>
+                <div><dt>机器人软件</dt><dd>梳理 ROS 节点及 Topic 接口，衔接视觉感知、PID 巡线、赛段行为与底盘指令。通过分模块验证和实车联调理解整车控制链路。</dd></div>
+                <div><dt>边缘 AI</dt><dd>围绕 U-Net 车道线分割、YOLO 交通标志识别，完成模型运行与车载部署的理解、复现和适配，检查 TensorRT、DeepStream 与 ROS 之间的接口。</dd></div>
+                <div><dt>系统调试</dt><dd>结合相机画面、掩膜、识别结果、ROS 消息及车辆响应，定位各模块间的接口和时序问题，进行赛道标定及整车复测。</dd></div>
               </dl>
-              <h3>为什么采用像素级分割，而不是只输出检测框</h3>
-              <p>矩形检测框适合确定目标的大致位置，却不能直接描述车道线在不同图像高度的横向位置与形状。即使两个弯道的检测框接近，转向需求也可能不同。因此我选用 U-Net 输出像素级掩膜，再将分割结果转换成控制所需的几何信息。个人贡献主要是面向赛道的模型训练、后处理算法和系统实现。
-              </p>
-              <h3 id="mask-to-error">巡线后处理：从分割掩膜到控制偏差</h3>
-              <dl class="facts">
-                <div>
-                  <dt>确定观察区域</dt>
-                  <dd>
-                    实际脚本从 256 × 256 掩膜取第 180 至 239 行；再保留左侧约 40% 和右侧约 40% 并横向拼接。由此得到约 205 × 60 的近场区域，减少中央杂点并集中寻找左右边线。注意后续拟合与经验标定采用拼接后的坐标，而非原始 256 像素坐标。
-                  </dd>
-                </div>
-                <div>
-                  <dt>从散点恢复边线</dt>
-                  <dd>
-                    将 60 行 ROI 分成 4 个水平窗口，分别计算左右半区列方向的像素和，取直方图峰值作为局部窗口中心；默认横向搜索半宽为 20 像素，单个窗口有效点超过 100 时可置对应边线有效。汇总窗口内的候选像素，利用二次最小二乘拟合 x(y)=ay²+by+c，在 ROI 中间高度 y=30 计算左右边线位置。
-                  </dd>
-                </div>
-                <div>
-                  <dt>按可见性分支</dt>
-                  <dd>
-                    双侧有效时，脚本采用 e=int(1.5(xL+xR)/4)−71；单侧有效时使用左右各自的经验参考（33、417），且保留不同的坐标缩放方式。还订阅强制巡左/右线标志，允许上层策略改变使用的边线。双侧均不可见时复用历史拟合系数但输出偏差为零，需要结合有效性判断，不能视为已经居中。
-                  </dd>
-                </div>
-              </dl>
-              <div class="lane-lab" id="lane-lab">
-                <div class="lab-head">
-                  <strong>同样输出 0，车一定居中吗？</strong>
-                  <span>直道公式演示</span>
-                </div>
-                <div class="lane-picks" role="group" aria-label="切换边线示例">
-                  <button type="button" aria-pressed="true" data-scene="0">双线居中</button>
-                  <button type="button" aria-pressed="false" data-scene="1">右移 12 像素</button>
-                  <button type="button" aria-pressed="false" data-scene="2">两侧丢线</button>
-                </div>
-                <div class="lane-figure">
-                  <svg
-                    viewBox="0 0 256 86"
-                    role="img"
-                    aria-label="直道掩膜示意图，虚线为标定参考，实线为检测边界"
-                  >
-                    <rect width="256" height="86" rx="6" fill="#0a121a" />
-                    <g stroke="#283844" stroke-width=".7">
-                      <path
-                        d="M0 21H256M0 42H256M0 63H256M32 0V86M64 0V86M128 0V86M160 0V86M192 0V86M224 0V86"
-                      />
-                    </g>
-                    <path d="M95 0 V86" stroke="#c8d6df" stroke-dasharray="4 4" />
-                    <g id="lane-lines" stroke="#67f1cd" stroke-width="4">
-                      <path d="M32 80L64 6M158 80L126 6" />
-                    </g>
-                  </svg>
-                  <div aria-live="polite">
-                    <small>巡线偏差</small>
-                    <strong id="lane-out">0</strong>
-                    <div id="lane-why">左右边线在 32 和 158 像素处，代入标定公式后偏差为零。</div>
-                  </div>
-                </div>
-                <code id="lane-formula">int((32 + 158) × 1.5 / 4) − 71 = 0</code>
-                <p>演示采用当前 detect_line3.py 中的双线公式及拼接区域示例坐标。偏差为经验标定的控制输入，不是物理距离或车轮转角。</p>
-              </div>
+              <h3>从已有工程到完整走通</h3>
+              <p>我的目标是能够从底层接口开始重新理解和搭建这一系统。下面是按模块依赖关系整理的开发路线，并非逐日开发日志。</p>
+              <ol class="road-build-steps">
+                <li><strong>底盘与 ROS</strong><span>先明确底盘指令格式、串口驱动与 ROS 发布订阅，验证独立运动。</span></li>
+                <li><strong>相机与感知输入</strong><span>取得车道图像、RGB 视频流和深度数据，确认各节点的数据格式。</span></li>
+                <li><strong>连续巡线闭环</strong><span>使 U-Net 输出掩膜，几何后处理生成偏差，接入 PID 并验证转向。</span></li>
+                <li><strong>目标检测与决策</strong><span>部署 YOLO 的 DeepStream 推理链路，将类别和目标位置发布到 ROS，接入规则式赛段控制。</span></li>
+                <li><strong>整体集成与优化</strong><span>分离感知与控制任务，检查图像缓存、推理负载和消息时序，结合实际赛道调试。</span></li>
+              </ol>
+              <p class="note">项目的基础框架、部分模型与驱动来自学长已有工程及第三方开源组件；这里展示我作为队长在接续研发、模块复现与整车集成中的工作，不将已有框架视为个人从零原创。</p>
             </section>
 
-            <!-- 章节 · 车道分割模型训练与边缘部署。本章 id 为 training，岗位阅读次序在 studio.js 的 focus 中配置。 -->
-            <section id="training" class="topic">
-              <span class="seq">02</span>
-              <h2>车道分割模型训练与边缘部署</h2>
-              <p>
-                赛道光照变化会使边线与背景的对比度下降，阴影可能造成局部断线，而弯道需要保留边线形状。因此我补采并标注不同光照和弯度的画面，修正模糊边界，在 U-Net 训练中加入亮度、对比度扰动与高斯模糊。数据增强的目标是让模型适应赛道拍摄条件。
-              </p>
-              <div class="grid-media c1">
-                <!-- 图片 · 车道线分割样例，检查弯道处边线的连续性。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                <figure>
-                  <a
-                    class="zoom"
-                    href="./assets/road-unet-masks.png"
-                    data-zoom
-                    aria-label="放大查看车道线分割样例，检查弯道处边线的连续性"
-                  >
-                    <img
-                      width="641"
-                      height="992"
-                      src="./assets/previews/road-unet-masks.webp"
-                      alt="车道线分割样例，检查弯道处边线的连续性"
-                      decoding="async"
-                      loading="lazy"
-                    />
-                    <span>
-                      <svg
-                        aria-hidden="true"
-                        class="i i-zoom"
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <circle cx="10" cy="10" r="7" />
-                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                      </svg>
-                    </span>
-                  </a>
-                  <figcaption>车道线分割样例，检查弯道处边线的连续性</figcaption>
-                </figure>
-              </div>
-              <details class="compact-shots">
-                <summary>从车道线标注到分割掩膜</summary>
-                <div class="panel">
-                  <div class="grid-media gallery-plus c3 tiny fit-all">
-                    <!-- 图片 · 沿弯道边线逐点标注。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                    <figure>
-                      <a
-                        class="zoom"
-                        href="./assets/road-label.webp"
-                        data-zoom
-                        aria-label="放大查看沿弯道边线逐点标注"
-                      >
-                        <img
-                          width="415"
-                          height="260"
-                          src="./assets/previews/road-label.webp"
-                          alt="沿弯道边线逐点标注"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>
-                          <svg
-                            aria-hidden="true"
-                            class="i i-zoom"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="10" cy="10" r="7" />
-                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                          </svg>
-                        </span>
-                      </a>
-                      <figcaption>沿弯道边线逐点标注</figcaption>
-                    </figure>
-
-                    <!-- 图片 · 不同弯度下的原始样本。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                    <figure>
-                      <a
-                        class="zoom"
-                        href="./assets/road-samples.webp"
-                        data-zoom
-                        aria-label="放大查看不同弯度下的原始样本"
-                      >
-                        <img
-                          width="1158"
-                          height="691"
-                          src="./assets/previews/road-samples.webp"
-                          alt="不同弯度下的原始样本"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>
-                          <svg
-                            aria-hidden="true"
-                            class="i i-zoom"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="10" cy="10" r="7" />
-                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                          </svg>
-                        </span>
-                      </a>
-                      <figcaption>不同弯度下的原始样本</figcaption>
-                    </figure>
-
-                    <!-- 图片 · 训练用的分割掩膜。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                    <figure>
-                      <a
-                        class="zoom"
-                        href="./assets/road-labels.webp"
-                        data-zoom
-                        aria-label="放大查看训练用的分割掩膜"
-                      >
-                        <img
-                          width="1177"
-                          height="694"
-                          src="./assets/previews/road-labels.webp"
-                          alt="训练用的分割掩膜"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>
-                          <svg
-                            aria-hidden="true"
-                            class="i i-zoom"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="10" cy="10" r="7" />
-                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                          </svg>
-                        </span>
-                      </a>
-                      <figcaption>训练用的分割掩膜</figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </details>
-              <h3>从 PyTorch 训练到 Jetson Nano 推理</h3>
-              <p>
-                运行脚本默认启用 TensorRT，配置 FP16、batch size=1，保留 PyTorch 推理分支。相机请求 1280×480 MJPG 输入，循环读取时先刷新数帧，再处理下一帧；裁掉图像上方 10%，将剩余画面贴在正方形画布底部并缩放至 256×256。TensorRT 输入为归一化 RGB 的 1×3×256×256 张量，脚本预设输出为 1×5×256×256，并沿类别轴取 argmax 形成分割图。
-              </p>
-              <dl class="facts">
-                <div><dt>输入与输出核对</dt><dd>采用底部对齐的方形填充再缩放，避免直接把宽幅画面拉伸成正方形；推理后再使用固定 ROI 和拼接坐标进行边线计算。</dd></div>
-                <div><dt>后处理联调</dt><dd>推理封装负责加载已有 TensorRT engine 或在缺失时由 ONNX 构建，使用 CUDA 主机/设备缓冲区和异步拷贝，计算后同步取回输出；调用方再做类别选择与几何后处理。</dd></div>
-                <div><dt>车载验证</dt><dd>将视觉偏差通过 Float64 消息发布至 /vtherror_topic，记录偏差、拟合参数和处理阶段 FPS。脚本的 FPS 计时不含前面的相机刷新和读取过程，因此不能直接当作整车端到端帧率。</dd></div>
-              </dl>
-              <p class="note">FP16 是运行脚本请求的精度配置；上传的模型文件名与脚本引用的 unet_static.onnx / .trt 不完全一致，未在 Jetson 上运行核对实际引擎，也没有可比的延迟或分割精度测量。训练过程依据项目既有记录，当前上传资料主要为运行端源码。
-              </p>
-            </section>
-
-            <!-- 章节 · 样机与赛道实测。本章 id 为 photos，岗位阅读次序在 studio.js 的 focus 中配置。 -->
-            <section id="photos" class="topic">
-              <span class="seq">03</span>
-              <h2 id="road-photo-title">样机与赛道实测</h2>
-              <p>
-                小车需要一边沿车道行驶，一边响应沿途的交通标志。现场联调时，我同时对照相机画面、ROS
-                节点消息和车轮的实际动作。
-              </p>
-              <div class="grid-media c2">
-                <!-- 图片 · 从车顶看相机、车载计算平台与底盘布局。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                <figure>
-                  <a
-                    class="zoom"
-                    href="./assets/road-car-top.jpg"
-                    data-zoom
-                    aria-label="放大查看从车顶看相机、车载计算平台与底盘布局"
-                  >
-                    <img
-                      width="557"
-                      height="530"
-                      src="./assets/previews/road-car-top.webp"
-                      alt="从车顶看相机、车载计算平台与底盘布局"
-                      decoding="async"
-                      loading="lazy"
-                    />
-                    <span>
-                      <svg
-                        aria-hidden="true"
-                        class="i i-zoom"
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <circle cx="10" cy="10" r="7" />
-                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                      </svg>
-                    </span>
-                  </a>
-                  <figcaption>从车顶看相机、车载计算平台与底盘布局</figcaption>
-                </figure>
-
-                <!-- 图片 · 赛道联调，检查小车在标志前的动作。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                <figure>
-                  <a
-                    class="zoom"
-                    href="./assets/road-car-sign-check.png"
-                    data-zoom
-                    aria-label="放大查看赛道联调，检查小车在标志前的动作"
-                  >
-                    <img
-                      width="596"
-                      height="795"
-                      src="./assets/previews/road-car-sign-check.webp"
-                      alt="赛道联调，检查小车在标志前的动作"
-                      decoding="async"
-                      loading="lazy"
-                    />
-                    <span>
-                      <svg
-                        aria-hidden="true"
-                        class="i i-zoom"
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <circle cx="10" cy="10" r="7" />
-                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                      </svg>
-                    </span>
-                  </a>
-                  <figcaption>赛道联调，检查小车在标志前的动作</figcaption>
-                </figure>
-              </div>
-              <details class="compact-shots">
-                <summary>看整车俯视和侧面照片</summary>
-                <div class="panel">
-                  <div class="grid-media gallery-plus c2 portraits fit-all">
-                    <!-- 图片 · 调参侠队参赛车与相机支架。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                    <figure>
-                      <a
-                        class="zoom"
-                        href="./assets/road-team-car.webp"
-                        data-zoom
-                        aria-label="放大查看调参侠队参赛车与相机支架"
-                      >
-                        <img
-                          width="569"
-                          height="651"
-                          src="./assets/previews/road-team-car.webp"
-                          alt="调参侠队参赛车与相机支架"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>
-                          <svg
-                            aria-hidden="true"
-                            class="i i-zoom"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="10" cy="10" r="7" />
-                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                          </svg>
-                        </span>
-                      </a>
-                      <figcaption>调参侠队参赛车与相机支架</figcaption>
-                    </figure>
-
-                    <!-- 图片 · 侧视图，镜头高度与车身轮廓。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                    <figure>
-                      <a
-                        class="zoom"
-                        href="./assets/road-side.webp"
-                        data-zoom
-                        aria-label="放大查看侧视图，镜头高度与车身轮廓"
-                      >
-                        <img
-                          width="677"
-                          height="903"
-                          src="./assets/previews/road-side.webp"
-                          alt="侧视图，镜头高度与车身轮廓"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>
-                          <svg
-                            aria-hidden="true"
-                            class="i i-zoom"
-                            viewBox="0 0 24 24"
-                            width="20"
-                            height="20"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="10" cy="10" r="7" />
-                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                          </svg>
-                        </span>
-                      </a>
-                      <figcaption>侧视图，镜头高度与车身轮廓</figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </details>
-            </section>
-
-            <!-- 章节 · 实车联调与排障。本章 id 为 debug，岗位阅读次序在 studio.js 的 focus 中配置。 -->
-            <section id="debug" class="topic">
-              <span class="seq">04</span>
-              <h2>实车联调与排障</h2>
-              <p>实车巡线不能只看模型是否识别到边线。我将调试拆成相机输入、分割与拟合、ROS 消息、底盘执行四个环节，分别核对输出，再根据车辆动作调整参数。</p>
-              <details name="road-debug"><summary>01 · 直道标定：偏差零点与转向方向</summary><div class="panel"><dl class="facts">
-              <div><dt>检查目标</dt><dd>车辆在直道中央时偏差应接近零；向左右移动后，偏差变化方向应符合下游控制约定。</dd></div>
-              <div><dt>调试过程</dt><dd>检查相机安装、裁剪范围和两侧边线是否有效，将车辆放在直道中央确定参考，再左右移动车辆，对照图像坐标、偏差消息和车轮动作核对符号。</dd></div>
-              <div><dt>标定依据</dt><dd>国赛脚本的直道灵敏度为 1.5，偏差采用经验参考量计算，不直接等于物理横向距离或转向角。</dd></div></dl><p><a href="#lane-lab">查看偏差公式交互演示</a></p></div></details>
-              <details name="road-debug"><summary>02 · 弯道丢线：双线计算与单侧参考切换</summary><div class="panel"><dl class="facts">
-              <div><dt>问题</dt><dd>弯道中车道线可能离开视野，如果强制使用两侧边线计算偏差，控制端将缺少有效输入。</dd></div>
-              <div><dt>算法处理</dt><dd>双侧有效时采用 1.5 的经验比例计算偏差，仅一侧有效时切换对应参考。脚本另计算并打印拟合曲率，但未将该量发布给 PID 节点；当前执行路径没有按曲率自动切换至 1.8 的证据。</dd></div>
-              <div><dt>实现局限</dt><dd>两侧都丢失时当前代码输出零。后续可以独立发布检测有效性，避免将丢线误判为车辆居中。</dd></div></dl></div></details>
-              <details name="road-debug"><summary>03 · ROS 联调：区分感知与底盘执行异常</summary><div class="panel"><dl class="facts">
-              <div><dt>排查过程</dt><dd>对照相机画面、拟合边线和控制节点收到的消息。画面已进入弯道而偏差仍保持旧值时，先检查上游发布与下游接收，再检查底盘。</dd></div>
-              <div><dt>接口核对</dt><dd>沿 /vtherror_topic → vth2ros.py 的 PID → /cmd_vel_1 → velpub.py → /cmd_vel 逐级检查偏差、转向与最终指令，区分视觉错误、控制参数问题及赛段策略覆盖。</dd></div>
-              <div><dt>执行端验证</dt><dd>直道摆动时先观察偏差是否逐帧跳变；入弯响应不足时，分别检查边线可见性、偏差标定及底盘响应。</dd></div></dl></div></details>
-              <details name="road-debug"><summary>04 · 底盘适配：轮胎与地面变化后的复测</summary><div class="panel"><dl class="facts">
-              <div><dt>工程因素</dt><dd>相同视觉偏差未必产生相同车辆运动；赛道地面、轮胎抓地和底盘运动形式都会影响实际转向响应。</dd></div>
-              <div><dt>现场调整</dt><dd>团队换装带钉橡胶轮胎后重新进行赛道测试，核对直道与入弯表现。</dd></div>
-              <div><dt>验证边界</dt><dd>保留现场照片与调试资料，未记录统一条件下的侧滑率或转向误差量化对照。</dd></div></dl><p><a href="#build">查看底盘与轮胎实拍</a></p></div></details>
-              
-              <div class="album-pair">
-                <h3>交通标志逐项联调</h3>
-                <div class="grid-media gallery-plus c3 tiny">
-                  <!-- 图片 · 解除限速。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                  <figure>
-                    <a
-                      class="zoom"
-                      href="./assets/road-speed.webp"
-                      data-zoom
-                      aria-label="放大查看解除限速"
-                    >
-                      <img
-                        width="1076"
-                        height="1436"
-                        src="./assets/previews/road-speed.webp"
-                        alt="解除限速"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span>
-                        <svg
-                          aria-hidden="true"
-                          class="i i-zoom"
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <circle cx="10" cy="10" r="7" />
-                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                        </svg>
-                      </span>
-                    </a>
-                    <figcaption>解除限速</figcaption>
-                  </figure>
-
-                  <!-- 图片 · 人行横道。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
-                  <figure id="photo-road-pedestrian">
-                    <a
-                      class="zoom"
-                      href="./assets/road-pedestrian.webp"
-                      data-zoom
-                      aria-label="放大查看人行横道"
-                    >
-                      <img
-                        width="961"
-                        height="720"
-                        src="./assets/previews/road-pedestrian.webp"
-                        alt="人行横道"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span>
-                        <svg
-                          aria-hidden="true"
-                          class="i i-zoom"
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <circle cx="10" cy="10" r="7" />
-                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                        </svg>
-                      </span>
-                    </a>
-                    <figcaption>人行横道</figcaption>
-                  </figure>
-
-                  <!-- 图片 · 注意危险。
-  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
-                  <figure>
-                    <a
-                      class="zoom"
-                      href="./assets/road-light.webp"
-                      data-zoom
-                      aria-label="放大查看注意危险"
-                    >
-                      <img
-                        width="1278"
-                        height="821"
-                        src="./assets/previews/road-light.webp"
-                        alt="注意危险"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span>
-                        <svg
-                          aria-hidden="true"
-                          class="i i-zoom"
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <circle cx="10" cy="10" r="7" />
-                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
-                        </svg>
-                      </span>
-                    </a>
-                    <figcaption>注意危险</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
-
-            <!-- 章节 · ROS 通信与赛段控制集成。本章 id 为 implementation，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="implementation" class="topic">
-              <span class="seq">05</span>
-              <h2>ROS 通信与赛段控制集成</h2>
-              <p>
-                整车采用分层 ROS 控制，而不是让分割模型直接输出电机指令。视觉节点给出偏差，PID 节点计算巡线指令，赛段节点根据交通标志、深度和状态标志选择是否覆盖巡线，底盘节点负责串口下发。以下根据本次上传的源码整理运行链路。</p>
-              <div class="checks">
-                <div><strong>感知节点</strong><span>detect_line3.py</span><p>车道分割与几何后处理，发布 /vtherror_topic。</p></div>
-                <div><strong>巡线控制</strong><span>vth2ros.py</span><p>订阅偏差，设定目标为 0，调用 PID，发布 /cmd_vel_1。</p></div>
-                <div><strong>赛段策略</strong><span>velpub.py</span><p>订阅巡线指令、标志类别/面积/中心及深度图，发布最终 /cmd_vel。</p></div>
-                <div><strong>底盘接口</strong><span>ai_racecar.py</span><p>订阅最终运动指令并经串口发送，提供里程计等反馈。</p></div>
+              <span class="seq">02</span><h2>整车架构与 ROS 通信</h2>
+              <p>整车按感知、控制、决策和执行拆分。U-Net 负责持续提供车道几何误差，YOLO 负责交通标志和目标检测，深度相机辅助事件触发；PID 将误差转换为巡线指令，上层赛段策略统一决定最终运动指令。模型不直接控制电机。</p>
+              <div class="road-architecture" role="group" aria-label="整车系统架构：车道分割和目标检测两条感知链路汇入赛段控制节点，再经底盘驱动执行">
+                <div class="road-arch-head"><span>感知与控制数据流</span><span>Jetson Nano · ROS</span></div>
+                <div class="road-branches">
+                  <div class="road-branch"><div class="road-node sensor"><small>连续感知</small><strong>车道相机 · OpenCV</strong></div><div class="road-down" aria-hidden="true">↓</div><div class="road-node ai"><small>Python / TensorRT</small><strong>U-Net 语义分割</strong><span>掩膜 → 几何拟合 → 巡线偏差</span></div><div class="road-topic">/vtherror_topic · Float64</div><div class="road-down" aria-hidden="true">↓</div><div class="road-node control"><small>vth2ros.py</small><strong>PID 巡线控制</strong><span>偏差 → 线速度与转向</span></div><div class="road-topic">/cmd_vel_1 · Twist</div></div>
+                  <div class="road-branch"><div class="road-node sensor"><small>事件感知</small><strong>RGB 相机 · ROS 图像流</strong></div><div class="road-down" aria-hidden="true">↓</div><div class="road-node ai"><small>DeepStream / TensorRT</small><strong>YOLOv5 目标检测</strong><span>自定义 C++ 解析与 ROS 发布</span></div><div class="road-topic">yolo_class_id · yolo_area · yolo_center</div><div class="road-down" aria-hidden="true">↓</div><div class="road-node sensor"><small>多传感器输入</small><strong>RGB-D 深度数据</strong><span>识别类别、位置与距离辅助判断</span></div><div class="road-topic">/camera/depth/image</div></div>
+                </div>
+                <div class="road-down merge" aria-hidden="true">↓　　　　　　　　　↓</div>
+                <div class="road-node control wide"><small>velpub.py · 行为决策</small><strong>赛段状态与运动指令仲裁</strong><span>默认巡线 · 限速 · 停车 · 恢复 · 特殊动作</span></div>
+                <div class="road-feedback">↶ 策略反馈：限速状态 → 巡线感知节点</div>
+                <div class="road-topic wide">/cmd_vel · Twist</div><div class="road-down" aria-hidden="true">↓</div>
+                <div class="road-node actuator wide"><small>ai_racecar.py</small><strong>底盘驱动 · 串口通信</strong><span>指令帧 → 底层控制器 → 车辆运动</span></div>
+                <div class="road-loop">闭环：车辆运动改变下一帧相机观测，PID 根据新偏差继续调整。</div>
               </div>
-              <h3>PID 参数与巡线控制</h3>
-              <p>控制节点读取 ROS launch 参数，目标偏差为 0，设置 0.05 s PID 采样时间、积分 windup 参数 20、死区参数 4，并以 30 Hz 的循环调用更新与发布。输出 angular.z 设上、下限；PID 内部实现未随本次文件提供，因此死区及积分限制的具体算法不作额外断言。</p>
-              <div class="checks">
-                <div><strong>AIcar_move.launch</strong><span>0.25</span><p>基础线速度设定；P=0.015，I=0.0079，D=0.0075，转向指令上限 3.5。</p></div>
-                <div><strong>AIcar_move_epaicar.launch</strong><span>0.30</span><p>另一套基础线速度配置；P=0.0135，I=0.008，D=0.007，转向指令上限 3.5。</p></div>
-              </div>
-              <p class="note">两组为实际 launch 文件中的参数，不代表最终速度始终为该值；赛段策略会重新指定线速度和转向。30 Hz 是循环目标频率，非实测频率。</p>
-              <h3>赛段状态与视觉控制的协同</h3>
+              <h3>ROS：将多个程序组织成一套机器人系统</h3>
+              <p>不同节点采用各自的处理节奏，通过 Publisher、Subscriber、Callback 和 Timer 交换数据。Python 巡线、C++ 检测解析、Python 决策以及底盘驱动通过统一消息接口连接，便于单独运行和验证。</p>
               <dl class="facts">
-                <div><dt>动作仲裁</dt><dd>velpub.py 保存 /cmd_vel_1 的最新巡线速度与转向，通过状态标志管理限速、停车、绿灯恢复、变道等赛段；move_action 支持定时指定动作、沿用巡线指令、指定线速度并保留巡线转向等模式。</dd></div>
-                <div><dt>标志与深度联合判断</dt><dd>订阅 yolo_class_id、yolo_area、yolo_center 和 /camera/depth/image。深度回调对目标中心所在行进行搜索，排除无效值和范围外深度，部分赛段同时使用标志类别、状态与距离阈值触发动作，避免仅凭识别类别决定触发时机。</dd></div>
-                <div><dt>行人停车锁定</dt><dd>识别到行人类别时置 people_lock，持续未识别超过计数阈值后才解锁。多个动作模式在锁定时发布零速度，并在定时动作中补偿停车时间，降低瞬时漏检导致立即恢复运动的风险。</dd></div>
-                <div><dt>跨节点反馈</dt><dd>赛段节点发布 limit_flag_topic 等标志；视觉节点根据限速状态改变窗口有效点的参考取法，并预留强制巡左/右线接口。面积数据还保留 20 项滑动均值处理。</dd></div>
+                <div><dt>连续控制链路</dt><dd><code>detect_line3.py</code> 发布巡线偏差；<code>vth2ros.py</code> 订阅偏差并调用 PID，发布中间速度话题。感知端只需要提供误差信号，不必知道底层如何执行转向。</dd></div>
+                <div><dt>事件与深度链路</dt><dd>DeepStream 的 C++ 解析代码将 YOLO 检测结果转为类别、面积和中心坐标等 ROS 消息；<code>velpub.py</code> 通过回调更新目标和深度信息，供行为逻辑使用。</dd></div>
+                <div><dt>控制与执行链路</dt><dd>策略节点接收最新巡线速度，根据当前赛段选择使用、修改或覆盖它，再向底盘发布最终 Twist。底盘驱动将指令打包成串口帧发送给下位机。</dd></div>
+                <div><dt>反向状态通信</dt><dd>赛段节点发布限速状态，巡线节点订阅并调整边线处理；程序另保留强制巡左/右线的订阅接口。ROS launch 集中配置和启动相关节点，便于切换控制配置。</dd></div>
               </dl>
-              <p class="note">这是竞赛赛道中的规则式状态控制与定时动作组合，不是通用自动驾驶规划。部分分支依赖经验阈值、共享变量与阻塞式动作循环，需要进一步验证并发、传感器失效及实际时延。
-              </p>
+              <h3>PID：从视觉误差到车辆闭环控制</h3>
+              <p>模型输出像素而非转向指令，因此先通过几何后处理得到横向误差，再将目标偏差设为零，使用 PID 根据当前误差、历史累积和变化趋势计算转向控制量。车辆转向后，下一帧相机画面反馈新的偏差，构成视觉闭环。</p>
+              <div class="road-pid-flow"><div><small>输入</small><strong>视觉偏差 e</strong></div><span>→</span><div><small>控制器</small><strong>PID</strong></div><span>→</span><div><small>输出</small><strong>转向指令</strong></div></div>
+              <p>控制节点保留死区、积分限制配置、输出限幅与循环发布机制；控制参数通过 launch 文件传入，便于实车标定，而无需反复修改模型代码。PID 类的内部实现未随本次文件提供，具体内部算法不作额外断言。</p>
+              <h3>赛段控制：连续巡线与离散事件如何配合</h3>
+              <dl class="facts">
+                <div><dt>运动指令仲裁</dt><dd>正常巡线时沿用 PID 指令；进入限速、红绿灯或特殊赛段时，由行为节点修改速度或接管动作，避免多个模块直接争夺底盘指令。</dd></div>
+                <div><dt>类别与距离联合判断</dt><dd>利用检测结果及深度图进行距离辅助判断，过滤无效深度。部分赛段同时检查标志类别、当前状态和距离，而非每次检测到标志就立即触发动作。</dd></div>
+                <div><dt>行人停车锁定</dt><dd>行人出现时设置锁定标志；连续未检测到行人达到释放条件后再恢复。部分定时动作在停车期间补偿执行时间，避免瞬时漏检或停车打断动作节奏。</dd></div>
+              </dl>
+              <p class="note">源码中的行为逻辑采用竞赛赛道规则与定时动作，不是通用自动驾驶规划；不同 ROS 消息仍可能异步到达，阻塞式动作和共享变量也需要进一步验证。</p>
               <div class="grid-media c2">
                 <!-- 图片 · 团队的交通标志识别样例。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
@@ -1100,11 +549,548 @@
                   </div>
                 </div>
               </details>
+            
             </section>
 
-            <!-- 章节 · 车载硬件与底盘接口。本章 id 为 build，岗位阅读次序在 studio.js 的 focus 中配置。 -->
-            <section id="build" class="topic">
+            <section id="training" class="topic">
+              <span class="seq">03</span>
+              <h2>双模型部署与整体性能优化</h2>
+              <p>车道巡线和交通标志识别对应不同任务：U-Net 需要保留连续的车道线几何形状，YOLO 需要输出可供行为判断的目标类别和位置。项目采用两条视觉链路，在同一块 Jetson Nano 上完成模型推理及 ROS 系统集成。</p>
+              <div class="road-compare"><div class="road-node ai"><small>语义分割</small><strong>U-Net</strong><span>车道掩膜 → 边线拟合 → PID 误差</span></div><div class="road-node ai"><small>目标检测</small><strong>YOLOv5</strong><span>类别 / 检测框 → 赛段与行人判断</span></div></div>
+              <h3>车道线数据与模型训练</h3><p>项目保留了赛道样本、车道线标注和分割结果。阴影、逆光和弯道是训练与实车适配需要考虑的条件。以下为已有项目训练资料与分割示例。</p>
+              <div class="grid-media c1">
+                <!-- 图片 · 车道线分割样例，检查弯道处边线的连续性。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/road-unet-masks.png"
+                    data-zoom
+                    aria-label="放大查看车道线分割样例，检查弯道处边线的连续性"
+                  >
+                    <img
+                      width="641"
+                      height="992"
+                      src="./assets/previews/road-unet-masks.webp"
+                      alt="车道线分割样例，检查弯道处边线的连续性"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>车道线分割样例，检查弯道处边线的连续性</figcaption>
+                </figure>
+              </div>
+              <details class="compact-shots">
+                <summary>从车道线标注到分割掩膜</summary>
+                <div class="panel">
+                  <div class="grid-media gallery-plus c3 tiny fit-all">
+                    <!-- 图片 · 沿弯道边线逐点标注。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/road-label.webp"
+                        data-zoom
+                        aria-label="放大查看沿弯道边线逐点标注"
+                      >
+                        <img
+                          width="415"
+                          height="260"
+                          src="./assets/previews/road-label.webp"
+                          alt="沿弯道边线逐点标注"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>沿弯道边线逐点标注</figcaption>
+                    </figure>
+
+                    <!-- 图片 · 不同弯度下的原始样本。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/road-samples.webp"
+                        data-zoom
+                        aria-label="放大查看不同弯度下的原始样本"
+                      >
+                        <img
+                          width="1158"
+                          height="691"
+                          src="./assets/previews/road-samples.webp"
+                          alt="不同弯度下的原始样本"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>不同弯度下的原始样本</figcaption>
+                    </figure>
+
+                    <!-- 图片 · 训练用的分割掩膜。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/road-labels.webp"
+                        data-zoom
+                        aria-label="放大查看训练用的分割掩膜"
+                      >
+                        <img
+                          width="1177"
+                          height="694"
+                          src="./assets/previews/road-labels.webp"
+                          alt="训练用的分割掩膜"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>训练用的分割掩膜</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </details>
+              <h3>U-Net：TensorRT 与 PyCUDA 推理</h3>
+              <p>运行脚本默认采用 TensorRT 推理，保留 PyTorch 分支作对照。ONNX 作为模型交换格式，TensorRT 构建或加载推理引擎，使用 CUDA 完成主机与设备间的数据传输；输出经过类别选择得到分割掩膜，再交给巡线几何算法。项目中配置了 FP16 与单帧推理模式。</p>
+              <h3>YOLO：DeepStream 视频管线与 C++ ROS 适配</h3>
+              <div class="road-stream"><div>ROS RGB 图像话题<br><small>限频后的图像流</small></div><span>↓</span><div>本地 HTTP 视频流<br><small>DeepStream 输入</small></div><span>↓</span><div>YOLOv5 · TensorRT<br><small>DeepStream 自定义解析库</small></div><span>↓</span><div>ROS Publisher（C++）<br><small>类别 / 面积 / 中心坐标</small></div><span>↓</span><div>Python 行为决策节点</div></div>
+              <p>DeepStream 配置从本地 HTTP 视频流读取 ROS 图像，使用 YOLOv5 推理配置与 TensorRT 引擎。自定义解析函数在解码检测框后进行规则筛选，并直接通过 roscpp 发布控制所需的结果。Makefile 链接 ROS 依赖，使 C++ 推理模块与 Python 决策程序通过 Topic 通信，无需下游重新解析完整检测张量。</p>
+              <p><a href="#implementation">查看 ROS 控制链路及 YOLO 实测资料</a></p>
+              <h3>整体实时性：优化的不只是模型</h3>
+              <dl class="facts">
+                <div><dt>推理开销</dt><dd>U-Net 使用 TensorRT FP16 配置，YOLO 通过 DeepStream/TensorRT 运行；单帧处理有利于减少批处理等待。是否获得实际加速需以设备实测为准。</dd></div>
+                <div><dt>视频与缓存</dt><dd>YOLO 读取限频图像流，DeepStream 配置关闭 OSD 与显示输出；巡线脚本在推理前刷新相机帧，深度订阅使用小队列，以降低旧帧积压的风险。</dd></div>
+                <div><dt>后处理计算</dt><dd>裁剪近场 ROI，仅对车道边线候选区域进行统计和拟合，减少无关像素参与几何计算。</dd></div>
+                <div><dt>消息与任务解耦</dt><dd>视觉节点只发布控制需要的偏差、类别与坐标，PID 和行为节点采用独立循环或定时回调，避免将所有模型和控制步骤硬串联成一个大循环。</dd></div>
+              </dl>
+              <p class="note">这些是源码与配置中可核对的优化设计，而非已测得的加速比例。模型共享 GPU 资源，独立节点不等于无竞争；当前推理封装还存在每次分配缓冲区等进一步优化空间。未进行统一条件下的端到端延迟、吞吐量和精度测试。</p>
+            </section>
+
+            <section class="topic" id="lane-algorithm"><span class="seq">04</span><h2>U-Net 巡线算法</h2><h3>为什么采用像素级分割，而不是只输出检测框</h3>
+              <p>矩形检测框适合确定目标的大致位置，却不能直接描述车道线在不同图像高度的横向位置与形状。即使两个弯道的检测框接近，转向需求也可能不同。因此我选用 U-Net 输出像素级掩膜，再将分割结果转换成控制所需的几何信息。个人贡献主要是面向赛道的模型训练、后处理算法和系统实现。
+              </p>
+              <h3 id="mask-to-error">巡线后处理：从分割掩膜到控制偏差</h3>
+              <dl class="facts">
+                <div><dt>从模型输出到几何特征</dt><dd>U-Net 产生像素级车道掩膜。裁剪车头附近的区域，并分离左右候选边线，降低无关区域的干扰与计算开销。</dd></div>
+                <div><dt>从像素到控制误差</dt><dd>分带计算列方向的像素直方图，定位局部窗口并收集候选点，用二次曲线拟合边线；在同一高度读取位置，转换成经验标定的横向偏差。</dd></div>
+                <div><dt>适配不同道路状态</dt><dd>双线可见时联合计算，单线可见时切换到对应参考，上层还可指定巡线侧。双线均缺失时，现有脚本输出零，不能仅凭数值判断车辆已居中。</dd></div>
+              </dl>
+              <div class="lane-lab" id="lane-lab">
+                <div class="lab-head">
+                  <strong>同样输出 0，车一定居中吗？</strong>
+                  <span>巡线状态示意</span>
+                </div>
+                <div class="lane-picks" role="group" aria-label="切换边线示例">
+                  <button type="button" aria-pressed="true" data-scene="0">双线居中</button>
+                  <button type="button" aria-pressed="false" data-scene="1">边线右移</button>
+                  <button type="button" aria-pressed="false" data-scene="2">两侧丢线</button>
+                </div>
+                <div class="lane-figure">
+                  <svg
+                    viewBox="0 0 256 86"
+                    role="img"
+                    aria-label="直道掩膜示意图，虚线为标定参考，实线为检测边界"
+                  >
+                    <rect width="256" height="86" rx="6" fill="#0a121a" />
+                    <g stroke="#283844" stroke-width=".7">
+                      <path
+                        d="M0 21H256M0 42H256M0 63H256M32 0V86M64 0V86M128 0V86M160 0V86M192 0V86M224 0V86"
+                      />
+                    </g>
+                    <path d="M95 0 V86" stroke="#c8d6df" stroke-dasharray="4 4" />
+                    <g id="lane-lines" stroke="#67f1cd" stroke-width="4">
+                      <path d="M32 80L64 6M158 80L126 6" />
+                    </g>
+                  </svg>
+                  <div aria-live="polite">
+                    <small>巡线偏差</small>
+                    <strong id="lane-out">0</strong>
+                    <div id="lane-why">两侧边线与标定参考对应，偏差为零。</div>
+                  </div>
+                </div>
+                <code id="lane-formula">双侧边线 → 标定偏差</code>
+                <p>示意采用现有巡线脚本的输出逻辑。重点是理解视觉误差及边线有效性，不是记住具体调参值。</p>
+              </div>
+            </section>
+
+            <section id="debug" class="topic">
+              <span class="seq">05</span>
+              <h2>实车联调与排障</h2>
+              <p>实车巡线不能只看模型是否识别到边线。我将调试拆成相机输入、分割与拟合、ROS 消息、底盘执行四个环节，分别核对输出，再根据车辆动作调整参数。</p>
+              <details name="road-debug"><summary>01 · 直道标定：偏差零点与转向方向</summary><div class="panel"><dl class="facts">
+              <div><dt>检查目标</dt><dd>车辆在直道中央时偏差应接近零；向左右移动后，偏差变化方向应符合下游控制约定。</dd></div>
+              <div><dt>调试过程</dt><dd>检查相机安装、裁剪范围和两侧边线是否有效，将车辆放在直道中央确定参考，再左右移动车辆，对照图像坐标、偏差消息和车轮动作核对符号。</dd></div>
+              <div><dt>标定依据</dt><dd>检查偏差零点、变化方向与 PID 输出是否对应，再结合车辆运动调整控制参数。具体经验参数不作为成果指标。</dd></div></dl><p><a href="#lane-lab">查看偏差公式交互演示</a></p></div></details>
+              <details name="road-debug"><summary>02 · 弯道丢线：双线计算与单侧参考切换</summary><div class="panel"><dl class="facts">
+              <div><dt>问题</dt><dd>弯道中车道线可能离开视野，如果强制使用两侧边线计算偏差，控制端将缺少有效输入。</dd></div>
+              <div><dt>算法处理</dt><dd>双线有效时联合计算，仅单侧可见时使用对应参考，并核对上层巡线策略与边线选择。</dd></div>
+              <div><dt>实现局限</dt><dd>两侧都丢失时当前代码输出零。后续可以独立发布检测有效性，避免将丢线误判为车辆居中。</dd></div></dl></div></details>
+              <details name="road-debug"><summary>03 · ROS 联调：区分感知与底盘执行异常</summary><div class="panel"><dl class="facts">
+              <div><dt>排查过程</dt><dd>对照相机画面、拟合边线和控制节点收到的消息。画面已进入弯道而偏差仍保持旧值时，先检查上游发布与下游接收，再检查底盘。</dd></div>
+              <div><dt>接口核对</dt><dd>逐级核对视觉偏差、PID 输出、赛段仲裁后的 Twist 以及底盘执行；分辨感知错误、控制参数问题和策略覆盖。</dd></div>
+              <div><dt>执行端验证</dt><dd>直道摆动时先观察偏差是否逐帧跳变；入弯响应不足时，分别检查边线可见性、偏差标定及底盘响应。</dd></div></dl></div></details>
+              <details name="road-debug"><summary>04 · 底盘适配：轮胎与地面变化后的复测</summary><div class="panel"><dl class="facts">
+              <div><dt>工程因素</dt><dd>相同视觉偏差未必产生相同车辆运动；赛道地面、轮胎抓地和底盘运动形式都会影响实际转向响应。</dd></div>
+              <div><dt>现场调整</dt><dd>团队换装带钉橡胶轮胎后重新进行赛道测试，核对直道与入弯表现。</dd></div>
+              <div><dt>验证边界</dt><dd>保留现场照片与调试资料，未记录统一条件下的侧滑率或转向误差量化对照。</dd></div></dl><p><a href="#build">查看底盘与轮胎实拍</a></p></div></details>
+              
+              <div class="album-pair">
+                <h3>交通标志逐项联调</h3>
+                <div class="grid-media gallery-plus c3 tiny">
+                  <!-- 图片 · 解除限速。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/road-speed.webp"
+                      data-zoom
+                      aria-label="放大查看解除限速"
+                    >
+                      <img
+                        width="1076"
+                        height="1436"
+                        src="./assets/previews/road-speed.webp"
+                        alt="解除限速"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>解除限速</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 人行横道。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
+                  <figure id="photo-road-pedestrian">
+                    <a
+                      class="zoom"
+                      href="./assets/road-pedestrian.webp"
+                      data-zoom
+                      aria-label="放大查看人行横道"
+                    >
+                      <img
+                        width="961"
+                        height="720"
+                        src="./assets/previews/road-pedestrian.webp"
+                        alt="人行横道"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>人行横道</figcaption>
+                  </figure>
+
+                  <!-- 图片 · 注意危险。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                  <figure>
+                    <a
+                      class="zoom"
+                      href="./assets/road-light.webp"
+                      data-zoom
+                      aria-label="放大查看注意危险"
+                    >
+                      <img
+                        width="1278"
+                        height="821"
+                        src="./assets/previews/road-light.webp"
+                        alt="注意危险"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>
+                        <svg
+                          aria-hidden="true"
+                          class="i i-zoom"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="10" cy="10" r="7" />
+                          <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                        </svg>
+                      </span>
+                    </a>
+                    <figcaption>注意危险</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section id="photos" class="topic">
               <span class="seq">06</span>
+              <h2 id="road-photo-title">样机与赛道实测</h2>
+              <p>
+                小车需要一边沿车道行驶，一边响应沿途的交通标志。现场联调时，我同时对照相机画面、ROS
+                节点消息和车轮的实际动作。
+              </p>
+              <div class="grid-media c2">
+                <!-- 图片 · 从车顶看相机、车载计算平台与底盘布局。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/road-car-top.jpg"
+                    data-zoom
+                    aria-label="放大查看从车顶看相机、车载计算平台与底盘布局"
+                  >
+                    <img
+                      width="557"
+                      height="530"
+                      src="./assets/previews/road-car-top.webp"
+                      alt="从车顶看相机、车载计算平台与底盘布局"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>从车顶看相机、车载计算平台与底盘布局</figcaption>
+                </figure>
+
+                <!-- 图片 · 赛道联调，检查小车在标志前的动作。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                <figure>
+                  <a
+                    class="zoom"
+                    href="./assets/road-car-sign-check.png"
+                    data-zoom
+                    aria-label="放大查看赛道联调，检查小车在标志前的动作"
+                  >
+                    <img
+                      width="596"
+                      height="795"
+                      src="./assets/previews/road-car-sign-check.webp"
+                      alt="赛道联调，检查小车在标志前的动作"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span>
+                      <svg
+                        aria-hidden="true"
+                        class="i i-zoom"
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                      </svg>
+                    </span>
+                  </a>
+                  <figcaption>赛道联调，检查小车在标志前的动作</figcaption>
+                </figure>
+              </div>
+              <details class="compact-shots">
+                <summary>看整车俯视和侧面照片</summary>
+                <div class="panel">
+                  <div class="grid-media gallery-plus c2 portraits fit-all">
+                    <!-- 图片 · 调参侠队参赛车与相机支架。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/road-team-car.webp"
+                        data-zoom
+                        aria-label="放大查看调参侠队参赛车与相机支架"
+                      >
+                        <img
+                          width="569"
+                          height="651"
+                          src="./assets/previews/road-team-car.webp"
+                          alt="调参侠队参赛车与相机支架"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>调参侠队参赛车与相机支架</figcaption>
+                    </figure>
+
+                    <!-- 图片 · 侧视图，镜头高度与车身轮廓。
+  href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
+                    <figure>
+                      <a
+                        class="zoom"
+                        href="./assets/road-side.webp"
+                        data-zoom
+                        aria-label="放大查看侧视图，镜头高度与车身轮廓"
+                      >
+                        <img
+                          width="677"
+                          height="903"
+                          src="./assets/previews/road-side.webp"
+                          alt="侧视图，镜头高度与车身轮廓"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span>
+                          <svg
+                            aria-hidden="true"
+                            class="i i-zoom"
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6M10 7v6m-3-3h6" />
+                          </svg>
+                        </span>
+                      </a>
+                      <figcaption>侧视图，镜头高度与车身轮廓</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <section id="build" class="topic">
+              <span class="seq">07</span>
               <h2>车载硬件与底盘接口</h2>
               <dl class="facts">
                 <div>
@@ -1285,9 +1271,8 @@
               </div>
             </section>
 
-            <!-- 章节 · 全国总决赛三等奖。本章 id 为 award，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="award" class="topic">
-              <span class="seq">07</span>
+              <span class="seq">08</span>
               <h2>全国总决赛三等奖</h2>
               <div class="split-fig">
                 <div>
