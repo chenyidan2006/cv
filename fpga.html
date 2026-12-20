@@ -46,7 +46,10 @@
 @media(min-width:780px){.fpga-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.fpga-map{max-width:720px;margin-inline:auto}.fpga-map>.fpga-block,.fpga-map>.fpga-clock{max-width:500px;margin-inline:auto}.fpga-pair{max-width:600px;margin-inline:auto}.fpga-verification{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.fpga-fsm strong{font-size:10px}.fpga-fsm>div{padding:9px 2px}.fpga-kpis>div,.fpga-verification>div{padding:10px}.fpga-timing strong{font-size:clamp(13px,4vw,18px)}.fpga-critical strong{font-size:11px}.fpga-block strong{font-size:13px}.fpga-map-head strong{font-size:17px}}
 </style>
-  </head>
+  <style>
+.fpga-evolution{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.fpga-evolution>div{display:grid;align-content:start;gap:8px;padding:15px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);min-width:0}.fpga-evolution small{font-size:11px;color:var(--accent)}.fpga-evolution strong{font-size:15px}.fpga-evolution p{font-size:12px;line-height:1.65;margin:0}.fpga-encoding{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:7px;align-items:center;text-align:center;margin:15px 0}.fpga-encoding div{display:grid;gap:5px;padding:12px 4px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}.fpga-encoding small{font-size:10px}.fpga-encoding strong{font:600 19px var(--mono);color:var(--accent)}.fpga-encoding>span{color:var(--accent)}@media(max-width:480px){.fpga-evolution>div{padding:10px}.fpga-evolution strong{font-size:13px}.fpga-encoding strong{font-size:16px}}
+</style>
+</head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
 
@@ -330,7 +333,7 @@
 <p>我与另一名同学依据数字系统设计实验指导书，独立完成计算器的全部模块及整机集成。指导书提供功能要求与实验平台，团队完成从状态机和数据通路设计到 Verilog 实现、仿真、综合布线与实板测试的完整过程。</p>
 <div class="fpga-kpis"><div><strong>7 / 8</strong><small>RTL 模块类型 / 实例</small></div><div><strong>32 bit</strong><small>算术逻辑单元</small></div><div><strong>40 bit</strong><small>完整结果 BCD</small></div><div><strong>50 MHz</strong><small>系统时钟约束</small></div></div>
 <dl class="facts"><div><dt>RTL 与数字逻辑设计</dt><dd>矩阵键盘、FSM 控制器、ALU、数制转换、符号处理与显示驱动，按照同步时序逻辑与组合数据通路进行模块化设计。</dd></div><div><dt>功能验证与集成</dt><dd>使用模块 Testbench、顶层功能测试、波形分析及 Vivado Block Design 核对接口和行为。</dd></div><div><dt>FPGA 实现与调试</dt><dd>完成管脚约束、综合与布局布线、JTAG 下载和实板测试，分析总线截断、状态优先级和建立时间违例。</dd></div></dl>
-<p class="fpga-subtle">团队共同开发全部模块；下文按工程模块展示研发与验证工作。</p>
+<p class="fpga-subtle">开发分为两次实验：先完成 ALU、符号处理、数制转换和分页显示，再加入键盘及 FSM 控制器，并将分页扩展为滚动显示。</p>
 </section>
 
             <section id="architecture" class="topic">
@@ -342,7 +345,7 @@
 <div class="fpga-block seqblock"><small>输入采集 · 时序</small><strong>4 × 5 矩阵键盘</strong><span>行同步 / 分列扫描 / 整帧消抖 / 长短按</span></div>
 <div class="fpga-arrow event"><code>key_value + flag</code><span>↓</span></div>
 <div class="fpga-block seqblock"><small>控制器 · 时序</small><strong>ALU Controller · FSM</strong><span>操作数寄存器、运算码、执行脉冲、结果回用</span></div>
-<div class="fpga-pair"><div><div class="fpga-arrow"><code>操作数 A · BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 A</small><strong>BCD → Binary</strong><span>32 位操作数 A</span></div></div><div><div class="fpga-arrow"><code>操作数 B · BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 B</small><strong>BCD → Binary</strong><span>32 位操作数 B</span></div></div></div>
+<div class="fpga-pair"><div><div class="fpga-arrow"><code>操作数 A · 40-bit BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 A</small><strong>BCD → Binary</strong><span>32 位二进制操作数 A</span></div></div><div><div class="fpga-arrow"><code>操作数 B · 40-bit BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 B</small><strong>BCD → Binary</strong><span>32 位二进制操作数 B</span></div></div></div>
 <div class="fpga-bus"></div>
 <div class="fpga-block combblock"><small>组合 · 运算数据通路</small><strong>32-bit ALU</strong><span>加减与按位逻辑运算 · opc_out 选择功能</span></div>
 <div class="fpga-arrow"><span>↓</span></div>
@@ -354,9 +357,11 @@
 <div class="fpga-backline">↶ 回写：合法结果可作为下一次运算的 A；显示端持续扫描，不等待用户操作。</div>
 <div class="fpga-legend"><span><i class="legend-seq"></i> 时序与控制</span><span><i class="legend-comb"></i> 组合数据通路</span><span><i class="legend-feedback"></i> 结果反馈</span></div>
 </div>
+<h3>设计迭代：从 ALU 到完整计算器</h3>
+<div class="fpga-evolution"><div><small>实验一 · 基础运算系统</small><strong>32 位 ALU + 分页显示</strong><p>实现八种运算、Double Dabble 数制转换、独立符号判断、前导零消隐和十位结果的高低页切换。</p></div><div><small>实验二 · 整机 RTL 集成</small><strong>键盘 + FSM + 滚动窗口</strong><p>自主设计键盘与运算控制，增加输入上限与结果回用；长结果改为从完整数值中逐位读取，保留有效零。</p></div></div>
 <h3>模块接口与逻辑类型</h3>
 <div class="fpga-table" role="region" tabindex="0" aria-label="RTL 模块列表"><table><thead><tr><th>模块</th><th>类型</th><th>关键职责</th></tr></thead><tbody><tr><td><code>key_matrix_4x5_07</code></td><td>时序</td><td>行同步、扫描、消抖、单拍事件</td></tr><tr><td><code>ALU_Controller_07</code></td><td>时序</td><td>FSM、操作数、运算码、结果回用</td></tr><tr><td><code>bcd_to_binary_07 × 2</code></td><td>组合</td><td>独立转换 A / B</td></tr><tr><td><code>ALU_07</code></td><td>组合</td><td>32 位算术逻辑运算</td></tr><tr><td><code>ALU_sign_display</code></td><td>时序</td><td>符号处理、幅值输出与负号锁存</td></tr><tr><td><code>binary_to_bcd_07</code></td><td>组合</td><td>完整十位 BCD 结果</td></tr><tr><td><code>seg7x8_07</code></td><td>时序</td><td>显示锁存、动态扫描、滚动与异常提示</td></tr></tbody></table></div>
-<p class="fpga-subtle">上图为模块级数据流，执行脉冲与符号等控制信号配合各模块的寄存器更新；两路数制转换并行执行，而非软件循环中的先后调用。</p>
+<p class="fpga-subtle">上图为实验二模块级数据流。控制器使用 40 位 BCD 寄存器，但限制用户输入八位十进制数；两个转换器各自生成 32 位二进制操作数。</p>
 </section>
 
             <section id="design-notes" class="topic">
@@ -380,7 +385,7 @@
                     同一个按键在不同状态下可能表示输入数字、更新运算符或复用结果。团队先通过 FSM 与 ASM 描述状态转移和寄存器更新，再实现 Verilog 时序逻辑。
                   </p>
                   <p>
-                    InputA、InputB 分别编辑两路输入；等号触发 EXECUTE，正常执行后进入 SHOW，决定是否将结果复用为 A。alu_go 在正常运算中为单周期执行脉冲。
+                    InputA、InputB 分别处理输入与运算符；有效等号使状态进入 SHOW，alu_go 由 SHOW 状态直接译码为单周期脉冲。下一时钟沿将 result_bcd 写入 disp_bcd 并进入 FINISH，随后按键决定复用结果或开始新表达式。
                   </p>
                 </div>
                 <div class="grid-media c1">
@@ -423,7 +428,10 @@
                   </figure>
                 </div>
               </div>
-              <h3>FSM 与寄存器更新</h3><div class="fpga-fsm" role="group" aria-label="控制器正常运算状态路径"><div><small>输入 A</small><strong>InputA</strong></div><span>→</span><div><small>输入 B</small><strong>InputB</strong></div><span>→</span><div><small>执行</small><strong>EXECUTE</strong></div><span>→</span><div><small>结果</small><strong>SHOW</strong></div></div><p>正常双目运算主路径如上。SHOW 中可在满足位数和符号条件时回用结果；清零、输入错误与单目运算另有控制分支。</p>
+              <h3>FSM 与寄存器更新</h3><div class="fpga-fsm" role="group" aria-label="控制器正常运算状态路径"><div><small>输入 A</small><strong>InputA</strong></div><span>→</span><div><small>输入 B</small><strong>InputB</strong></div><span>→</span><div><small>执行</small><strong>SHOW</strong></div><span>→</span><div><small>结果</small><strong>FINISH</strong></div></div><p>正常双目运算主路径如上。FINISH 中可在满足位数和符号条件时回用结果；清零、输入错误与单目运算另有控制分支。</p>
+<h3>数制转换：为何组合 for 循环不是多周期运算</h3>
+<p>输入使用 packed BCD，便于追加与退格；运算使用 32 位二进制。BCD 转二进制按 v←10v+d 逐位累加，结果转 BCD 使用 Double Dabble（每个 BCD 位达到 5 先加 3，再左移）。固定次数的组合 for 循环在综合时展开为硬件逻辑，不会自动产生对应数量的时钟周期，因此需要关注组合路径延迟。</p>
+<div class="fpga-encoding"><div><small>十进制</small><strong>13</strong></div><span>→</span><div><small>普通二进制</small><strong>0x0D</strong></div><span>→</span><div><small>Packed BCD</small><strong>0x13</strong></div></div>
 <h3>输入与显示的并行时序</h3><div class="fpga-timing"><div><small>键盘稳定判断</small><strong>约 10 ms</strong><span>整帧扫描消抖</span></div><div><small>按键事件</small><strong>20 ns</strong><span>一个系统时钟周期</span></div><div><small>八位显示刷新</small><strong>约 1.31 ms</strong><span>整屏动态扫描一轮</span></div></div><p>扫描计数器不断选择当前数码管，滚动计数器独立改变显示窗口。长结果移动时，位选与段码扫描持续进行，两个时间尺度互不阻塞。</p><dl class="facts">
                 <div>
                   <dt>矩阵键盘</dt>
@@ -703,7 +711,7 @@
                 在 Vivado Simulator 中输入 27 + 5 和 3 − 5 等序列，检查 key_value、opc_out、alu_go
                 和 negative。按下等号后只允许触发一次运算。
               </p>
-              <div class="fpga-verification"><div><strong>键盘 Testbench</strong><span>20 键扫描、消抖、长按防连发、多键与 K3 长短按</span><small>当前 RTL 复测通过</small></div><div><strong>组合逻辑 Testbench</strong><span>BCD 转二进制 11 项、二进制转 BCD 7 项</span><small>当前 RTL 复测通过</small></div><div><strong>显示 Testbench</strong><span>逐位核对八位位选与段码</span><small>8 项复测通过</small></div><div><strong>顶层功能回归</strong><span>八种运算、输入边界、连续运算、负号和清零</span><small>基本功能通过，另复现两项边界问题</small></div></div>
+              <div class="fpga-verification"><div><strong>键盘 Testbench</strong><span>20 键扫描、消抖、长按防连发、多键与 K3 长短按</span><small>当前 RTL 复测通过</small></div><div><strong>组合逻辑 Testbench</strong><span>ALU 12 项检查、BCD 转换与边界输入检查</span><small>最终报告：ALU 12 通过、0 失败</small></div><div><strong>显示 Testbench</strong><span>逐位核对八位位选与段码</span><small>8 项复测通过</small></div><div><strong>顶层功能回归</strong><span>按键、状态、alu_go、result_active、滚动退出</span><small>最终报告：集成事件链测试通过</small></div></div>
               <div class="grid-media c1">
                 <!-- 图片 · 控制器 Testbench 波形，点击可放大信号名和时间轴。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
@@ -744,7 +752,7 @@
                 </figure>
               </div>
               <div id="lab4-xsim">
-                <h3 id="lab4-xsim-title">扩展功能的自检用例</h3>
+                <h3 id="lab4-xsim-title">扩展功能的自检用例</h3><p>实验二的整机事件链波形记录了按键标志、控制器状态、执行脉冲与显示状态在相邻时钟沿的更新关系。按键事件在一个上升沿产生后，下游模块于下一上升沿读取；这体现了同步模块间的真实时序。</p>
                 <div class="grid-media c3">
                   <!-- 图片 · 控制器复用上一次的结果。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
@@ -879,17 +887,19 @@
 
             <section id="debug" class="topic">
 <span class="seq">06</span><h2>工程排障与静态时序分析</h2>
-<p>结合实验报告、归档波形与复测记录，按接口、状态控制、实现流程和时序约束区分问题。</p>
-<details name="fpga-debug"><summary>01 · 数据接口：九位与十位结果截断</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>输入最多八位十进制数字，但 32 位无符号运算结果最多十位。结果端口扩为 40 bit 后，早期 Block Design 仍从 32 位兼容端口反馈，导致高位可能丢失。</dd></div><div><dt>改动</dt><dd>将控制器和显示模块统一连接到完整的 <code>bcd_full</code>，输入位数限制与完整结果的存储、显示分离。</dd></div><div><dt>验证</dt><dd>九位及十位结果用例检查完整显示、滚动和回用拒绝条件。</dd></div></dl></div></details>
-<details name="fpga-debug"><summary>02 · FSM：错误处理优先级导致执行卡死</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>99999999 + 1 得到九位结果，按运算符触发 E；短按 K3 后原工程进入 EXECUTE，但显示仍为 E，alu_go 一直为高。</dd></div><div><dt>定位</dt><dd>错误处理分支位于 case(state) 之前，阻止 EXECUTE 的结果写回和执行标志清除。</dd></div><div><dt>仿真修正</dt><dd>在修正副本中加入 <code>state != EXECUTE</code> 的限制，复测恢复 SHOW，alu_go 保持单周期，显示恢复完整结果。此修正尚未合入原上板工程。</dd></div></dl></div></details>
-<details name="fpga-debug"><summary>03 · 状态耦合：负号与结果回用</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>3 − 5 得到 −2，连续按运算符时，第一次按键清除了显示相关负号，第二次可能错误回用幅值 2。</dd></div><div><dt>定位</dt><dd>结果回用条件与显示状态共用了可被按键清除的符号寄存器，导致显示更新改变了下一次运算的判定。</dd></div><div><dt>改进方向</dt><dd>将用于回用的符号和幅值成对保存，与显示状态分离。当前已复现问题，尚未实现修正。</dd></div></dl></div></details>
-<details name="fpga-debug"><summary>04 · Vivado 集成：生成约束文件缺失</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>综合启动前出现 Common 17-55，日志指向 IP Integrator 生成的 design_1_ooc.xdc 缺失。</dd></div><div><dt>处理</dt><dd>重新生成 Block Design 的输出产物，检查约束文件，再启动综合。</dd></div></dl></div></details>
-<h3 id="timing-analysis">05 · 建立时间违例与关键路径</h3>
-<p>12 月 9 日的布线后报告显示，扩展版尚未满足 50 MHz 时钟约束。关键路径跨越多级组合逻辑，不能仅凭实板功能正常就认定完成了时序收敛。</p>
+<p>以下整理最终提交报告中的设计迭代，以及早期工程记录中的接口、状态控制与时序排查。</p>
+<details name="fpga-debug"><summary>01 · 显示迭代：分页中的有效零丢失</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>实验一中，100000000 的高页显示 1，低页八个 0 却被前导零逻辑压缩成一个 0，丢失原始数位信息。</dd></div><div><dt>原因</dt><dd>原方案以每个显示页作为独立数字判断消隐，无法识别跨页的有效零。</dd></div><div><dt>实验二改进</dt><dd>根据完整 40 位 BCD 的有效位数确定显示窗口，按全局数位索引取字符；范围内的零保留，只消隐完整数值范围之外的位置。</dd></div><div><dt>结果</dt><dd>长结果滚动与新键退出滚动通过整机仿真及代表性上板测试。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>02 · 数值语义：负数与按位运算的区别</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>3−5 与 ~5 的 32 位结果最高位均为 1，直接把最高位当作符号会把按位取反结果错误显示为负值。</dd></div><div><dt>改动</dt><dd>仅在减法且 A&lt;B 时产生负号，幅值由 0−result 取得；其他运算按无符号结果转换。负号通过独立寄存器保存，显示端译码为横杠。</dd></div><div><dt>验证</dt><dd>3−5 显示 −2，~5 显示完整无符号十进制结果 4294967290。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>03 · 数据接口：九位与十位结果截断</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>输入最多八位十进制数字，但 32 位无符号运算结果最多十位。结果端口扩为 40 bit 后，早期 Block Design 仍从 32 位兼容端口反馈，导致高位可能丢失。</dd></div><div><dt>改动</dt><dd>将控制器和显示模块统一连接到完整的 <code>bcd_full</code>，输入位数限制与完整结果的存储、显示分离。</dd></div><div><dt>验证</dt><dd>九位及十位结果用例检查完整显示、滚动和回用拒绝条件。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>04 · 早期调试：错误处理优先级</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>早期调试记录中，99999999 + 1 后尝试回用长结果触发 E；短按 K3 后执行状态未退出，显示仍为 E，alu_go 持续为高。</dd></div><div><dt>定位</dt><dd>错误处理分支位于 case(state) 之前，可能阻止执行状态完成结果写回。</dd></div><div><dt>仿真修正</dt><dd>早期仿真修正副本通过调整错误分支的执行条件恢复了正常写回；最终提交版本采用 SHOW 执行、FINISH 显示的状态命名，此处不将早期副本的修正视为最终工程已合入的功能。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>05 · 早期调试：负号与结果回用</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>3 − 5 得到 −2，连续按运算符时，第一次按键清除了显示相关负号，第二次可能错误回用幅值 2。</dd></div><div><dt>定位</dt><dd>结果回用条件与显示状态共用了可被按键清除的符号寄存器，导致显示更新改变了下一次运算的判定。</dd></div><div><dt>改进方向</dt><dd>将用于回用的符号和幅值成对保存，与显示状态分离。当前已复现问题，尚未实现修正。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>06 · Vivado 集成：生成约束文件缺失</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>综合启动前出现 Common 17-55，日志指向 IP Integrator 生成的 design_1_ooc.xdc 缺失。</dd></div><div><dt>处理</dt><dd>重新生成 Block Design 的输出产物，检查约束文件，再启动综合。</dd></div></dl></div></details>
+<h3 id="timing-analysis">07 · 建立时间违例与关键路径</h3>
+<p>12 月 9 日归档的布线报告显示，当时的扩展版尚未满足 50 MHz 时钟约束。关键路径跨越多级组合逻辑，不能仅凭实板功能正常就认定完成了时序收敛。</p>
 <div class="fpga-timing fpga-sta"><div><small>时钟周期约束</small><strong>20 ns</strong></div><div><small>最差数据路径延迟</small><strong>31.282 ns</strong></div><div><small>最差建立裕量 WNS</small><strong>−11.482 ns</strong></div></div>
 <div class="fpga-critical"><div><small>起点</small><strong>A BCD 寄存器</strong></div><span>→</span><div><small>组合路径</small><strong>BCD 转换 → ALU → 符号幅值 → 结果转换</strong></div><span>→</span><div><small>终点</small><strong>显示结果寄存器</strong></div></div>
 <div class="fpga-delaybar" aria-label="逻辑延迟10.791纳秒，布线延迟20.491纳秒"><div style="flex:10.791">逻辑<br>10.791 ns</div><div style="flex:20.491">布线<br>20.491 ns</div></div>
-<p>后续拟通过插入中间寄存器拆分组合路径，并同步调整 alu_go、符号采集、控制器写回和显示锁存的时序，再重新综合布线验证。当前尚未完成该优化。</p>
+<p>后续拟通过插入中间寄存器拆分组合路径，并同步调整 alu_go、符号采集、控制器写回和显示锁存的时序，再重新综合布线验证。该方案为后续优化方向。</p>
 </section>
 
             <section id="vivado-evidence" class="topic">
