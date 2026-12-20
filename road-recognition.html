@@ -83,6 +83,28 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
 @container (max-width:619px){
   .rsm-lane{padding:10px}.rsm-lane .rsm-box{align-items:flex-start;text-align:left;gap:3px;padding:8px 10px}.rsm-lane .rsm-box small{font-size:10px}.rsm-lane .rsm-box strong{font-size:14px}.rsm-lane .rsm-box span{font-size:11px}.rsm-lane .rsm-port{justify-items:start;text-align:left;padding:8px 10px}.rsm-lane .rsm-link{padding:6px 4px}.rsm-depth-note{align-items:flex-start;text-align:left;padding:8px 3px}.rsm-merge-label{border-top:1px dashed var(--rule);padding-top:11px}.rsm-feedback{padding:8px 9px}.rsm-execution .rsm-box strong{font-size:12px}.rsm-execution .rsm-box span{font-size:10px}.rsm-heading>span{font-size:10px}
 }
+
+/* Keep the three sensor paths side by side at every reading width. */
+.road-system-map .rsm-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1cqw,10px)}
+.road-system-map .rsm-lane{padding:clamp(4px,1.2cqw,10px);min-width:0}
+.road-system-map .rsm-lane-title{align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:4px;min-height:52px;font-size:clamp(10px,2.2cqw,12px);margin-bottom:7px}
+.road-system-map .rsm-lane .rsm-box{align-items:center;text-align:center;padding:clamp(5px,1.1cqw,10px) 3px;min-height:76px;gap:4px}
+.road-system-map .rsm-lane .rsm-box strong{font-size:clamp(11px,2.6cqw,14px);line-height:1.35;overflow-wrap:anywhere}
+.road-system-map .rsm-lane .rsm-box small,.road-system-map .rsm-lane .rsm-box span{font-size:clamp(9px,2cqw,11px);line-height:1.4}
+.road-system-map .rsm-lane .rsm-link{padding:6px 1px}
+.road-system-map .rsm-link code,.road-system-map .rsm-port code{font-size:clamp(9px,2.1cqw,11px);word-break:break-word}
+.road-system-map .rsm-link span,.road-system-map .rsm-port span{font-size:clamp(9px,2cqw,10px)}
+.road-system-map .rsm-lane .rsm-port{margin-top:auto;justify-items:center;text-align:center;padding:7px 2px;min-height:72px;align-content:center}
+.road-system-map .rsm-lane-a .rsm-controller,.road-system-map .rsm-lane-b .rsm-model{margin-bottom:8px}
+.road-system-map .rsm-depth-spacer{flex:1}
+.road-system-map .rsm-depth-note{align-items:center;text-align:center;flex:1;border:1px dashed var(--rule);border-radius:8px;margin:10px 0;padding:6px 3px}
+.road-system-map .rsm-depth-note small,.road-system-map .rsm-depth-note span{font-size:clamp(9px,2.1cqw,12px);overflow-wrap:anywhere}
+.road-system-map .rsm-bus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:20px;position:relative;margin:0}
+.road-system-map .rsm-bus>div{position:relative}
+.road-system-map .rsm-bus>div:before{content:"";position:absolute;left:50%;top:0;height:12px;border-left:1px solid var(--accent)}
+.road-system-map .rsm-bus:after{content:"";position:absolute;left:16.666%;right:16.666%;top:12px;border-top:1px solid var(--accent)}
+.road-system-map .rsm-merge-label{border-top:0;padding-top:0;margin:0 0 4px}
+@container (min-width:620px){.road-system-map .rsm-lane-title{flex-direction:row;min-height:34px}.road-system-map .rsm-lane .rsm-box{min-height:78px}}
 </style>
   </head>
   <body id="top" class="casepage">
