@@ -109,7 +109,7 @@
           '时频分析|相位重建|Beat-SA|Python',
         ],
         vision: [
-          '用跟踪 ID 区分不同目标。轨迹突变时检查拟合残差，比较多项式与线性外推的适用范围。',
+          '以目标 ID 组织历史坐标，用 NumPy 分别拟合横纵位置，理解多项式外推与残差超限时线性回退的适用范围。',
           'NumPy|轨迹拟合|ByteTrack',
         ],
       },
@@ -281,7 +281,7 @@
     vision: {
       title: '计算机视觉',
       order: ['vision', 'road', 'smi', 'fpga'],
-      bio: '2024 年入学时，我从调用 YOLO、Transformer 和 PyTorch 示例开始。后来我让程序跟着冰球预测下一帧，又让车道分割结果参与小车的每一次转向。',
+      bio: '2024 年入学时，我从运行 YOLO、Transformer 与 PyTorch 示例开始，逐步学习目标检测、跨帧关联与短期轨迹拟合，后来将视觉结果通过 ROS 接入小车控制系统。',
       headline: '从识别一张图，到让小车沿弯道行驶',
       steps: [
         [
@@ -296,13 +296,13 @@
         ],
         [
           '让结果参与控制',
-          '把 U-Net 部署到 Jetson Nano，从掩膜拟合边线，和队友在赛道上核对偏差和转向。',
+          '在小车项目中重点开发 ROS 通信接口，将已有视觉推理和 PID、赛段控制、底盘执行连接起来。',
           'road#contribution',
         ],
       ],
       cards: {
         vision: [
-          '用 YOLOv8 检测冰球和运动员模型，mAP50 为 0.855。跟踪和预测单独检查，尤其关注遮挡后的 ID 和变向后的拟合残差。',
+          '入学初期的视觉实践：从 YOLOv8 检测与 ByteTrack 跨帧跟踪，到按 ID 管理历史坐标、拟合短期轨迹，并通过残差判断切换预测方法。检测 mAP50 为 0.855。',
           'PyTorch|YOLOv8|OpenCV|ByteTrack',
         ],
         road: [
@@ -315,7 +315,7 @@
         ],
       },
       focus: {
-        vision: ['journey', 'photos', 'implementation', 'overview'],
+        vision: ['journey', 'photos', 'overview', 'implementation', 'output'],
         road: ['contribution', 'training', 'implementation', 'lane-algorithm', 'debug'],
         smi: ['algorithm', 'theory'],
       },
