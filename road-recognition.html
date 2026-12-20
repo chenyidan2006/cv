@@ -11,7 +11,7 @@
     <title>城市道路识别小车 · 陈一丹</title>
     <meta
       name="description"
-      content="三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
+      content="三人团队队长，主要负责 ROS 通信接口开发与整车系统联调，连接 U-Net 巡线、DeepStream-YOLO 目标检测、PID 控制及底盘执行，实现 C++ 与 Python 节点间的感知结果和运动指令传递。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/road-recognition.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="城市道路识别小车 · 陈一丹" />
     <meta
       property="og:description"
-      content="三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
+      content="三人团队队长，主要负责 ROS 通信接口开发与整车系统联调，连接 U-Net 巡线、DeepStream-YOLO 目标检测、PID 控制及底盘执行，实现 C++ 与 Python 节点间的感知结果和运动指令传递。团队获中国机器人及人工智能大赛全国总决赛三等奖。"
     />
     <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -105,6 +105,13 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
 .road-system-map .rsm-bus:after{content:"";position:absolute;left:16.666%;right:16.666%;top:12px;border-top:1px solid var(--accent)}
 .road-system-map .rsm-merge-label{border-top:0;padding-top:0;margin:0 0 4px}
 @container (min-width:620px){.road-system-map .rsm-lane-title{flex-direction:row;min-height:34px}.road-system-map .rsm-lane .rsm-box{min-height:78px}}
+</style>
+  <style id="road-communication-style">
+.road-contribution{display:grid;gap:8px;border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:12px;background:var(--paper);padding:18px;margin:20px 0}.road-contribution>small{font:11px var(--mono);color:var(--accent);letter-spacing:.08em}.road-contribution>strong{font-size:clamp(18px,2.5vw,23px);line-height:1.4}.road-contribution>p{margin:0;font-size:14px}.road-contribution>a{color:var(--accent);font-size:13px;width:fit-content}
+.road-comm-path{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:4px;align-items:stretch;margin:20px 0}.road-comm-path>div{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px;padding:12px 6px;border:1px solid var(--rule);border-radius:9px;background:var(--paper);overflow-wrap:anywhere}.road-comm-path>div small{font:10px/1.4 var(--mono);color:var(--accent)}.road-comm-path>div strong{font-size:14px}.road-comm-path>div span{font-size:11px;line-height:1.5}.road-comm-path>b{align-self:center;text-align:center;color:var(--accent)}.road-comm-path>.road-comm-topic{border-color:var(--accent);border-style:dashed}
+.road-interface-table{max-width:100%;overflow:auto;border:1px solid var(--rule);border-radius:11px;margin-top:16px}.road-interface-table table{width:100%;border-collapse:collapse;min-width:570px;font-size:12px;line-height:1.5;text-align:left}.road-interface-table th,.road-interface-table td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--rule)}.road-interface-table th{background:var(--paper);color:var(--accent);font-weight:650;white-space:nowrap}.road-interface-table td code{font:11px/1.5 var(--mono);color:var(--accent);white-space:nowrap}.road-interface-table td small{display:block;font:10px var(--mono);opacity:.75;margin-top:4px}.road-interface-table tr:last-child td{border-bottom:0}.road-interface-caption{font-size:12px;opacity:.8;margin:8px 0 20px}
+.road-code-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.road-code-pair>div{min-width:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}.road-code-heading{padding:11px 12px;display:grid;gap:4px;border-bottom:1px solid var(--rule)}.road-code-heading strong{color:var(--accent);font-size:13px}.road-code-heading small{font:10px var(--mono);overflow-wrap:anywhere}.road-code-pair pre{margin:0;border:0;border-radius:0;padding:12px;background:var(--bg);font:11px/1.7 var(--mono);overflow:auto;max-width:100%}
+@media(max-width:760px){.road-code-pair{grid-template-columns:1fr}.road-comm-path{gap:2px;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)}.road-comm-path>div{padding:10px 3px}.road-comm-path>div strong{font-size:11px}.road-comm-path>div small,.road-comm-path>div span{font-size:10px}.road-interface-table th,.road-interface-table td{padding:9px}}
 </style>
   </head>
   <body id="top" class="casepage">
@@ -273,7 +280,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
             <div class="kicker">队长 · 机器人软件与边缘 AI　2026.04 — 2026.08</div>
             <h1>城市道路识别小车</h1>
             <p>
-              三人团队队长及主要研发者。基于学长留下的工程方案，逐模块理解、复现并适配整车系统，围绕 U-Net 与 YOLO 双视觉感知、ROS 消息通信、PID 巡线、赛段决策及 Jetson Nano 边缘推理完成系统集成与实车联调。团队获中国机器人及人工智能大赛全国总决赛三等奖。
+              三人团队队长，主要负责 ROS 通信接口开发与整车系统联调，连接 U-Net 巡线、DeepStream-YOLO 目标检测、PID 控制及底盘执行，实现 C++ 与 Python 节点间的感知结果和运动指令传递。团队获中国机器人及人工智能大赛全国总决赛三等奖。
             </p>
             <ul class="tags"><li>ROS</li><li>PID</li><li>U-Net</li><li>YOLOv5</li><li>TensorRT</li><li>DeepStream</li><li>Jetson Nano</li></ul>
             <div class="actions">
@@ -337,7 +344,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
             <p>本页目录</p>
             <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
             <nav id="page-toc-list" aria-label="本页目录">
-              <a href="#contribution"><small>01</small>项目背景与个人研发</a>
+              <a href="#contribution"><small>01</small>项目背景与个人职责</a>
               <a href="#implementation"><small>02</small>整车架构与 ROS</a>
               <a href="#training"><small>03</small>双模型部署与优化</a>
               <a href="#lane-algorithm"><small>04</small>U-Net 巡线算法</a>
@@ -351,23 +358,22 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
             <!-- 章节 · 个人职责与巡线算法开发。本章 id 为 contribution，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section class="topic" id="contribution">
               <span class="seq">01</span>
-              <h2>项目背景与个人研发</h2>
-              <p>这是三人团队的机器人竞赛项目，我担任队长及主要研发者。项目基于学长已有的硬件平台与程序框架。我希望不只是运行已有工程，而是理解每个模块为何存在、输入输出是什么，以及如何把各个环节完整走通，最终面向实际赛道进行部署和联调。</p>
+              <h2>项目背景与个人职责</h2>
+              <p>担任三人竞赛团队队长。项目沿用学长开发的车载平台、视觉模型、巡线算法及控制框架，我的主要改动集中在 ROS 通信接口与系统联调，使感知、决策和执行模块能够协同运行。通过接续研发，我逐步掌握了整车从图像采集到运动执行的完整链路。</p>
+              <div class="road-contribution"><small>核心个人贡献</small><strong>ROS 通信开发与系统集成</strong><p>重点处理感知结果的跨语言发布与订阅、巡线控制指令传递、节点间状态交互及实车通信链路验证。</p><a href="#ros-interfaces">查看通信接口与代码 →</a></div>
               <dl class="facts">
-                <div><dt>机器人软件</dt><dd>梳理 ROS 节点及 Topic 接口，衔接视觉感知、PID 巡线、赛段行为与底盘指令。通过分模块验证和实车联调理解整车控制链路。</dd></div>
-                <div><dt>边缘 AI</dt><dd>围绕 U-Net 车道线分割、YOLO 交通标志识别，完成模型运行与车载部署的理解、复现和适配，检查 TensorRT、DeepStream 与 ROS 之间的接口。</dd></div>
-                <div><dt>系统调试</dt><dd>结合相机画面、掩膜、识别结果、ROS 消息及车辆响应，定位各模块间的接口和时序问题，进行赛道标定及整车复测。</dd></div>
+                <div><dt>感知接口</dt><dd>围绕 DeepStream C++ 检测解析与 Python 行为决策节点的消息接口，组织类别、面积、中心坐标等控制所需数据。</dd></div>
+                <div><dt>控制通信</dt><dd>梳理巡线偏差、PID 基础指令、赛段决策及最终底盘指令的发布订阅关系，检查状态反馈与控制消息的流向。</dd></div>
+                <div><dt>整车联调</dt><dd>对照相机画面、识别结果、ROS 消息和车辆响应，逐模块验证接口与整车运行。</dd></div>
               </dl>
-              <h3>从已有工程到完整走通</h3>
-              <p>我的目标是能够从底层接口开始重新理解和搭建这一系统。下面是按模块依赖关系整理的开发路线，并非逐日开发日志。</p>
+              <h3>系统集成路线</h3>
               <ol class="road-build-steps">
-                <li><strong>底盘与 ROS</strong><span>先明确底盘指令格式、串口驱动与 ROS 发布订阅，验证独立运动。</span></li>
-                <li><strong>相机与感知输入</strong><span>取得车道图像、RGB 视频流和深度数据，确认各节点的数据格式。</span></li>
-                <li><strong>连续巡线闭环</strong><span>使 U-Net 输出掩膜，几何后处理生成偏差，接入 PID 并验证转向。</span></li>
-                <li><strong>目标检测与决策</strong><span>部署 YOLO 的 DeepStream 推理链路，将类别和目标位置发布到 ROS，接入规则式赛段控制。</span></li>
-                <li><strong>整体集成与优化</strong><span>分离感知与控制任务，检查图像缓存、推理负载和消息时序，结合实际赛道调试。</span></li>
+                <li><strong>底盘接口</strong><span>确认 ROS 运动指令与串口驱动的连接关系。</span></li>
+                <li><strong>视觉感知</strong><span>梳理 U-Net、YOLO 与深度相机的输入输出。</span></li>
+                <li><strong>通信适配</strong><span>将感知结果转为 ROS 消息，连接 PID 与行为决策节点。</span></li>
+                <li><strong>指令与反馈</strong><span>核对中间控制指令、最终底盘指令和反向状态反馈。</span></li>
+                <li><strong>实车验证</strong><span>结合赛道测试检查各节点的数据传递和车辆动作。</span></li>
               </ol>
-              <p class="note">项目的基础框架、部分模型与驱动来自学长已有工程及第三方开源组件；这里展示我作为队长在接续研发、模块复现与整车集成中的工作，不将已有框架视为个人从零原创。</p>
             </section>
 
             <section id="implementation" class="topic">
@@ -420,25 +426,51 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
                 <div class="rsm-feedback rsm-physical"><span aria-hidden="true">↶</span><div><strong>视觉闭环反馈</strong><span>车辆运动改变下一帧相机观测，A 路根据新的偏差继续调整。</span></div></div>
                 <div class="rsm-legend"><span><i class="rsm-key-model"></i> AI 推理</span><span><i class="rsm-key-control"></i> 控制与决策</span><span><i class="rsm-key-topic"></i> ROS Topic</span></div>
               </div>
-              <h3>ROS：将多个程序组织成一套机器人系统</h3>
-              <p>不同节点采用各自的处理节奏，通过 Publisher、Subscriber、Callback 和 Timer 交换数据。Python 巡线、C++ 检测解析、Python 决策以及底盘驱动通过统一消息接口连接，便于单独运行和验证。</p>
+              <h3 id="ros-interfaces">核心改动：ROS 节点通信与接口适配</h3>
+              <p>视觉、控制与底盘程序各自运行，通信接口负责将它们连接起来。我的主要工作集中在这一层：让 C++ 推理模块的检测结果进入 Python 决策程序，并使巡线、赛段控制和底盘之间的消息流保持清晰。</p>
+              <div class="road-comm-path" aria-label="DeepStream C++ 到 ROS 决策节点"><div><small>Publisher · C++</small><strong>DeepStream / YOLO</strong><span>解析检测结果</span></div><b aria-hidden="true">→</b><div class="road-comm-topic"><small>ROS Topics</small><strong>类别 · 面积 · 坐标</strong><span>Int32 / Point</span></div><b aria-hidden="true">→</b><div><small>Subscriber · Python</small><strong>velpub.py</strong><span>回调更新决策输入</span></div></div>
+              <h3>ROS Topic 接口表</h3>
+              <div class="road-interface-table" role="region" aria-label="ROS 发布订阅接口表" tabindex="0"><table><thead><tr><th scope="col">发布模块</th><th scope="col">Topic / 类型</th><th scope="col">订阅模块</th><th scope="col">传递内容</th></tr></thead><tbody><tr><td>U-Net 巡线</td><td><code>/vtherror_topic</code><small>Float64</small></td><td>PID 控制</td><td>视觉偏差</td></tr><tr><td>PID 控制</td><td><code>/cmd_vel_1</code><small>Twist</small></td><td>行为决策</td><td>基础速度与转向</td></tr><tr><td>DeepStream-YOLO</td><td><code>yolo_class_id</code><small>Int32</small></td><td>行为决策</td><td>目标类别</td></tr><tr><td>DeepStream-YOLO</td><td><code>yolo_area</code><small>Int32</small></td><td>行为决策</td><td>检测框面积</td></tr><tr><td>DeepStream-YOLO</td><td><code>yolo_center</code><small>Point</small></td><td>行为决策</td><td>目标中心</td></tr><tr><td>深度相机</td><td><code>/camera/depth/image</code><small>Image</small></td><td>行为决策</td><td>深度图</td></tr><tr><td>行为决策</td><td><code>/cmd_vel</code><small>Twist</small></td><td>底盘驱动</td><td>最终运动指令</td></tr><tr><td>行为决策</td><td><code>limit_flag_topic</code><small>Bool</small></td><td>巡线感知</td><td>限速状态反馈</td></tr><tr><td>底盘驱动</td><td><code>odom</code><small>Odometry</small></td><td>行为决策</td><td>里程计反馈</td></tr></tbody></table></div>
+              <p class="road-interface-caption">核心运行接口 · 同一消息类型连接不同语言与不同节点；限速状态由行为节点反向反馈至巡线节点。</p>
+              <h3>跨语言通信：DeepStream C++ → ROS → Python</h3>
+              <p>在 DeepStream 自定义检测框解析函数中初始化 ROS 发布接口，将筛选后的目标信息直接发布为类型明确的消息。Python 侧订阅相同 Topic，通过回调更新目标状态，供赛段决策使用。自定义解析库的 Makefile 链接 roscpp 与 std_msgs，完成推理程序与 ROS 的接口集成。</p>
+              <div class="road-code-pair"><div><div class="road-code-heading"><strong>Publisher</strong><small>nvdsparsebbox_Yolo.cpp</small></div><pre><code>// DeepStream 自定义解析模块（接口摘录）
+pub_class = nh-&gt;advertise&lt;std_msgs::Int32&gt;("yolo_class_id", 100);
+pub_area = nh-&gt;advertise&lt;std_msgs::Int32&gt;("yolo_area", 100);
+pub_center = nh-&gt;advertise&lt;geometry_msgs::Point&gt;("yolo_center", 100);
+
+// 检测结果解析后发布
+pub_class.publish(class_msg);
+pub_area.publish(area_msg);
+pub_center.publish(center_msg);</code></pre></div><div><div class="road-code-heading"><strong>Subscriber</strong><small>velpub.py</small></div><pre><code># velpub.py（接口摘录）
+rospy.Subscriber("yolo_class_id", Int32, class_callback)
+rospy.Subscriber("yolo_area", Int32, area_callback)
+rospy.Subscriber("yolo_center", Point, center_callback)
+rospy.Subscriber('/cmd_vel_1', Twist, callback)
+
+# 控制指令回调
+def callback(msg_old):
+    global linear_global, angular_global
+    linear_global = msg_old.linear.x
+    angular_global = msg_old.angular.z</code></pre></div></div>
+              <h3>通信设计中的关键处理</h3>
               <dl class="facts">
-                <div><dt>连续控制链路</dt><dd><code>detect_line3.py</code> 发布巡线偏差；<code>vth2ros.py</code> 订阅偏差并调用 PID，发布中间速度话题。感知端只需要提供误差信号，不必知道底层如何执行转向。</dd></div>
-                <div><dt>事件与深度链路</dt><dd>DeepStream 的 C++ 解析代码将 YOLO 检测结果转为类别、面积和中心坐标等 ROS 消息；<code>velpub.py</code> 通过回调更新目标和深度信息，供行为逻辑使用。</dd></div>
-                <div><dt>控制与执行链路</dt><dd>策略节点接收最新巡线速度，根据当前赛段选择使用、修改或覆盖它，再向底盘发布最终 Twist。底盘驱动将指令打包成串口帧发送给下位机。</dd></div>
-                <div><dt>反向状态通信</dt><dd>赛段节点发布限速状态，巡线节点订阅并调整边线处理；程序另保留强制巡左/右线的订阅接口。ROS launch 集中配置和启动相关节点，便于切换控制配置。</dd></div>
+                <div><dt>输入与控制分离</dt><dd>通过 Subscriber 回调接收最新视觉结果和基础巡线速度，再由 Timer 驱动赛段逻辑，区分消息更新与行为执行。</dd></div>
+                <div><dt>统一指令出口</dt><dd>PID 发布 /cmd_vel_1，行为决策发布 /cmd_vel；底盘订阅最终指令。中间控制结果与硬件执行接口分离，便于定位指令被修改或覆盖的位置。</dd></div>
+                <div><dt>消息负载与缓存</dt><dd>检测结果采用轻量类别、面积与坐标消息；深度图订阅采用小队列，减少历史帧积压。ROS launch 集中启动与配置相关节点。</dd></div>
+                <div><dt>联调重点</dt><dd>核对发布与订阅名称、类型、消息更新及状态反馈；按感知 → PID → 行为决策 → 底盘的顺序追踪指令，区分算法输出异常与通信异常。</dd></div>
               </dl>
               <h3>PID：从视觉误差到车辆闭环控制</h3>
               <p>模型输出像素而非转向指令，因此先通过几何后处理得到横向误差，再将目标偏差设为零，使用 PID 根据当前误差、历史累积和变化趋势计算转向控制量。车辆转向后，下一帧相机画面反馈新的偏差，构成视觉闭环。</p>
               <div class="road-pid-flow"><div><small>输入</small><strong>视觉偏差 e</strong></div><span>→</span><div><small>控制器</small><strong>PID</strong></div><span>→</span><div><small>输出</small><strong>转向指令</strong></div></div>
-              <p>控制节点保留死区、积分限制配置、输出限幅与循环发布机制；控制参数通过 launch 文件传入，便于实车标定，而无需反复修改模型代码。PID 类的内部实现未随本次文件提供，具体内部算法不作额外断言。</p>
+              <p>控制节点保留死区、积分限制配置、输出限幅与循环发布机制；控制参数通过 launch 文件传入，便于实车标定，而无需反复修改模型代码。</p>
               <h3>赛段控制：连续巡线与离散事件如何配合</h3>
               <dl class="facts">
                 <div><dt>运动指令仲裁</dt><dd>正常巡线时沿用 PID 指令；进入限速、红绿灯或特殊赛段时，由行为节点修改速度或接管动作，避免多个模块直接争夺底盘指令。</dd></div>
                 <div><dt>类别与距离联合判断</dt><dd>利用检测结果及深度图进行距离辅助判断，过滤无效深度。部分赛段同时检查标志类别、当前状态和距离，而非每次检测到标志就立即触发动作。</dd></div>
                 <div><dt>行人停车锁定</dt><dd>行人出现时设置锁定标志；连续未检测到行人达到释放条件后再恢复。部分定时动作在停车期间补偿执行时间，避免瞬时漏检或停车打断动作节奏。</dd></div>
               </dl>
-              <p class="note">源码中的行为逻辑采用竞赛赛道规则与定时动作，不是通用自动驾驶规划；不同 ROS 消息仍可能异步到达，阻塞式动作和共享变量也需要进一步验证。</p>
+              <p class="note">行为控制面向固定竞赛赛道，采用规则式状态与定时动作。</p>
               <div class="grid-media c2">
                 <!-- 图片 · 团队的交通标志识别样例。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
@@ -645,7 +677,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
               <h2>双模型部署与整体性能优化</h2>
               <p>车道巡线和交通标志识别对应不同任务：U-Net 需要保留连续的车道线几何形状，YOLO 需要输出可供行为判断的目标类别和位置。项目采用两条视觉链路，在同一块 Jetson Nano 上完成模型推理及 ROS 系统集成。</p>
               <div class="road-compare"><div class="road-node ai"><small>语义分割</small><strong>U-Net</strong><span>车道掩膜 → 边线拟合 → PID 误差</span></div><div class="road-node ai"><small>目标检测</small><strong>YOLOv5</strong><span>类别 / 检测框 → 赛段与行人判断</span></div></div>
-              <h3>车道线数据与模型训练</h3><p>项目保留了赛道样本、车道线标注和分割结果。阴影、逆光和弯道是训练与实车适配需要考虑的条件。以下为已有项目训练资料与分割示例。</p>
+              <h3>车道线数据与模型训练</h3><p>项目保留了赛道样本、车道线标注和分割结果。阴影、逆光和弯道是训练与实车适配需要考虑的条件。以下展示车道线训练与分割示例。</p>
               <div class="grid-media c1">
                 <!-- 图片 · 车道线分割样例，检查弯道处边线的连续性。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 -->
@@ -813,16 +845,16 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
               <p><a href="#implementation">查看 ROS 控制链路及 YOLO 实测资料</a></p>
               <h3>整体实时性：优化的不只是模型</h3>
               <dl class="facts">
-                <div><dt>推理开销</dt><dd>U-Net 使用 TensorRT FP16 配置，YOLO 通过 DeepStream/TensorRT 运行；单帧处理有利于减少批处理等待。是否获得实际加速需以设备实测为准。</dd></div>
+                <div><dt>推理开销</dt><dd>U-Net 使用 TensorRT FP16 配置，YOLO 通过 DeepStream/TensorRT 运行；单帧处理有利于减少批处理等待。</dd></div>
                 <div><dt>视频与缓存</dt><dd>YOLO 读取限频图像流，DeepStream 配置关闭 OSD 与显示输出；巡线脚本在推理前刷新相机帧，深度订阅使用小队列，以降低旧帧积压的风险。</dd></div>
                 <div><dt>后处理计算</dt><dd>裁剪近场 ROI，仅对车道边线候选区域进行统计和拟合，减少无关像素参与几何计算。</dd></div>
                 <div><dt>消息与任务解耦</dt><dd>视觉节点只发布控制需要的偏差、类别与坐标，PID 和行为节点采用独立循环或定时回调，避免将所有模型和控制步骤硬串联成一个大循环。</dd></div>
               </dl>
-              <p class="note">这些是源码与配置中可核对的优化设计，而非已测得的加速比例。模型共享 GPU 资源，独立节点不等于无竞争；当前推理封装还存在每次分配缓冲区等进一步优化空间。未进行统一条件下的端到端延迟、吞吐量和精度测试。</p>
+              <p class="note">进一步优化方向：共享 GPU 调度、推理缓冲区复用及端到端时延分析。</p>
             </section>
 
             <section class="topic" id="lane-algorithm"><span class="seq">04</span><h2>U-Net 巡线算法</h2><h3>为什么采用像素级分割，而不是只输出检测框</h3>
-              <p>矩形检测框适合确定目标的大致位置，却不能直接描述车道线在不同图像高度的横向位置与形状。即使两个弯道的检测框接近，转向需求也可能不同。因此我选用 U-Net 输出像素级掩膜，再将分割结果转换成控制所需的几何信息。个人贡献主要是面向赛道的模型训练、后处理算法和系统实现。
+              <p>矩形检测框适合确定目标的大致位置，却不能直接描述车道线在不同图像高度的横向位置与形状。即使两个弯道的检测框接近，转向需求也可能不同。U-Net 输出像素级掩膜，再通过几何后处理转换成 PID 所需的控制偏差。
               </p>
               <h3 id="mask-to-error">巡线后处理：从分割掩膜到控制偏差</h3>
               <dl class="facts">
@@ -864,7 +896,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
                   </div>
                 </div>
                 <code id="lane-formula">双侧边线 → 标定偏差</code>
-                <p>示意采用现有巡线脚本的输出逻辑。重点是理解视觉误差及边线有效性，不是记住具体调参值。</p>
+                <p>交互示意：观察边线位置变化与巡线偏差之间的关系。</p>
               </div>
             </section>
 
@@ -875,7 +907,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
               <details name="road-debug"><summary>01 · 直道标定：偏差零点与转向方向</summary><div class="panel"><dl class="facts">
               <div><dt>检查目标</dt><dd>车辆在直道中央时偏差应接近零；向左右移动后，偏差变化方向应符合下游控制约定。</dd></div>
               <div><dt>调试过程</dt><dd>检查相机安装、裁剪范围和两侧边线是否有效，将车辆放在直道中央确定参考，再左右移动车辆，对照图像坐标、偏差消息和车轮动作核对符号。</dd></div>
-              <div><dt>标定依据</dt><dd>检查偏差零点、变化方向与 PID 输出是否对应，再结合车辆运动调整控制参数。具体经验参数不作为成果指标。</dd></div></dl><p><a href="#lane-lab">查看偏差公式交互演示</a></p></div></details>
+              <div><dt>标定依据</dt><dd>检查偏差零点、变化方向与 PID 输出是否对应，再结合车辆运动调整控制参数。</dd></div></dl><p><a href="#lane-lab">查看偏差公式交互演示</a></p></div></details>
               <details name="road-debug"><summary>02 · 弯道丢线：双线计算与单侧参考切换</summary><div class="panel"><dl class="facts">
               <div><dt>问题</dt><dd>弯道中车道线可能离开视野，如果强制使用两侧边线计算偏差，控制端将缺少有效输入。</dd></div>
               <div><dt>算法处理</dt><dd>双线有效时联合计算，仅单侧可见时使用对应参考，并核对上层巡线策略与边线选择。</dd></div>
@@ -887,7 +919,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
               <details name="road-debug"><summary>04 · 底盘适配：轮胎与地面变化后的复测</summary><div class="panel"><dl class="facts">
               <div><dt>工程因素</dt><dd>相同视觉偏差未必产生相同车辆运动；赛道地面、轮胎抓地和底盘运动形式都会影响实际转向响应。</dd></div>
               <div><dt>现场调整</dt><dd>团队换装带钉橡胶轮胎后重新进行赛道测试，核对直道与入弯表现。</dd></div>
-              <div><dt>验证边界</dt><dd>保留现场照片与调试资料，未记录统一条件下的侧滑率或转向误差量化对照。</dd></div></dl><p><a href="#build">查看底盘与轮胎实拍</a></p></div></details>
+              </dl><p><a href="#build">查看底盘与轮胎实拍</a></p></div></details>
               
               <div class="album-pair">
                 <h3>交通标志逐项联调</h3>
@@ -1199,7 +1231,7 @@ html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
                 <div>
                   <h3>底盘运动与轮胎适配</h3>
                   <p>
-                    地面材质与轮胎抓地会改变转弯响应，团队换上带钉橡胶轮胎后回到赛道复测。上传的 ai_racecar.py 底盘节点订阅 /cmd_vel，默认将 angular.z 作为转向指令，并打包速度、转向及控制参数，经带 CRC-8 校验的串口帧发送到底层。它还保留基于轴距的转向换算分支，因此这里不将 ROS angular.z 直接等同于已确认的物理角速度，也不把资料中的差速示意图当作底盘实际运动学证明。
+                    地面材质与轮胎抓地会改变转弯响应，团队换上带钉橡胶轮胎后回到赛道复测。底盘驱动订阅 /cmd_vel，将速度、转向及控制参数封装为带 CRC-8 校验的串口帧下发到底层，保留基于轴距的转向换算接口。
                   </p>
                 </div>
                 <div class="grid-media c1">
