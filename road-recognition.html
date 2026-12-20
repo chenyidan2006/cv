@@ -53,6 +53,37 @@
 @media(max-width:480px){.road-branches,.road-compare{gap:6px}.road-node{padding:10px 5px}.road-node span{font-size:11px}.road-topic{font-size:10px}.road-down.merge{letter-spacing:-2px}.road-architecture{padding:10px}.road-arch-head{font-size:11px}}
 .road-depth{margin:14px auto 0;max-width:530px}.road-depth .road-node{min-height:64px;border-style:dashed}.road-depth .road-topic{min-height:auto}.road-merge-label{font-size:12px;text-align:center;color:var(--accent);margin:4px 0 10px}.road-branch .road-topic:last-child{margin-top:auto}
 </style>
+  <style id="road-map-v2">
+.road-system-map{container-type:inline-size;padding:clamp(13px,2.7vw,24px);margin:24px 0 30px;--rsm-ai:#51bfa6;--rsm-ctrl:#e0b16b;--rsm-line:var(--rule);border-radius:18px}
+html[data-theme="light"] .road-system-map{--rsm-ai:#0b8069;--rsm-ctrl:#9c651e}
+.rsm-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:15px;margin-bottom:18px}
+.rsm-heading>div{display:grid;gap:4px}.rsm-heading small{font:10px var(--mono);letter-spacing:.13em;color:var(--accent)}.rsm-heading strong{font-size:clamp(17px,2.4vw,23px);line-height:1.3}.rsm-heading>span{font:11px var(--mono);border:1px solid var(--rule);border-radius:99px;padding:6px 9px;color:var(--accent)}
+.rsm-layer{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;margin:17px 0 10px;flex-wrap:wrap}.rsm-layer>span{font:11px var(--mono);color:var(--accent)}.rsm-layer>small{margin-left:auto;font-size:11px;font-weight:400;opacity:.68}
+.rsm-inputs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.rsm-lane{display:flex;flex-direction:column;min-width:0;padding:10px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.rsm-lane-title{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:12px;line-height:1.4}.rsm-lane-title>span{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:6px;background:var(--bg);color:var(--accent);font:12px var(--mono)}
+.rsm-box{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;min-width:0;border:1px solid var(--rule);border-radius:9px;background:var(--bg);padding:10px 7px;overflow-wrap:anywhere}
+.rsm-box small{font:10px/1.4 var(--mono);opacity:.8}.rsm-box strong{font-size:14px;line-height:1.4}.rsm-box span{font-size:11px;line-height:1.5;opacity:.82}
+.rsm-model{border-color:var(--rsm-ai);border-left:3px solid var(--rsm-ai)}.rsm-model small{color:var(--rsm-ai);opacity:1}
+.rsm-controller{border-color:var(--rsm-ctrl);border-left:3px solid var(--rsm-ctrl)}.rsm-controller small{color:var(--rsm-ctrl);opacity:1}
+.rsm-arrow{position:relative;min-height:18px}.rsm-arrow:before{content:"";position:absolute;left:50%;top:0;height:12px;border-left:1px solid var(--accent)}.rsm-arrow:after{content:"";position:absolute;left:calc(50% - 3px);bottom:3px;width:6px;height:6px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg)}
+.rsm-link,.rsm-port{display:grid;justify-items:center;gap:3px;text-align:center;min-width:0;overflow-wrap:anywhere;color:var(--accent)}
+.rsm-link{padding:10px 4px}.rsm-link:before,.rsm-link:after{content:"";height:7px;border-left:1px solid var(--accent)}
+.rsm-link code,.rsm-port code{font:11px/1.5 var(--mono);color:var(--accent);padding:0;background:none;border:0;white-space:normal;overflow-wrap:anywhere}.rsm-link span,.rsm-port span{font-size:10px;line-height:1.4;color:inherit;opacity:.85}
+.rsm-port{margin-top:9px;padding:9px 4px;background:var(--bg);border:1px dashed var(--accent);border-radius:8px}
+.rsm-depth-note{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:10px 3px;min-height:0}.rsm-depth-note small{color:var(--accent);font-size:11px}.rsm-depth-note span{font-size:12px;line-height:1.5;opacity:.8}
+.rsm-bus{display:none}.rsm-merge-label{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:11px;margin:10px 0 4px;text-align:center}.rsm-merge-label:before{content:"↓";font-size:17px;line-height:1}
+.rsm-decision{display:grid;gap:8px}.rsm-wide{padding:15px 9px;min-height:84px}.rsm-wide strong{font-size:16px}.rsm-feedback{display:flex;align-items:center;gap:9px;border:1px dashed var(--rule);padding:9px 10px;border-radius:8px;color:var(--accent)}.rsm-feedback>span{font-size:21px;flex:0 0 auto}.rsm-feedback>div{display:grid;gap:3px;min-width:0}.rsm-feedback strong{font-size:11px}.rsm-feedback div span{font-size:11px;line-height:1.4;opacity:.85}
+.rsm-final-link{margin:4px auto}.rsm-final-link code{font-size:13px;font-weight:650}
+.rsm-execution{display:grid;grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr);align-items:stretch;gap:4px}.rsm-exec-arrow{align-self:center;text-align:center;color:var(--accent);font-size:18px}.rsm-execution .rsm-box{background:var(--paper)}.rsm-physical{margin-top:10px}
+.rsm-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:13px;margin-top:16px}.rsm-legend>span{display:flex;align-items:center;gap:5px;font-size:10px;white-space:nowrap}.rsm-legend i{display:block;width:10px;height:10px;border-radius:2px}.rsm-key-model{border:1px solid var(--rsm-ai)}.rsm-key-control{border:1px solid var(--rsm-ctrl)}.rsm-key-topic{border:1px dashed var(--accent)}
+@container (min-width:620px){
+  .rsm-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rsm-lane{padding:10px 8px}.rsm-lane-title{min-height:34px}.rsm-box{min-height:78px}.rsm-port{margin-top:auto;min-height:70px;align-content:center}.rsm-lane .rsm-port{margin-top:auto}.rsm-lane .rsm-box+.rsm-port{margin-top:auto}.rsm-lane-b .rsm-model{margin-bottom:10px}.rsm-lane-a .rsm-controller{margin-bottom:10px}.rsm-depth-spacer{flex:1}.rsm-depth-note{flex:1;border:1px dashed var(--rule);border-radius:8px;margin:18px 0}.rsm-bus{display:grid;grid-template-columns:repeat(3,1fr);height:23px;position:relative;margin:0}.rsm-bus>div{position:relative}.rsm-bus>div:before{content:"";position:absolute;left:50%;top:0;height:14px;border-left:1px solid var(--accent)}.rsm-bus:after{content:"";position:absolute;left:16.666%;right:16.666%;top:14px;border-top:1px solid var(--accent)}.rsm-merge-label{margin:0 0 4px}.rsm-merge-label:before{content:"↓"}.rsm-decision{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}.rsm-wide{min-height:104px}.rsm-execution{gap:9px}
+}
+@container (max-width:619px){
+  .rsm-lane{padding:10px}.rsm-lane .rsm-box{align-items:flex-start;text-align:left;gap:3px;padding:8px 10px}.rsm-lane .rsm-box small{font-size:10px}.rsm-lane .rsm-box strong{font-size:14px}.rsm-lane .rsm-box span{font-size:11px}.rsm-lane .rsm-port{justify-items:start;text-align:left;padding:8px 10px}.rsm-lane .rsm-link{padding:6px 4px}.rsm-depth-note{align-items:flex-start;text-align:left;padding:8px 3px}.rsm-merge-label{border-top:1px dashed var(--rule);padding-top:11px}.rsm-feedback{padding:8px 9px}.rsm-execution .rsm-box strong{font-size:12px}.rsm-execution .rsm-box span{font-size:10px}.rsm-heading>span{font-size:10px}
+}
+</style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -320,19 +351,52 @@
             <section id="implementation" class="topic">
               <span class="seq">02</span><h2>整车架构与 ROS 通信</h2>
               <p>整车按感知、控制、决策和执行拆分。U-Net 负责持续提供车道几何误差，YOLO 负责交通标志和目标检测，深度相机辅助事件触发；PID 将误差转换为巡线指令，上层赛段策略统一决定最终运动指令。模型不直接控制电机。</p>
-              <div class="road-architecture" role="group" aria-label="整车系统架构：车道分割和目标检测两条感知链路汇入赛段控制节点，再经底盘驱动执行">
-                <div class="road-arch-head"><span>感知与控制数据流</span><span>Jetson Nano · ROS</span></div>
-                <div class="road-branches">
-                  <div class="road-branch"><div class="road-node sensor"><small>连续感知</small><strong>车道相机 · OpenCV</strong></div><div class="road-down" aria-hidden="true">↓</div><div class="road-node ai"><small>Python / TensorRT</small><strong>U-Net 语义分割</strong><span>掩膜 → 几何拟合 → 巡线偏差</span></div><div class="road-topic">/vtherror_topic · Float64</div><div class="road-down" aria-hidden="true">↓</div><div class="road-node control"><small>vth2ros.py</small><strong>PID 巡线控制</strong><span>偏差 → 线速度与转向</span></div><div class="road-topic">/cmd_vel_1 · Twist</div></div>
-                  <div class="road-branch"><div class="road-node sensor"><small>事件感知</small><strong>RGB 相机 · ROS 图像流</strong></div><div class="road-down" aria-hidden="true">↓</div><div class="road-node ai"><small>DeepStream / TensorRT</small><strong>YOLOv5 目标检测</strong><span>自定义 C++ 解析与 ROS 发布</span></div><div class="road-topic">yolo_class_id · yolo_area · yolo_center</div></div>
+              <div class="road-architecture road-system-map" role="group" aria-label="整车系统架构：三条独立感知链路经 ROS 汇入运动指令仲裁，底盘执行后形成视觉反馈闭环">
+                <div class="rsm-heading"><div><small> SYSTEM ARCHITECTURE </small><strong>感知与控制数据流</strong></div><span>Jetson Nano · ROS</span></div>
+                <div class="rsm-layer"><span>01</span> 感知与局部控制 <small>各节点独立运行</small></div>
+                <div class="rsm-inputs">
+                  <div class="rsm-lane rsm-lane-a">
+                    <div class="rsm-lane-title"><span>A</span><strong>连续巡线</strong></div>
+                    <div class="rsm-box"><small>输入</small><strong>车道相机</strong><span>OpenCV 图像采集</span></div>
+                    <div class="rsm-arrow" aria-hidden="true"></div>
+                    <div class="rsm-box rsm-model"><small>视觉感知</small><strong>U-Net + TensorRT</strong><span>分割掩膜 → 几何拟合</span></div>
+                    <div class="rsm-link"><code>/vtherror_topic</code><span>Float64 · 巡线偏差</span></div>
+                    <div class="rsm-box rsm-controller"><small>vth2ros.py</small><strong>PID 巡线控制</strong><span>误差 → 线速度与转向</span></div>
+                    <div class="rsm-port"><code>/cmd_vel_1</code><span>Twist · 基础巡线指令</span></div>
+                  </div>
+                  <div class="rsm-lane rsm-lane-b">
+                    <div class="rsm-lane-title"><span>B</span><strong>目标与标志识别</strong></div>
+                    <div class="rsm-box"><small>输入</small><strong>RGB 相机</strong><span>ROS 图像话题</span></div>
+                    <div class="rsm-arrow" aria-hidden="true"></div>
+                    <div class="rsm-box"><small>视频接入</small><strong>HTTP 图像流</strong><span>限频 · 本地转发</span></div>
+                    <div class="rsm-arrow" aria-hidden="true"></div>
+                    <div class="rsm-box rsm-model"><small>DeepStream / TensorRT</small><strong>YOLOv5</strong><span>检测 → C++ 解析与发布</span></div>
+                    <div class="rsm-port"><code>yolo_class_id<br>yolo_area · yolo_center</code><span>类别、面积、中心坐标</span></div>
+                  </div>
+                  <div class="rsm-lane rsm-lane-c">
+                    <div class="rsm-lane-title"><span>C</span><strong>距离辅助感知</strong></div>
+                    <div class="rsm-box"><small>独立输入</small><strong>RGB-D 深度相机</strong><span>距离图像</span></div>
+                    <div class="rsm-depth-spacer"></div>
+                    <div class="rsm-depth-note"><small>直连决策节点</small><span>不经过 YOLO 推理；距离筛选在行为节点内完成。</span></div>
+                    <div class="rsm-port"><code>/camera/depth/image</code><span>Image · 深度图</span></div>
+                  </div>
                 </div>
-                <div class="road-depth"><div class="road-node sensor"><small>独立传感器输入 · 不经过 YOLO</small><strong>RGB-D 深度图</strong><span>距离辅助判断</span></div><div class="road-topic">/camera/depth/image</div></div>
-                <div class="road-down merge" aria-hidden="true">↓</div><div class="road-merge-label">PID 巡线指令 + YOLO 检测结果 + 深度信息</div>
-                <div class="road-node control wide"><small>velpub.py · 行为决策</small><strong>赛段状态与运动指令仲裁</strong><span>默认巡线 · 限速 · 停车 · 恢复 · 特殊动作</span></div>
-                <div class="road-feedback">↶ 策略反馈：限速状态 → 巡线感知节点</div>
-                <div class="road-topic wide">/cmd_vel · Twist</div><div class="road-down" aria-hidden="true">↓</div>
-                <div class="road-node actuator wide"><small>ai_racecar.py</small><strong>底盘驱动 · 串口通信</strong><span>指令帧 → 底层控制器 → 车辆运动</span></div>
-                <div class="road-loop">闭环：车辆运动改变下一帧相机观测，PID 根据新偏差继续调整。</div>
+                <div class="rsm-bus"><div></div><div></div><div></div></div>
+                <div class="rsm-merge-label">ROS 订阅接口 <span>·</span> 统一汇入行为决策</div>
+                <div class="rsm-layer"><span>02</span> 行为决策与指令仲裁</div>
+                <div class="rsm-decision">
+                  <div class="rsm-box rsm-controller rsm-wide"><small>velpub.py · ROS Callback / Timer</small><strong>赛段策略与运动指令仲裁</strong><span>正常巡线 / 限速 / 行人停车 / 红绿灯 / 特殊动作</span></div>
+                  <div class="rsm-feedback"><span aria-hidden="true">↶</span><div><strong>策略反馈至 A 路</strong><span>限速状态等 ROS 标志 → 巡线感知</span></div></div>
+                </div>
+                <div class="rsm-link rsm-final-link"><code>/cmd_vel</code><span>Twist · 最终运动指令</span></div>
+                <div class="rsm-layer"><span>03</span> 硬件执行与闭环反馈</div>
+                <div class="rsm-execution">
+                  <div class="rsm-box"><small>ai_racecar.py</small><strong>ROS 底盘驱动</strong><span>运动指令 → 串口帧</span></div>
+                  <div class="rsm-exec-arrow" aria-hidden="true">→</div>
+                  <div class="rsm-box"><small>底层控制器</small><strong>车轮与转向执行</strong><span>车辆实际运动</span></div>
+                </div>
+                <div class="rsm-feedback rsm-physical"><span aria-hidden="true">↶</span><div><strong>视觉闭环反馈</strong><span>车辆运动改变下一帧相机观测，A 路根据新的偏差继续调整。</span></div></div>
+                <div class="rsm-legend"><span><i class="rsm-key-model"></i> AI 推理</span><span><i class="rsm-key-control"></i> 控制与决策</span><span><i class="rsm-key-topic"></i> ROS Topic</span></div>
               </div>
               <h3>ROS：将多个程序组织成一套机器人系统</h3>
               <p>不同节点采用各自的处理节奏，通过 Publisher、Subscriber、Callback 和 Timer 交换数据。Python 巡线、C++ 检测解析、Python 决策以及底盘驱动通过统一消息接口连接，便于单独运行和验证。</p>
