@@ -11,7 +11,7 @@
     <title>FPGA 多功能计算器 · 陈一丹</title>
     <meta
       name="description"
-      content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。"
+      content="双人团队依据实验指导书独立完成整机 RTL 设计与验证，从矩阵键盘、FSM 运算控制、32 位 ALU、数制转换到八位数码管显示，完成 Verilog 模块开发、Vivado 综合实现、Testbench 仿真及 Artix-7 实板联调。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/fpga.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="FPGA 多功能计算器 · 陈一丹" />
     <meta
       property="og:description"
-      content="我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35 实验箱上，验证了矩阵键盘输入和八位数码管显示。"
+      content="双人团队依据实验指导书独立完成整机 RTL 设计与验证，从矩阵键盘、FSM 运算控制、32 位 ALU、数制转换到八位数码管显示，完成 Verilog 模块开发、Vivado 综合实现、Testbench 仿真及 Artix-7 实板联调。"
     />
     <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,6 +38,14 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js"></script>
+  <style id="fpga-rtl-style">
+.fpga-kpis,.fpga-timing,.fpga-verification{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}.fpga-kpis>div,.fpga-timing>div,.fpga-verification>div{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:14px;display:grid;gap:7px;min-width:0}.fpga-kpis strong,.fpga-timing strong{font:600 clamp(17px,3.4vw,25px)/1.2 var(--mono);color:var(--accent)}.fpga-kpis small,.fpga-timing small,.fpga-timing span,.fpga-verification span,.fpga-verification small,.fpga-subtle{font-size:12px;line-height:1.6}.fpga-verification strong{font-size:15px}.fpga-verification small{color:var(--accent)}
+.fpga-map{--fpga-data:#55b8ed;--fpga-seq:#e2af68;--fpga-fb:#63d6ad;border:1px solid var(--rule);background:var(--bg);padding:clamp(12px,3vw,25px);border-radius:16px;margin:20px 0;max-width:100%;container-type:inline-size}.fpga-map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.fpga-map-head>div{display:grid;gap:5px}.fpga-map-head strong{font-size:20px}.fpga-map-head small,.fpga-map-head>span{font:10px var(--mono);color:var(--accent)}.fpga-clock{font-size:11px;text-align:center;border:1px dashed var(--rule);border-radius:7px;padding:8px;margin-bottom:12px}.fpga-clock span{color:var(--accent)}.fpga-block{border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:12px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:5px;min-width:0;overflow-wrap:anywhere}.fpga-block small{font-size:10px;line-height:1.4}.fpga-block strong{font-size:15px;line-height:1.4}.fpga-block span{font-size:11px;line-height:1.5}.fpga-block.seqblock{border-color:var(--fpga-seq)}.fpga-block.seqblock small{color:var(--fpga-seq)}.fpga-block.combblock{border-color:var(--fpga-data)}.fpga-block.combblock small{color:var(--fpga-data)}.fpga-block.feedbackblock{border-color:var(--fpga-fb)}.fpga-block.feedbackblock small{color:var(--fpga-fb)}.fpga-arrow{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--fpga-data);padding:5px 0}.fpga-arrow code{font:11px/1.4 var(--mono);white-space:normal;overflow-wrap:anywhere}.fpga-arrow span{font-size:17px;line-height:1}.fpga-arrow.event{color:var(--fpga-seq)}.fpga-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fpga-pair>div{min-width:0}.fpga-bus{height:22px;position:relative;margin:0 25%;border-left:1px solid var(--fpga-data);border-right:1px solid var(--fpga-data)}.fpga-bus:before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--fpga-data)}.fpga-bus:after{content:"↓";position:absolute;left:50%;top:7px;transform:translateX(-50%);color:var(--fpga-data)}.fpga-backline{color:var(--fpga-fb);border:1px dashed var(--fpga-fb);padding:9px;border-radius:8px;margin-top:10px;font-size:11px;line-height:1.5}.fpga-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:10px}.fpga-legend span{display:flex;align-items:center;gap:4px}.fpga-legend i{width:9px;height:9px;border:1px solid;border-radius:2px}.legend-seq{color:var(--fpga-seq)}.legend-comb{color:var(--fpga-data)}.legend-feedback{color:var(--fpga-fb)}html[data-theme="light"] .fpga-map{--fpga-data:#0872ad;--fpga-seq:#9c651e;--fpga-fb:#087a53}
+.fpga-table{max-width:100%;overflow:auto;border:1px solid var(--rule);border-radius:10px;margin:14px 0}.fpga-table table{width:100%;min-width:440px;border-collapse:collapse;text-align:left;font-size:12px;line-height:1.5}.fpga-table th,.fpga-table td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}.fpga-table th{background:var(--paper);color:var(--accent)}.fpga-table td code{font:11px var(--mono);overflow-wrap:anywhere}.fpga-table tr:last-child td{border-bottom:0}
+.fpga-fsm,.fpga-critical{display:flex;align-items:stretch;gap:4px;margin:16px 0}.fpga-fsm>div,.fpga-critical>div{flex:1;min-width:0;padding:9px 4px;border:1px solid var(--rule);border-radius:8px;text-align:center;display:grid;align-content:center;gap:6px}.fpga-fsm strong,.fpga-critical strong{font:600 12px/1.4 var(--mono);overflow-wrap:anywhere}.fpga-fsm small,.fpga-critical small{font-size:10px;color:var(--accent)}.fpga-fsm>span,.fpga-critical>span{align-self:center;color:var(--accent)}.fpga-critical>div:nth-of-type(2){flex:2}.fpga-timing{grid-template-columns:repeat(3,minmax(0,1fr))}.fpga-timing>div{padding:11px 8px}.fpga-sta>div:last-child strong{color:#e9a26c}.fpga-delaybar{display:flex;overflow:hidden;border-radius:8px;border:1px solid var(--rule);margin:12px 0}.fpga-delaybar>div{min-width:0;padding:10px 5px;text-align:center;font-size:11px;line-height:1.5;background:#21627e;color:white}.fpga-delaybar>div+div{background:#9b6630}.fpga-subtle{opacity:.8}.fpga-timing strong{overflow-wrap:anywhere}
+@media(min-width:780px){.fpga-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.fpga-map{max-width:720px;margin-inline:auto}.fpga-map>.fpga-block,.fpga-map>.fpga-clock{max-width:500px;margin-inline:auto}.fpga-pair{max-width:600px;margin-inline:auto}.fpga-verification{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fpga-fsm strong{font-size:10px}.fpga-fsm>div{padding:9px 2px}.fpga-kpis>div,.fpga-verification>div{padding:10px}.fpga-timing strong{font-size:clamp(13px,4vw,18px)}.fpga-critical strong{font-size:11px}.fpga-block strong{font-size:13px}.fpga-map-head strong{font-size:17px}}
+</style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -202,20 +210,19 @@
         <section class="case-hero">
           <div class="case-intro">
             <a class="case-role" href="./index.html#projects" hidden></a>
-            <div class="kicker">数字系统设计团队课设　2026.12</div>
+            <div class="kicker">双人独立研发 · 数字逻辑与 RTL 设计　2026.12</div>
             <h1>FPGA 多功能计算器</h1>
             <p>
-              我参与了 Verilog 设计和 Vivado 集成，在配有 Xilinx FPGA 的 ZDXH-EDA7A35
-              实验箱上，验证了矩阵键盘输入和八位数码管显示。
+              双人团队依据实验指导书独立完成整机 RTL 设计与验证，从矩阵键盘、FSM 运算控制、32 位 ALU、数制转换到八位数码管显示，完成 Verilog 模块开发、Vivado 综合实现、Testbench 仿真及 Artix-7 实板联调。
             </p>
             <ul class="tags">
               <li>Verilog HDL</li>
               <li>Vivado</li>
-              <li>Artix-7 XC7A35T</li>
+              <li>Artix-7 XC7A35T</li><li>FSM / ASMD</li><li>Testbench</li><li>STA</li>
             </ul>
             <div class="actions">
-              <a class="btn primary" href="#demo">
-                试算一遍
+              <a class="btn primary" href="#architecture">
+                RTL 整体架构
                 <svg
                   aria-hidden="true"
                   class="i i-down"
@@ -306,162 +313,60 @@
             <p>本页目录</p>
             <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
             <nav id="page-toc-list" aria-label="本页目录">
-              <a href="#demo">
-                <small>01</small>
-                交互演示
-              </a>
-              <a href="#design-notes">
-                <small>02</small>
-                控制与数据通路
-              </a>
-              <a href="#verification">
-                <small>03</small>
-                仿真验证
-              </a>
-              <a href="#vivado-evidence">
-                <small>04</small>
-                综合与上板
-              </a>
-              <a href="#board-demo">
-                <small>05</small>
-                实板操作记录
-              </a>
+              <a href="#contribution"><small>01</small>项目背景与职责</a>
+              <a href="#architecture"><small>02</small>RTL 整体架构</a>
+              <a href="#design-notes"><small>03</small>控制与外设驱动</a>
+              <a href="#demo"><small>04</small>计算器交互演示</a>
+              <a href="#verification"><small>05</small>Testbench 验证</a>
+              <a href="#debug"><small>06</small>排障与时序分析</a>
+              <a href="#vivado-evidence"><small>07</small>Vivado 实现</a>
+              <a href="#board-demo"><small>08</small>实板操作验证</a>
             </nav>
           </aside>
           <div class="reading">
             <!-- 章节 · 八个显示位，一台计算器。本章 id 为 demo，岗位阅读次序在 studio.js 的 focus 中配置。 -->
-            <section id="demo" class="topic">
-              <span class="seq">01</span>
-              <h2>八个显示位，一台计算器</h2>
-              <div
-                class="lab"
-                id="calculator"
-                tabindex="0"
-                aria-label="计算器，支持数字、加减、按位运算、等号和退格键"
-              >
-                <div>
-                  <div class="lcd">
-                    <div class="expr"></div>
-                    <output class="sr" aria-live="polite" aria-label="计算结果">0</output>
-                    <svg
-                      class="digits"
-                      viewBox="0 0 268 52"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    ></svg>
-                  </div>
-                  <div class="keys">
-                    <button type="button" data-key="C" title="清零" aria-label="清零" class="func">
-                      C
-                    </button>
-                    <button type="button" data-key="⌫" title="退格" aria-label="退格" class="func">
-                      ⌫
-                    </button>
-                    <button
-                      type="button"
-                      data-key="&amp;"
-                      title="按位与"
-                      aria-label="按位与"
-                      class="func"
-                    >
-                      &amp;
-                    </button>
-                    <button
-                      type="button"
-                      data-key="|"
-                      title="按位或"
-                      aria-label="按位或"
-                      class="func"
-                    >
-                      |
-                    </button>
-                    <button type="button" data-key="7" title="7" aria-label="7" class="digit">
-                      7
-                    </button>
-                    <button type="button" data-key="8" title="8" aria-label="8" class="digit">
-                      8
-                    </button>
-                    <button type="button" data-key="9" title="9" aria-label="9" class="digit">
-                      9
-                    </button>
-                    <button
-                      type="button"
-                      data-key="⊕"
-                      title="按位异或"
-                      aria-label="按位异或"
-                      class="func"
-                    >
-                      ⊕
-                    </button>
-                    <button type="button" data-key="4" title="4" aria-label="4" class="digit">
-                      4
-                    </button>
-                    <button type="button" data-key="5" title="5" aria-label="5" class="digit">
-                      5
-                    </button>
-                    <button type="button" data-key="6" title="6" aria-label="6" class="digit">
-                      6
-                    </button>
-                    <button type="button" data-key="−" title="减" aria-label="减" class="func">
-                      −
-                    </button>
-                    <button type="button" data-key="1" title="1" aria-label="1" class="digit">
-                      1
-                    </button>
-                    <button type="button" data-key="2" title="2" aria-label="2" class="digit">
-                      2
-                    </button>
-                    <button type="button" data-key="3" title="3" aria-label="3" class="digit">
-                      3
-                    </button>
-                    <button type="button" data-key="+" title="加" aria-label="加" class="func">
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      data-key="~"
-                      title="32 位按位取反"
-                      aria-label="32 位按位取反"
-                      class="func"
-                    >
-                      ~
-                    </button>
-                    <button type="button" data-key="0" title="0" aria-label="0" class="digit">
-                      0
-                    </button>
-                    <button type="button" data-key="=" title="等于" aria-label="等于" class="func">
-                      =
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <div class="state"></div>
-                  <h3>试试连续输入</h3>
-                  <p>点按键盘，或运行下面的例子。非负且不超过八位的结果能接着算。</p>
-                  <button class="sample" data-run="8+5=+6=−5=">
-                    连续运算　8 + 5 = + 6 = − 5 =
-                  </button>
-                  <button class="sample" data-run="3−5=">负数显示　3 − 5 =</button>
-                  <button class="sample" data-run="123456789">输入第九位，试试退格</button>
-                  <button class="sample" data-run="5~">十位滚动　对 5 按位取反</button>
-                  <span role="status" class="calc-status"></span>
-                </div>
-              </div>
-              <p class="note">
-                这是按项目交互规则编写的网页演示，C 和退格分成了两个键。实板用 K3
-                的长短按区分清零和退格。RTL 仿真波形与实物照片见下文。
-              </p>
-            </section>
+            <section id="contribution" class="topic">
+<span class="seq">01</span><h2>项目背景与研发职责</h2>
+<p>我与另一名同学依据数字系统设计实验指导书，独立完成计算器的全部模块及整机集成。指导书提供功能要求与实验平台，团队完成从状态机和数据通路设计到 Verilog 实现、仿真、综合布线与实板测试的完整过程。</p>
+<div class="fpga-kpis"><div><strong>7 / 8</strong><small>RTL 模块类型 / 实例</small></div><div><strong>32 bit</strong><small>算术逻辑单元</small></div><div><strong>40 bit</strong><small>完整结果 BCD</small></div><div><strong>50 MHz</strong><small>系统时钟约束</small></div></div>
+<dl class="facts"><div><dt>RTL 与数字逻辑设计</dt><dd>矩阵键盘、FSM 控制器、ALU、数制转换、符号处理与显示驱动，按照同步时序逻辑与组合数据通路进行模块化设计。</dd></div><div><dt>功能验证与集成</dt><dd>使用模块 Testbench、顶层功能测试、波形分析及 Vivado Block Design 核对接口和行为。</dd></div><div><dt>FPGA 实现与调试</dt><dd>完成管脚约束、综合与布局布线、JTAG 下载和实板测试，分析总线截断、状态优先级和建立时间违例。</dd></div></dl>
+<p class="fpga-subtle">团队共同开发全部模块；下文按工程模块展示研发与验证工作。</p>
+</section>
 
-            <!-- 章节 · 为什么按住一个键只计算一次？。本章 id 为 design-notes，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="architecture" class="topic">
+<span class="seq">02</span><h2>RTL 整体架构</h2>
+<p>系统按输入采集、运算控制、结果处理与显示划分。所有时序模块使用同一个系统时钟，键盘扫描与数码管刷新并行运行，控制器在按键事件触发时更新寄存器，而组合模块随输入变化计算结果。</p>
+<div class="fpga-map" role="group" aria-label="计算器 RTL 数据通路，键盘事件进入控制器，两路 BCD 转换并行输入 ALU，符号处理与结果转换连接显示，并回写控制器">
+<div class="fpga-map-head"><div><small>RTL ARCHITECTURE</small><strong>控制通路与数据通路</strong></div><span>Artix-7 · 50 MHz</span></div>
+<div class="fpga-clock">公共时钟 clk / 低有效复位 rst_n <span>→ 所有时序模块</span></div>
+<div class="fpga-block seqblock"><small>输入采集 · 时序</small><strong>4 × 5 矩阵键盘</strong><span>行同步 / 分列扫描 / 整帧消抖 / 长短按</span></div>
+<div class="fpga-arrow event"><code>key_value + flag</code><span>↓</span></div>
+<div class="fpga-block seqblock"><small>控制器 · 时序</small><strong>ALU Controller · FSM</strong><span>操作数寄存器、运算码、执行脉冲、结果回用</span></div>
+<div class="fpga-pair"><div><div class="fpga-arrow"><code>操作数 A · BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 A</small><strong>BCD → Binary</strong><span>32 位操作数 A</span></div></div><div><div class="fpga-arrow"><code>操作数 B · BCD</code><span>↓</span></div><div class="fpga-block combblock"><small>组合 · 独立实例 B</small><strong>BCD → Binary</strong><span>32 位操作数 B</span></div></div></div>
+<div class="fpga-bus"></div>
+<div class="fpga-block combblock"><small>组合 · 运算数据通路</small><strong>32-bit ALU</strong><span>加减与按位逻辑运算 · opc_out 选择功能</span></div>
+<div class="fpga-arrow"><span>↓</span></div>
+<div class="fpga-block seqblock"><small>结果处理 · 符号采集</small><strong>符号与幅值处理</strong><span>negative 独立传递 · 幅值送数制转换</span></div>
+<div class="fpga-arrow"><span>↓</span></div>
+<div class="fpga-block combblock"><small>组合 · 结果转换</small><strong>Binary → BCD</strong><span>完整十位十进制结果</span></div>
+<div class="fpga-arrow"><code>bcd_full · 40 bit</code><span>↓</span></div>
+<div class="fpga-pair fpga-output"><div class="fpga-block feedbackblock"><small>反馈至控制器</small><strong>结果回用</strong><span>检查位数及符号 → 操作数 A</span></div><div class="fpga-block seqblock"><small>显示驱动 · 时序</small><strong>八位数码管</strong><span>结果锁存 / 段码 / 位选 / 滚动</span></div></div>
+<div class="fpga-backline">↶ 回写：合法结果可作为下一次运算的 A；显示端持续扫描，不等待用户操作。</div>
+<div class="fpga-legend"><span><i class="legend-seq"></i> 时序与控制</span><span><i class="legend-comb"></i> 组合数据通路</span><span><i class="legend-feedback"></i> 结果反馈</span></div>
+</div>
+<h3>模块接口与逻辑类型</h3>
+<div class="fpga-table" role="region" tabindex="0" aria-label="RTL 模块列表"><table><thead><tr><th>模块</th><th>类型</th><th>关键职责</th></tr></thead><tbody><tr><td><code>key_matrix_4x5_07</code></td><td>时序</td><td>行同步、扫描、消抖、单拍事件</td></tr><tr><td><code>ALU_Controller_07</code></td><td>时序</td><td>FSM、操作数、运算码、结果回用</td></tr><tr><td><code>bcd_to_binary_07 × 2</code></td><td>组合</td><td>独立转换 A / B</td></tr><tr><td><code>ALU_07</code></td><td>组合</td><td>32 位算术逻辑运算</td></tr><tr><td><code>ALU_sign_display</code></td><td>时序</td><td>符号处理、幅值输出与负号锁存</td></tr><tr><td><code>binary_to_bcd_07</code></td><td>组合</td><td>完整十位 BCD 结果</td></tr><tr><td><code>seg7x8_07</code></td><td>时序</td><td>显示锁存、动态扫描、滚动与异常提示</td></tr></tbody></table></div>
+<p class="fpga-subtle">上图为模块级数据流，执行脉冲与符号等控制信号配合各模块的寄存器更新；两路数制转换并行执行，而非软件循环中的先后调用。</p>
+</section>
+
             <section id="design-notes" class="topic">
-              <span class="seq">02</span>
-              <h2 id="blocks">为什么按住一个键只计算一次？</h2>
+              <span class="seq">03</span>
+              <h2 id="blocks">运算控制、键盘与显示驱动</h2>
               <div class="split-fig">
                 <div>
                   <p>
                     按键按下的时间远长于 50 MHz
-                    时钟的一个周期。如果控制器在每个高电平周期都接收数字，按一次就会填满整屏。我在键盘与控制器之间只传一次按键事件，键值告诉控制器按了什么，单拍标志告诉它哪一拍可以读。
+                    时钟的一个周期。如果控制器在每个高电平周期都接收数字，按一次就会填满整屏。设计中用键值与单周期 flag 分离数据和事件，避免长按造成重复输入。
                   </p>
                   <h3>从扫描一列到确认一次按键</h3>
                   <p>
@@ -472,12 +377,10 @@
                   </p>
                   <h3>先画状态，再写 Verilog</h3>
                   <p>
-                    同一颗数字键在输入第一个数、输入第二个数和查看结果时，含义各不相同。我先用手绘
-                    FSM 和 ASM 确定每一拍该更新哪个寄存器，再把按键事件接到控制器。
+                    同一个按键在不同状态下可能表示输入数字、更新运算符或复用结果。团队先通过 FSM 与 ASM 描述状态转移和寄存器更新，再实现 Verilog 时序逻辑。
                   </p>
                   <p>
-                    InputA、InputB 分别处理两路输入。按下等号后进入 SHOW，alu_go
-                    只拉高一拍。随后进入 FINISH，决定复用结果还是开始新表达式。
+                    InputA、InputB 分别编辑两路输入；等号触发 EXECUTE，正常执行后进入 SHOW，决定是否将结果复用为 A。alu_go 在正常运算中为单周期执行脉冲。
                   </p>
                 </div>
                 <div class="grid-media c1">
@@ -520,7 +423,8 @@
                   </figure>
                 </div>
               </div>
-              <dl class="facts">
+              <h3>FSM 与寄存器更新</h3><div class="fpga-fsm" role="group" aria-label="控制器正常运算状态路径"><div><small>输入 A</small><strong>InputA</strong></div><span>→</span><div><small>输入 B</small><strong>InputB</strong></div><span>→</span><div><small>执行</small><strong>EXECUTE</strong></div><span>→</span><div><small>结果</small><strong>SHOW</strong></div></div><p>正常双目运算主路径如上。SHOW 中可在满足位数和符号条件时回用结果；清零、输入错误与单目运算另有控制分支。</p>
+<h3>输入与显示的并行时序</h3><div class="fpga-timing"><div><small>键盘稳定判断</small><strong>约 10 ms</strong><span>整帧扫描消抖</span></div><div><small>按键事件</small><strong>20 ns</strong><span>一个系统时钟周期</span></div><div><small>八位显示刷新</small><strong>约 1.31 ms</strong><span>整屏动态扫描一轮</span></div></div><p>扫描计数器不断选择当前数码管，滚动计数器独立改变显示窗口。长结果移动时，位选与段码扫描持续进行，两个时间尺度互不阻塞。</p><dl class="facts">
                 <div>
                   <dt>矩阵键盘</dt>
                   <dd>
@@ -669,14 +573,137 @@
               </details>
             </section>
 
-            <!-- 章节 · 逐拍核对输入、执行脉冲与符号。本章 id 为 verification，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="demo" class="topic">
+              <span class="seq">04</span>
+              <h2>计算器交互演示</h2>
+              <div
+                class="lab"
+                id="calculator"
+                tabindex="0"
+                aria-label="计算器，支持数字、加减、按位运算、等号和退格键"
+              >
+                <div>
+                  <div class="lcd">
+                    <div class="expr"></div>
+                    <output class="sr" aria-live="polite" aria-label="计算结果">0</output>
+                    <svg
+                      class="digits"
+                      viewBox="0 0 268 52"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    ></svg>
+                  </div>
+                  <div class="keys">
+                    <button type="button" data-key="C" title="清零" aria-label="清零" class="func">
+                      C
+                    </button>
+                    <button type="button" data-key="⌫" title="退格" aria-label="退格" class="func">
+                      ⌫
+                    </button>
+                    <button
+                      type="button"
+                      data-key="&amp;"
+                      title="按位与"
+                      aria-label="按位与"
+                      class="func"
+                    >
+                      &amp;
+                    </button>
+                    <button
+                      type="button"
+                      data-key="|"
+                      title="按位或"
+                      aria-label="按位或"
+                      class="func"
+                    >
+                      |
+                    </button>
+                    <button type="button" data-key="7" title="7" aria-label="7" class="digit">
+                      7
+                    </button>
+                    <button type="button" data-key="8" title="8" aria-label="8" class="digit">
+                      8
+                    </button>
+                    <button type="button" data-key="9" title="9" aria-label="9" class="digit">
+                      9
+                    </button>
+                    <button
+                      type="button"
+                      data-key="⊕"
+                      title="按位异或"
+                      aria-label="按位异或"
+                      class="func"
+                    >
+                      ⊕
+                    </button>
+                    <button type="button" data-key="4" title="4" aria-label="4" class="digit">
+                      4
+                    </button>
+                    <button type="button" data-key="5" title="5" aria-label="5" class="digit">
+                      5
+                    </button>
+                    <button type="button" data-key="6" title="6" aria-label="6" class="digit">
+                      6
+                    </button>
+                    <button type="button" data-key="−" title="减" aria-label="减" class="func">
+                      −
+                    </button>
+                    <button type="button" data-key="1" title="1" aria-label="1" class="digit">
+                      1
+                    </button>
+                    <button type="button" data-key="2" title="2" aria-label="2" class="digit">
+                      2
+                    </button>
+                    <button type="button" data-key="3" title="3" aria-label="3" class="digit">
+                      3
+                    </button>
+                    <button type="button" data-key="+" title="加" aria-label="加" class="func">
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      data-key="~"
+                      title="32 位按位取反"
+                      aria-label="32 位按位取反"
+                      class="func"
+                    >
+                      ~
+                    </button>
+                    <button type="button" data-key="0" title="0" aria-label="0" class="digit">
+                      0
+                    </button>
+                    <button type="button" data-key="=" title="等于" aria-label="等于" class="func">
+                      =
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <div class="state"></div>
+                  <h3>试试连续输入</h3>
+                  <p>点按键盘，或运行下面的例子。非负且不超过八位的结果能接着算。</p>
+                  <button class="sample" data-run="8+5=+6=−5=">
+                    连续运算　8 + 5 = + 6 = − 5 =
+                  </button>
+                  <button class="sample" data-run="3−5=">负数显示　3 − 5 =</button>
+                  <button class="sample" data-run="123456789">输入第九位，试试退格</button>
+                  <button class="sample" data-run="5~">十位滚动　对 5 按位取反</button>
+                  <span role="status" class="calc-status"></span>
+                </div>
+              </div>
+              <p class="note">
+                这是按项目交互规则编写的网页演示，C 和退格分成了两个键。实板用 K3
+                的长短按区分清零和退格。RTL 仿真波形与实物照片见下文。
+              </p>
+            </section>
+
             <section id="verification" class="topic">
-              <span class="seq">03</span>
-              <h2 id="verify">逐拍核对输入、执行脉冲与符号</h2>
+              <span class="seq">05</span>
+              <h2 id="verify">Testbench 与 RTL 功能验证</h2>
               <p>
                 在 Vivado Simulator 中输入 27 + 5 和 3 − 5 等序列，检查 key_value、opc_out、alu_go
                 和 negative。按下等号后只允许触发一次运算。
               </p>
+              <div class="fpga-verification"><div><strong>键盘 Testbench</strong><span>20 键扫描、消抖、长按防连发、多键与 K3 长短按</span><small>当前 RTL 复测通过</small></div><div><strong>组合逻辑 Testbench</strong><span>BCD 转二进制 11 项、二进制转 BCD 7 项</span><small>当前 RTL 复测通过</small></div><div><strong>显示 Testbench</strong><span>逐位核对八位位选与段码</span><small>8 项复测通过</small></div><div><strong>顶层功能回归</strong><span>八种运算、输入边界、连续运算、负号和清零</span><small>基本功能通过，另复现两项边界问题</small></div></div>
               <div class="grid-media c1">
                 <!-- 图片 · 控制器 Testbench 波形，点击可放大信号名和时间轴。
   href 是点击放大的原图，img.src 是页面预览。换图时同步 alt、图注和实际宽高。 带 photo- 的 id 被首页引用，改名时同步首页 href。 -->
@@ -837,7 +864,7 @@
               <p class="note">
                 同一组输入，我先查寄存器里存的数，再查这一拍选中的数码管和段码。这个顺序能把运算错误和显示错误分开。
               </p>
-              <h3 id="polarity">仿真读错了位，先改测试还是改电路？</h3>
+              <h3 id="polarity">位选极性与 Testbench 验证</h3>
               <p>
                 数码管的 Testbench 和 RTL
                 曾对位选有效电平作出不同假设。若测试端把未选中的七位当成有效位，哪怕 BCD
@@ -850,10 +877,24 @@
               </p>
             </section>
 
-            <!-- 章节 · 从顶层连线到实验箱。本章 id 为 vivado-evidence，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="debug" class="topic">
+<span class="seq">06</span><h2>工程排障与静态时序分析</h2>
+<p>结合实验报告、归档波形与复测记录，按接口、状态控制、实现流程和时序约束区分问题。</p>
+<details name="fpga-debug"><summary>01 · 数据接口：九位与十位结果截断</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>输入最多八位十进制数字，但 32 位无符号运算结果最多十位。结果端口扩为 40 bit 后，早期 Block Design 仍从 32 位兼容端口反馈，导致高位可能丢失。</dd></div><div><dt>改动</dt><dd>将控制器和显示模块统一连接到完整的 <code>bcd_full</code>，输入位数限制与完整结果的存储、显示分离。</dd></div><div><dt>验证</dt><dd>九位及十位结果用例检查完整显示、滚动和回用拒绝条件。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>02 · FSM：错误处理优先级导致执行卡死</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>99999999 + 1 得到九位结果，按运算符触发 E；短按 K3 后原工程进入 EXECUTE，但显示仍为 E，alu_go 一直为高。</dd></div><div><dt>定位</dt><dd>错误处理分支位于 case(state) 之前，阻止 EXECUTE 的结果写回和执行标志清除。</dd></div><div><dt>仿真修正</dt><dd>在修正副本中加入 <code>state != EXECUTE</code> 的限制，复测恢复 SHOW，alu_go 保持单周期，显示恢复完整结果。此修正尚未合入原上板工程。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>03 · 状态耦合：负号与结果回用</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>3 − 5 得到 −2，连续按运算符时，第一次按键清除了显示相关负号，第二次可能错误回用幅值 2。</dd></div><div><dt>定位</dt><dd>结果回用条件与显示状态共用了可被按键清除的符号寄存器，导致显示更新改变了下一次运算的判定。</dd></div><div><dt>改进方向</dt><dd>将用于回用的符号和幅值成对保存，与显示状态分离。当前已复现问题，尚未实现修正。</dd></div></dl></div></details>
+<details name="fpga-debug"><summary>04 · Vivado 集成：生成约束文件缺失</summary><div class="panel"><dl class="facts"><div><dt>问题</dt><dd>综合启动前出现 Common 17-55，日志指向 IP Integrator 生成的 design_1_ooc.xdc 缺失。</dd></div><div><dt>处理</dt><dd>重新生成 Block Design 的输出产物，检查约束文件，再启动综合。</dd></div></dl></div></details>
+<h3 id="timing-analysis">05 · 建立时间违例与关键路径</h3>
+<p>12 月 9 日的布线后报告显示，扩展版尚未满足 50 MHz 时钟约束。关键路径跨越多级组合逻辑，不能仅凭实板功能正常就认定完成了时序收敛。</p>
+<div class="fpga-timing fpga-sta"><div><small>时钟周期约束</small><strong>20 ns</strong></div><div><small>最差数据路径延迟</small><strong>31.282 ns</strong></div><div><small>最差建立裕量 WNS</small><strong>−11.482 ns</strong></div></div>
+<div class="fpga-critical"><div><small>起点</small><strong>A BCD 寄存器</strong></div><span>→</span><div><small>组合路径</small><strong>BCD 转换 → ALU → 符号幅值 → 结果转换</strong></div><span>→</span><div><small>终点</small><strong>显示结果寄存器</strong></div></div>
+<div class="fpga-delaybar" aria-label="逻辑延迟10.791纳秒，布线延迟20.491纳秒"><div style="flex:10.791">逻辑<br>10.791 ns</div><div style="flex:20.491">布线<br>20.491 ns</div></div>
+<p>后续拟通过插入中间寄存器拆分组合路径，并同步调整 alu_go、符号采集、控制器写回和显示锁存的时序，再重新综合布线验证。当前尚未完成该优化。</p>
+</section>
+
             <section id="vivado-evidence" class="topic">
-              <span class="seq">04</span>
-              <h2 id="evidence-title">从顶层连线到实验箱</h2>
+              <span class="seq">07</span>
+              <h2 id="evidence-title">Vivado 实现与 FPGA 下载</h2>
               <p>
                 在 Vivado 的 Block Design 里连接键盘、控制器、转换模块、ALU
                 与八位数码管，绑定管脚并完成综合与布局布线。
@@ -982,16 +1023,12 @@
                   用量均为 0。
                 </p>
               </div>
-              <p class="note">
-                后续扩展版本在 50 MHz 约束下的最差建立余量为 −9.936
-                ns，尚未实现时序收敛。以下照片记录的是板上观察到的功能。
-              </p>
+              <p class="note">扩展版的布线后时序分析见 <a href="#timing-analysis">关键路径与建立时间</a>。</p>
             </section>
 
-            <!-- 章节 · 按一次等号后，接着算。本章 id 为 board-demo，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="board-demo" class="topic">
-              <span class="seq">05</span>
-              <h2 id="board-demo-title">按一次等号后，接着算</h2>
+              <span class="seq">08</span>
+              <h2 id="board-demo-title">实板操作与功能验证</h2>
               <p>
                 从同一段实板录像中取出三个画面。第一次输入 8 +
                 5，后面两次直接按运算符，把上次结果写回操作数 A。
