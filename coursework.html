@@ -11,7 +11,7 @@
     <title>课程实验 · 陈一丹</title>
     <meta
       name="description"
-      content="记录电子信息工程课程中的实践：从 STM32 外设、C 语言程序与状态存储，到 COMSOL 电磁场与多物理场仿真。每个案例从任务、实现机制与验证现象出发，连接课堂原理与工程应用。"
+      content="记录电子信息工程课程中的嵌入式接口、程序设计、模拟电路、信号分析与多物理场实践。根据应聘方向组织课程内容，结合实验任务、实现机制及已有验证记录展示工程基础。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/coursework.html" />
@@ -207,7 +207,7 @@
           <div class="case-intro">
             <a class="case-role" href="./index.html#projects" hidden></a>
             <div class="kicker">北京工业大学　电子信息工程</div>
-            <h1>课程实验与工程基础</h1>
+            <h1>课程实验与工程基础</h1><p id="course-role-summary" class="cw-label" hidden></p><a id="course-all-link" class="more" href="./coursework.html" hidden>查看全部课程实践 ↗</a>
             <p>
               记录电子信息工程课程中的实践：从 STM32 外设、C 语言程序与状态存储，到 COMSOL 电磁场与多物理场仿真。每个案例从任务、实现机制与验证现象出发，连接课堂原理与工程应用。
             </p>
@@ -249,7 +249,11 @@
               <a href="#stm32"><small>01</small>STM32 传感器与中断</a>
               <a href="#stm32-analog"><small>02</small>PWM / ADC / DAC</a>
               <a href="#c-game"><small>03</small>C 程序与状态存储</a>
-              <a href="#em"><small>04</small>COMSOL 多物理场</a>
+              <a href="#electronics"><small>04</small>电子电路与放大器</a>
+              <a href="#circuits"><small>05</small>电路与系统</a>
+              <a href="#data-structures"><small>06</small>数据结构与算法</a>
+              <a href="#signals"><small>07</small>信号与系统</a>
+              <a href="#em"><small>08</small>COMSOL 多物理场</a>
             </nav>
           </aside>
           <div class="reading">
@@ -535,8 +539,12 @@ fread(*player, 4, (*num + 1), fp);</code></pre><p>原始源码摘录，保留当
             </section>
 
             <!-- 章节 · 从电场分布到局部热点。本章 id 为 em，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="electronics" class="topic"><span class="seq">04</span><h2>电子电路 · 器件特性与放大器设计</h2><p class="cw-label">EEEN2002J · 课程设计任务</p><p>围绕二极管、MOSFET 与单级放大器，将器件模型、工作点、小信号分析和 LTspice 仿真联系起来。</p><dl class="facts"><div><dt>二极管与非线性电路</dt><dd>观察器件伏安特性、整流与限幅电路，比较理想模型和非线性器件模型。</dd></div><div><dt>MOSFET 特性与偏置</dt><dd>依据输出特性、转移特性及工作区选择直流偏置，理解偏置对小信号参数的影响。</dd></div><div><dt>放大器设计</dt><dd>从指定增益、负载及电源约束选择电阻与工作点，利用 LTspice 检查直流工作点、信号幅度和频率响应。</dd></div></dl><p class="cw-label">课程训练内容 · 按课程任务整理，实验结果待补充</p></section>
+            <section id="circuits" class="topic"><span class="seq">05</span><h2>电路与系统 · 动态响应与运放</h2><p class="cw-label">EEEN2005J · 虚拟实验与实物实验任务</p><p>从理论推导到电路仿真与测量，重点训练 RC 动态过程及运算放大器的参数设计。</p><dl class="facts"><div><dt>RC 动态响应</dt><dd>根据初始条件、时间常数和最终稳态值建立响应表达式，并与瞬态仿真比较。</dd></div><div><dt>运放电路设计</dt><dd>按目标增益选择电阻，利用反馈关系建立输入输出表达式，考虑实际器件输出范围。</dd></div><div><dt>验证方法</dt><dd>用仿真与实物测量核对增益、波形和动态响应，分析理论与测量的偏差。</dd></div></dl><p class="cw-label">课程训练内容 · 按课程任务整理，实验结果待补充</p></section>
+            <section id="data-structures" class="topic"><span class="seq">06</span><h2>数据结构与算法 · Java 实现与测试</h2><p class="cw-label">COMP2003J 等 · 课程编程任务</p><p>课程任务从线性结构扩展至平衡树和图，关注数据结构的不变量、操作复杂度与自动测试。</p><dl class="facts"><div><dt>线性结构与排序</dt><dd>排序、栈、队列和双向链表的实现与调试，分析时间与空间复杂度。</dd></div><div><dt>AVL / Splay 树</dt><dd>插入、删除、查找与旋转，维护树结构；测试正确性与运行时间。</dd></div><div><dt>图结构</dt><dd>实现邻接表与邻接矩阵，检查删点、删边后的结构一致性，并扩充自动测试。</dd></div></dl><p class="cw-label">课程训练内容 · 按课程任务整理，实验结果待补充</p></section>
+            <section id="signals" class="topic"><span class="seq">07</span><h2>信号与系统 · 时域与频域分析</h2><p class="cw-label">EEEN3003J · 课程习题与理论训练</p><p>以 LTI 系统为主线，理解时域卷积、频域变换、频率响应之间的关系，并联系光学信号处理项目。</p><dl class="facts"><div><dt>LTI 与卷积</dt><dd>从冲激响应求零状态输出，判断线性、时不变性及因果性。</dd></div><div><dt>傅里叶分析</dt><dd>连续和离散信号的傅里叶级数、傅里叶变换与频谱性质。</dd></div><div><dt>频率响应与滤波</dt><dd>利用 Y(ω)=H(ω)X(ω) 分析系统对频率成分的作用，联系采样与滤波。</dd></div></dl><p><a class="more" href="./smi.html#algorithm">相关项目实践：光学信号处理与算法改进 ↗</a></p><p class="cw-label">课程训练内容 · 理论与习题，非独立实验项目</p></section>
             <section id="em" class="topic">
-              <span class="seq">04</span>
+              <span class="seq">08</span>
               <h2>COMSOL · 电磁场与多物理场仿真</h2><p class="cw-label">电磁学课程实践 · 仿真场图</p>
               <p>
                 我用 COMSOL
