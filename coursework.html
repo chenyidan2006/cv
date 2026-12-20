@@ -11,7 +11,7 @@
     <title>课程实验 · 陈一丹</title>
     <meta
       name="description"
-      content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。"
+      content="记录电子信息工程课程中的实践：从 STM32 外设、C 语言程序与状态存储，到 COMSOL 电磁场与多物理场仿真。每个案例从任务、实现机制与验证现象出发，连接课堂原理与工程应用。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/coursework.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="课程实验 · 陈一丹" />
     <meta
       property="og:description"
-      content="按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。"
+      content="记录电子信息工程课程中的实践：从 STM32 外设、C 语言程序与状态存储，到 COMSOL 电磁场与多物理场仿真。每个案例从任务、实现机制与验证现象出发，连接课堂原理与工程应用。"
     />
     <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,6 +38,10 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js"></script>
+  <style id="cw-engineering-style">
+.cw-label{font-size:12px;color:var(--accent);line-height:1.5}.cw-flow{display:flex;align-items:stretch;gap:4px;margin:18px 0}.cw-flow>div{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:10px 4px;border:1px solid var(--rule);border-radius:9px;background:var(--paper);overflow-wrap:anywhere}.cw-flow strong{font-size:13px}.cw-flow small,.cw-flow span{font-size:10px;line-height:1.5}.cw-flow small,.cw-flow>b{color:var(--accent)}.cw-flow>b{align-self:center;font-size:15px}.cw-formula{display:grid;gap:7px;border-left:3px solid var(--accent);background:var(--paper);padding:13px 15px;border-radius:8px;margin:16px 0}.cw-formula strong{font:600 clamp(15px,3vw,21px)/1.5 var(--mono);overflow-wrap:anywhere}.cw-formula span{font-size:12px;line-height:1.5}.cw-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.cw-compare>div{display:grid;align-content:start;gap:8px;padding:13px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);min-width:0}.cw-compare small{font-size:11px;color:var(--accent)}.cw-compare strong{font-size:15px}.cw-compare p{font-size:12px;line-height:1.65;margin:0}.cw-time{display:flex;gap:3px;height:34px;margin:4px 0}.cw-time i{font-style:normal;font-size:9px;min-width:0;display:grid;place-items:center;border-radius:4px;text-align:center;line-height:1.2}.cw-time .main{background:#235e69;color:#fff}.cw-time .irq{background:#98602d;color:#fff}.cw-storage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}.cw-storage>div{display:grid;gap:5px;padding:10px 5px;background:var(--paper);border:1px solid var(--rule);border-radius:7px;text-align:center;font-size:12px}.cw-storage small{font:10px var(--mono);color:var(--accent)}.cw-storage-wide{grid-column:span 2}.cw-signal svg,.cw-quant svg{width:100%;height:auto;display:block}.cw-quant{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:10px;margin:14px 0}.cw-quant svg{max-height:235px}.cw-quant p{font-size:11px;margin:8px 0 0}.cw-em code{font:11px var(--mono);color:var(--accent);overflow-wrap:anywhere}
+@media(max-width:480px){.cw-flow{gap:2px}.cw-flow>div{padding:8px 2px}.cw-flow strong{font-size:11px}.cw-flow small,.cw-flow span{font-size:9px}.cw-flow>b{font-size:11px}.cw-compare>div{padding:9px}.cw-compare strong{font-size:13px}.cw-storage>div{font-size:11px}}
+</style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -203,9 +207,9 @@
           <div class="case-intro">
             <a class="case-role" href="./index.html#projects" hidden></a>
             <div class="kicker">北京工业大学　电子信息工程</div>
-            <h1>课程实验</h1>
+            <h1>课程实验与工程基础</h1>
             <p>
-              按键中断占用了一秒，为什么串口也跟着停了？关掉程序再启动，游戏还记得该谁掷骰子吗？这里记录了我在课程中动手验证过的几个问题。
+              记录电子信息工程课程中的实践：从 STM32 外设、C 语言程序与状态存储，到 COMSOL 电磁场与多物理场仿真。每个案例从任务、实现机制与验证现象出发，连接课堂原理与工程应用。
             </p>
             <ul class="tags">
               <li>STM32</li>
@@ -242,25 +246,21 @@
             <p>本页目录</p>
             <!-- 本页目录。href 指向下方 section 的 id，新增或改名章节时两处保持对应。 -->
             <nav id="page-toc-list" aria-label="本页目录">
-              <a href="#stm32">
-                <small>01</small>
-                STM32 测距
-              </a>
-              <a href="#c-game">
-                <small>02</small>
-                C 语言蛇梯棋
-              </a>
-              <a href="#em">
-                <small>03</small>
-                电磁场仿真
-              </a>
+              <a href="#stm32"><small>01</small>STM32 传感器与中断</a>
+              <a href="#stm32-analog"><small>02</small>PWM / ADC / DAC</a>
+              <a href="#c-game"><small>03</small>C 程序与状态存储</a>
+              <a href="#em"><small>04</small>COMSOL 多物理场</a>
             </nav>
           </aside>
           <div class="reading">
             <!-- 章节 · 按下按键，测距为什么停了？。本章 id 为 stm32，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="stm32" class="topic">
               <span class="seq">01</span>
-              <h2 id="stm32-title">按下按键，测距为什么停了？</h2>
+              <h2 id="stm32-title">STM32 · 传感器接口与中断调度</h2>
+<p class="cw-label">EEEN3002J Microcontrollers · Lab 3 · 实物联调</p>
+<div class="cw-flow" role="group" aria-label="测距数据通路"><div><small>GPIO 输出</small><strong>TRIG</strong><span>PA8</span></div><b>→</b><div><small>超声传感器</small><strong>HC-SR04</strong><span>声波往返</span></div><b>→</b><div><small>GPIO 输入</small><strong>ECHO</strong><span>PB0 / DWT 计时</span></div><b>→</b><div><small>输出</small><strong>USART2</strong><span>距离读数</span></div></div>
+<p>测距并非直接读取一个距离寄存器，而是通过 GPIO 触发超声波、轮询回波边沿，再用 Cortex-M 的 DWT 周期计数器测量高电平持续时间。主循环将回波时间换算为距离，串口负责输出。</p>
+<div class="cw-formula"><strong>d = c × Δt / 2</strong><span>声波往返时间换算为单程距离；超时用于避免无限等待回波。</span></div>
               <div class="split-fig">
                 <div>
                   <p>
@@ -412,12 +412,27 @@ PrintDistance(distance_unit_inches);</code></pre>
               <p class="note">
                 回调缩短后，主循环中的回波轮询和串口发送仍有等待时间。这两张照片只记录了单位切换，现场没有同步记录尺量参考值。
               </p>
+            <h3>中断与主循环如何共享 CPU</h3>
+<div class="cw-compare"><div><small>短回调</small><strong>更新标志，再返回</strong><div class="cw-time"><i class="main" style="flex:3">主循环</i><i class="irq" style="flex:.7">ISR</i><i class="main" style="flex:4">主循环</i></div><p>按键触发 EXTI，NVIC 进入 ISR；仅执行消抖判断与单位标志切换，退出后继续测距。</p></div><div><small>长回调</small><strong>中断内等待约 1 s</strong><div class="cw-time"><i class="main" style="flex:2">主循环</i><i class="irq" style="flex:5">ISR 等待</i><i class="main" style="flex:2">主循环</i></div><p>中断执行期间，主循环被挂起，测距及串口输出暂时停止。其他中断是否能执行取决于抢占优先级。</p></div></div>
+<p class="cw-label">时间轴为原理示意，不按真实时长比例绘制。</p>
+<dl class="facts"><div><dt>硬件与软件接口</dt><dd>GPIO、EXTI、NVIC、DWT、USART2；CubeMX 配置外设，HAL 组织 C 程序。</dd></div><div><dt>调度设计</dt><dd>短 ISR 传递事件，耗时处理保留在主循环。回波仍采用轮询，因此整体并非完全非阻塞架构。</dd></div><div><dt>开发与验证</dt><dd>通过 CMake / Ninja / ARM GCC 构建，ST-LINK 与 SWD 下载调试，串口监视器观察单位及程序执行变化。</dd></div></dl>
             </section>
 
             <!-- 章节 · 蛇梯棋存档里少不了谁的回合。本章 id 为 c-game，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <section id="stm32-analog" class="topic">
+<span class="seq">02</span><h2>STM32 · PWM、ADC 与 DAC 外设接口</h2><p class="cw-label">EEEN3002J Microcontrollers · Lab 4 · 实验方案与原理</p>
+<p>继数字输入和中断实验之后，Lab 4 将 MCU 外设与模拟电路连接起来。三个任务分别研究硬件 PWM、模拟输入控制占空比，以及采样量化与模拟重建。</p>
+<div class="cw-compare"><div><small>任务 A · 定时器</small><strong>硬件 PWM</strong><div class="cw-signal"><svg viewBox="0 0 180 65" role="img" aria-label="PWM 矩形波示意"><path d="M5 54H175M5 8V54" stroke="currentColor" opacity=".25" fill="none"/><path d="M5 54V13H30V54H60V13H85V54H115V13H140V54H175" fill="none" stroke="#48bfa6" stroke-width="2.5"/></svg></div><p>TIM2 CH1 连接 PA5 / LD2；计数器与比较寄存器决定频率和占空比，无需 CPU 持续翻转 GPIO。</p></div><div><small>任务 B · ADC → PWM</small><strong>电位器控制 LED</strong><div class="cw-signal"><svg viewBox="0 0 180 65" role="img" aria-label="不同占空比 PWM 示意"><path d="M5 54H175M5 8V54" stroke="currentColor" opacity=".25" fill="none"/><path d="M5 54V13H19V54H58V13H85V54H111V13H153V54H175" fill="none" stroke="#48bfa6" stroke-width="2.5"/></svg></div><p>PA0 读取电位器电压，ADC 结果映射至 TIM2 CCR1，改变占空比并观察亮度与示波器波形。</p></div></div>
+<h3>任务 C · 采样量化与 DAC 输出</h3>
+<div class="cw-flow"><div><small>信号发生器</small><strong>三角波</strong><span>模拟输入</span></div><b>→</b><div><small>PA0</small><strong>8-bit ADC</strong><span>0–255</span></div><b>→</b><div><small>数字码</small><strong>HAL C</strong><span>读取与传递</span></div><b>→</b><div><small>PA4</small><strong>DAC</strong><span>模拟输出</span></div></div>
+<div class="cw-quant"><svg viewBox="0 0 320 138" role="img" aria-label="三角波与量化阶梯波原理示意"><g fill="none" stroke="currentColor" opacity=".15"><path d="M16 18V120H308M16 40H308M16 60H308M16 80H308M16 100H308"/></g><path d="M18 120L160 20L302 120" fill="none" stroke="#718c9f" stroke-width="2" stroke-dasharray="5 3"/><path d="M18 120H32V110H46V100H60V90H74V80H88V70H102V60H116V50H130V40H144V30H160V40H174V50H188V60H202V70H216V80H230V90H244V100H258V110H272V120H302" fill="none" stroke="#48bfa6" stroke-width="2.4"/><text x="22" y="13" font-size="9" fill="currentColor">电压</text><text x="276" y="134" font-size="9" fill="currentColor">时间</text></svg><p>灰色为连续输入，绿色为量化阶梯示意，非实际示波器截图。</p></div>
+<div class="cw-formula"><strong>ΔV ≈ 3.3 V / 2⁸ ≈ 12.9 mV</strong><span>假定参考电压 3.3 V 的 8 位 ADC 理论量化间隔。</span></div>
+<dl class="facts"><div><dt>实验关注点</dt><dd>定时器自主输出、ADC 数字码与占空比映射、有限分辨率造成的阶梯变化。</dd></div><div><dt>验证方法</dt><dd>通过示波器对比 PWM 周期、占空比以及 ADC 输入和 DAC 输出；观察量化阶梯与理论值的关系。</dd></div></dl>
+<p class="note">本节依据 Lab 4 指导书整理实验方案和理论关系，暂不列实测数据。</p>
+</section>
             <section id="c-game" class="topic">
-              <span class="seq">02</span>
-              <h2>蛇梯棋存档里少不了谁的回合</h2>
+              <span class="seq">03</span>
+              <h2>C 语言 · 多人游戏与状态持久化</h2><p class="cw-label">独立课程程序 · 源码与运行记录</p>
               <p>
                 这是一款我独立用 C
                 写的命令行多人游戏。开局可以设置棋盘边长、蛇和梯子的数量。轮到玩家掷骰子时，先按点数移动，再根据落点决定是否跳转到其他格子。
@@ -503,17 +518,33 @@ PrintDistance(distance_unit_inches);</code></pre>
                   <figcaption>读档后棋盘、位置和当前玩家都已恢复</figcaption>
                 </figure>
               </div>
+            <h3>从程序功能到数据结构</h3><div class="cw-flow"><div><small>输入</small><strong>棋盘配置</strong><span>尺寸、蛇梯数量、人数</span></div><b>→</b><div><small>状态</small><strong>数组与轮次</strong><span>board / player</span></div><b>→</b><div><small>逻辑</small><strong>移动与切换</strong><span>掷骰、跳转、胜负</span></div></div>
+<dl class="facts"><div><dt>一维数组表示棋盘</dt><dd>用 board 保存格子对应的位移，正值表示梯子、负值表示蛇，玩家位置单独维护。显示函数根据行方向交替打印，处理蛇形编号及同格多名玩家。</dd></div><div><dt>函数与指针</dt><dd>掷骰、移动、玩家切换、棋盘显示及文件操作拆成函数。Switchplayer 更新当前玩家，经过最后一名玩家时递增回合数。</dd></div><div><dt>动态内存</dt><dd>读档先读取人数与棋盘边长，再计算数组大小；通过 int ** 将 malloc 得到的棋盘和玩家数组地址返回调用者。</dd></div></dl>
+<h3>二进制存档如何恢复程序状态</h3><p>保存的不只是玩家坐标，而是重建整局游戏所需的上下文。原程序使用 fopen 的 wb/rb 模式配合 fwrite/fread，即使文件名为 data.txt，内容仍是二进制。</p>
+<div class="cw-storage" aria-label="存档字段顺序"><div><small>01</small>人数</div><div><small>02</small>边长</div><div><small>03</small>当前玩家</div><div><small>04</small>轮次</div><div class="cw-storage-wide"><small>05</small>棋盘数组</div><div class="cw-storage-wide"><small>06</small>玩家位置数组</div></div>
+<details><summary>查看读档与内存分配代码</summary><div class="panel"><pre tabindex="0"><code>fread(num, 1, 4, fp);
+fread(sidelength, 1, 4, fp);
+fread(currentPlayer, 1, 4, fp);
+fread(roundnum, 1, 4, fp);
+int area = (*sidelength) * (*sidelength);
+*board = (int*)malloc(area * 4);
+*player = (int*)malloc((*num + 1) * 4);
+fread(*board, 4, area, fp);
+fread(*player, 4, (*num + 1), fp);</code></pre><p>原始源码摘录，保留当时的实现方式。</p></div></details>
+<p class="note">后续改进方向：统一数组索引边界、使用 sizeof 替代固定字节数，增加输入校验、文件完整性与内存分配检查。</p>
             </section>
 
             <!-- 章节 · 从电场分布到局部热点。本章 id 为 em，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="em" class="topic">
-              <span class="seq">03</span>
-              <h2>从电场分布到局部热点</h2>
+              <span class="seq">04</span>
+              <h2>COMSOL · 电磁场与多物理场仿真</h2><p class="cw-label">电磁学课程实践 · 仿真场图</p>
               <p>
                 我用 COMSOL
                 分别观察边缘场、趋肤效应、光纤模式与微波加热。读图时先看物理量和色标，再比较空间分布。
               </p>
-              <div id="electro-magnet-pair">
+              <div class="cw-flow"><div><small>建模</small><strong>几何与材料</strong><span>介电 / 导电性质</span></div><b>→</b><div><small>求解</small><strong>边界与激励</strong><span>电势 / 频率 / 端口</span></div><b>→</b><div><small>分析</small><strong>场图与物理量</strong><span>分布 / 模式 / 热源</span></div></div>
+<p>四类仿真对应不同的电磁问题：静电场分布、导体中的交流感应、波导或光纤模态，以及电磁能量向热能的转换。重点是根据模型的边界条件和场量解释图像，而不只是获得彩色云图。</p>
+<div id="electro-magnet-pair">
                 <h3>边缘效应与趋肤效应</h3>
                 <span id="skin-effect"></span>
                 <div class="grid-media c2">
@@ -802,6 +833,8 @@ PrintDistance(distance_unit_inches);</code></pre>
                   </figure>
                 </div>
               </div>
+            <h3>从电磁理论到仿真结果</h3><div class="cw-compare cw-em"><div><small>静电场</small><strong>电容边缘效应</strong><p>由电势分布观察边缘处的场线弯曲，理解理想均匀场模型的适用范围。</p><code>E = −∇V</code></div><div><small>交流电磁场</small><strong>趋肤效应</strong><p>结合磁通密度与感应电流密度的方向和空间分布，理解高频电流向导体表面集中的趋势。</p><code>δ = √(2 / ωμσ)</code></div><div><small>波导与光纤</small><strong>模式分布</strong><p>通过有效折射率及横、纵向场分量理解不同模式的空间结构。</p><code>β = k₀ n_eff</code></div><div><small>电磁热耦合</small><strong>微波加热</strong><p>将电磁损耗密度作为热源，比较不同加热时间的温度分布，解释局部热点。</p><code>电磁损耗 → 热传导</code></div></div>
+<p class="cw-label">公式为解释仿真结果的物理关系；趋肤深度公式对应良导体近似。</p>
             </section>
 
             <!-- 页尾的返回与下一项目链接；选定岗位时，JavaScript 会自动调整“接着看”的去向。 -->
