@@ -164,29 +164,29 @@
     robotics: {
       title: '机器人',
       order: ['road', 'vision', 'smi', 'fpga'],
-      bio: '我担任三人团队队长及主要研发者，负责车道分割训练、巡线算法、Jetson Nano 部署、ROS 通信及实车标定，打通视觉感知到车辆控制的链路。',
-      headline: '小车跑偏时，我先查哪一帧？',
+      bio: '我担任三人团队队长及主要研发者，在已有机器人平台上开展接续研发，逐模块理解和调通 U-Net、YOLO、ROS、PID 与底盘控制，完成 Jetson Nano 双视觉链路的部署和实车联调。',
+      headline: '从视觉感知到整车闭环控制',
       steps: [
         [
-          '看相机和掩膜',
-          '在阴影、逆光、弯道补采标注，检查边线从哪里开始断，再决定要补样本还是改裁剪。',
+          '双模型边缘推理',
+          'U-Net 与 YOLO 分别完成车道感知和目标检测，通过 TensorRT 与 DeepStream 接入车载系统。',
           'road#training',
         ],
         [
-          '把像素变成控制量',
-          '取靠近车头的 60 行，分带找峰、拟合两侧边线。只有一条边时改用单侧参考。',
-          'road#mask-to-error',
+          'ROS 与 PID 控制',
+          '将视觉偏差送入 PID，将目标检测和深度数据送入策略节点，统一生成底盘运动指令。',
+          'road#implementation',
         ],
         [
-          '对照动作校准',
-          '直道查零点和偏差方向，入弯查丢线和响应。两侧都丢失时，偏差也可能恰好为零。',
-          'road#lane-lab',
+          '实车联调与系统优化',
+          '逐级核对感知、ROS 消息、PID 输出、赛段动作与底盘响应，减少缓存积压和不必要的计算。',
+          'road#debug',
         ],
       ],
       cards: {
         road: [
-          '队长及主要研发者，负责 U-Net 训练、巡线后处理与车载部署。通过近场裁剪、边线拟合及单侧丢线分支计算偏差，集成 ROS 并完成实车联调。',
-          'Jetson Nano|TensorRT|ROS|U-Net',
+          '三人团队队长及主要研发者，基于已有工程完成 U-Net / YOLO 双视觉链路的理解、复现与部署，联调 ROS 节点、PID 巡线、赛段策略和底盘通信。',
+          'ROS|PID|TensorRT|DeepStream|Jetson Nano',
         ],
         vision: [
           '从单相机视频中提取目标位置，逐帧回放定位遮挡后的 ID 切换和运动突变造成的外推偏移。',
@@ -194,7 +194,7 @@
         ],
       },
       focus: {
-        road: ['contribution', 'debug', 'training', 'implementation'],
+        road: ['contribution', 'implementation', 'training', 'lane-algorithm', 'debug'],
         vision: ['photos', 'implementation'],
       },
     },
@@ -306,8 +306,8 @@
           'PyTorch|YOLOv8|OpenCV|ByteTrack',
         ],
         road: [
-          '负责车道分割训练与巡线算法开发，补采弯道和逆光样本，结合掩膜分带统计与二次曲线拟合计算控制偏差，并完成 TensorRT 车载部署。',
-          'U-Net|ONNX|TensorRT|Jetson Nano',
+          '基于已有小车工程接续研发，集成 U-Net 语义分割、YOLO 目标检测、几何后处理与 TensorRT / DeepStream 推理，经 ROS 接入整车控制。',
+          'U-Net|YOLO|TensorRT|DeepStream|ROS',
         ],
         smi: [
           '负责连续心搏自注意力血压估计实验的模型开发、输入组织与推理接口集成。',
@@ -316,7 +316,7 @@
       },
       focus: {
         vision: ['journey', 'photos', 'implementation', 'overview'],
-        road: ['training', 'contribution', 'debug'],
+        road: ['contribution', 'training', 'implementation', 'lane-algorithm', 'debug'],
         smi: ['algorithm', 'theory'],
       },
     },
@@ -548,10 +548,10 @@
   const laneExamples = [
     [
       '0',
-      '左右边线在 32 和 158 像素处，代入标定公式后偏差为零。',
-      'int((32 + 158) × 1.5 / 4) − 71 = 0',
+      '两侧边线与标定参考对应，偏差为零。',
+      '双侧边线 → 标定偏差',
     ],
-    ['+9', '两条边线都向右移 12 像素，偏差变为正值。', 'int((44 + 170) × 1.5 / 4) − 71 = 9'],
+    ['正值', '两条边线都向右移，标定偏差随之变化。', '视觉偏差变化 → PID 调整转向'],
     [
       '0',
       '这一帧没有可用边线，代码返回默认值。需要回看掩膜才能与居中区分。',
