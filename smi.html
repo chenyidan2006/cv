@@ -38,6 +38,16 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js"></script>
+  
+    <style id="smi-debug-accordion-style">
+      #challenges .debug-accordion-hint { font-size: .85em; opacity: .75; margin: 18px 0 8px; }
+      #challenges > details[name="smi-debug-cases"] { transition: border-color .18s ease, box-shadow .18s ease; }
+      #challenges > details[name="smi-debug-cases"][open] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      #challenges > details[name="smi-debug-cases"][open] > summary { color: var(--accent); }
+      @media (prefers-reduced-motion: reduce) {
+        #challenges > details[name="smi-debug-cases"] { transition: none; }
+      }
+    </style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -1548,7 +1558,8 @@
                   <dd>接收日志、测量认领、结果归档及双账号异常场景测试。</dd>
                 </div>
               </dl>
-              <details id="analog">
+              <p class="debug-accordion-hint">点击案例展开详情，切换时自动收起上一项并定位到当前案例。</p>
+              <details id="analog" name="smi-debug-cases">
                 <summary>01 · 模拟前端：探头信号只有几毫伏</summary>
                 <div class="panel">
                   <dl class="facts">
@@ -1568,7 +1579,7 @@
                   <p><a href="#bench">查看前端实测与示波器照片</a></p><p class="note">4.31 mVpp 与 52.0 mVpp 来自不同次调试记录，测量条件未统一，不能作为标定放大倍数或信噪比改善的依据。</p>
                 </div>
               </details>
-              <details>
+              <details name="smi-debug-cases">
                 <summary>02 · 启动暂态：从 1 秒等待调整到 2 秒</summary>
                 <div class="panel">
                   <dl class="facts">
@@ -1588,7 +1599,7 @@
                   <p><a href="#bench">查看前端稳定时间的调整依据</a></p>
                 </div>
               </details>
-              <details open>
+              <details name="smi-debug-cases">
                 <summary>03 · HTTP 通信：首包超时后重试仍失败</summary>
                 <div class="panel">
                   <dl class="facts">
@@ -1611,27 +1622,35 @@
                   </dl>
                 </div>
               </details>
-              <details>
-                <summary>04 · 任务调度：采样正常，但发送速率异常</summary>
+              <details name="smi-debug-cases">
+                <summary>04 · 服务端并发：App 有结果，设备却显示失败</summary>
                 <div class="panel">
                   <dl class="facts">
                     <div>
-                      <dt>现场现象</dt>
-                      <dd>一次连续测量中设备长时间出现异常。我和队友最初怀疑激光头损坏，拆开设备检查后发现示波器波形仍然正常。登录服务器查看接收进度，发现数据块到达速度明显低于预期。</dd>
+                      <dt>测试环境</dt>
+                      <dd>项目使用单核云服务器。故障发生在三台设备同时进行测量的联调测试中，多路数据接收、算法计算及 HTTP 请求处理需要共享有限的服务端资源。</dd>
                     </div>
                     <div>
-                      <dt>跨端排查</dt>
-                      <dd>我通过串口监视器分别观察 ESP32 的采样和发送过程，发现采样仍在进行，异常集中在数据块的发送节奏。该次测试中，预期每秒约 6 块，实际约 1 块；与服务器端的接收表现一致。这使排查从光学探头、ADC 转向 ESP32 发送任务与调度。</dd>
+                      <dt>故障表现</dt>
+                      <dd>App 已经能够收到测量结果，设备却在长时间等待后显示测量失败。也就是说，服务端已经生成了结果，但 ESP32 没有及时收到 HTTP 响应状态码，最终触发设备端的超时失败判断。</dd>
                     </div>
                     <div>
-                      <dt>判断与后续处理</dt>
-                      <dd>持续采样而发送任务进展缓慢，可能与任务饥饿、阻塞等待或网络重试有关。我将采样、发送、服务器接收三个阶段分开检查，并结合 HTTP 错误处理排查通信阻塞。其他联调中修改重试逻辑后曾恢复上传，但该次任务调度异常没有保留足以单独确认根因的复测数据。</dd>
+                      <dt>我的排查过程</dt>
+                      <dd>我将一次测量拆为波形接收、算法计算、App 结果查询与设备 HTTP 响应四个环节。App 能够获得结果，说明至少该次测量的接收及结果生成链路已走通；故障的重点不再是探头或 ADC，也不是单纯的算法估计失败，而是设备请求的响应是否及时返回。</dd>
+                    </div>
+                    <div>
+                      <dt>原因分析：服务端任务饥饿</dt>
+                      <dd>三台设备并发上传时，单核服务器上的接收处理长时间占用执行资源，负责向设备返回 HTTP 响应的处理得不到及时执行机会。App 查询结果和设备等待原请求响应属于不同链路，因此可能出现 App 已有结果、设备仍在等待状态码的情况。这是服务端响应处理延迟，而不是 ESP32 采样任务本身发生饥饿。</dd>
+                    </div>
+                    <div>
+                      <dt>后续优化方向</dt>
+                      <dd>将数据接收进度、算法完成状态和 HTTP 响应时延分别作为并发联调的检查项，重点减少接收处理对响应任务的阻塞，避免仅通过延长设备超时时间来掩盖服务端调度问题。后续应在三设备并发条件下复测响应时间及超时率。</dd>
                     </div>
                   </dl>
-                  <p class="note">每秒 6 块与 1 块是该次调试的观察值，不与其他版本的 4,000 字节分块配置混算。</p>
+                  <p class="note">单核服务器与三设备并发为当时的测试条件；具体调度机制、修复实现和量化复测结果未在本次记录中确认。</p>
                 </div>
               </details>
-              <details>
+              <details name="smi-debug-cases">
                 <summary>05 · 软件架构：从测量前逐次绑定到抢占式认领</summary>
                 <div class="panel">
                   <dl class="facts">
@@ -1988,5 +2007,46 @@
         </svg>
       </a>
     </footer>
+  
+    <script id="smi-debug-accordion">
+      (() => {
+        const group = document.getElementById('challenges');
+        if (!group) return;
+        const cards = Array.from(group.querySelectorAll('details[name="smi-debug-cases"]'));
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let snapVersion = 0;
+        function snapTo(card, version) {
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (!card.open || version !== snapVersion) return;
+            const rect = card.getBoundingClientRect();
+            let top = 0;
+            for (const el of [document.querySelector('.sitehead'), document.querySelector('.rail')]) {
+              if (!el || !el.getClientRects().length) continue;
+              const r = el.getBoundingClientRect();
+              const position = getComputedStyle(el).position;
+              if ((position === 'sticky' || position === 'fixed') &&
+                  r.right > rect.left && r.left < rect.right && r.bottom > 0) {
+                const stickyTop = parseFloat(getComputedStyle(el).top);
+                top = Math.max(top, Number.isFinite(stickyTop) ? stickyTop + r.height : r.bottom);
+              }
+            }
+            const y = Math.max(0, window.scrollY + rect.top - top - 12);
+            window.scrollTo({ top: y, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+          }));
+        }
+        for (const card of cards) {
+          const summary = card.querySelector('summary');
+          if (!summary) continue;
+          summary.addEventListener('click', (event) => {
+            event.preventDefault();
+            const opening = !card.open;
+            const version = ++snapVersion;
+            cards.forEach(other => { if (other !== card) other.open = false; });
+            card.open = opening;
+            if (opening) snapTo(card, version);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
