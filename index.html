@@ -38,7 +38,15 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js?v=course-role-20261220-2"></script>
-  </head>
+  <style id="curated-deck-layout">
+.deck-stage{aspect-ratio:1.78;background:#e9edee}
+.deck-stage .card-photo.curated-photo{background:#e9edee;display:flex;align-items:center;justify-content:center}
+.deck-stage .curated-photo img{object-fit:contain;object-position:center!important;padding:0}
+.deck-stage .curated-photo[hidden]{display:none!important}
+:root[data-theme="dark"] .deck-stage,:root[data-theme="dark"] .deck-stage .curated-photo{background:#15212a}
+@media(max-width:720px){.deck-stage{aspect-ratio:1.65}}
+</style>
+</head>
   <body id="top" class="homepage">
     <a class="skip" href="#main">跳到正文</a>
 
@@ -4774,132 +4782,19 @@
             >
               <div class="deck-stage">
                 <!-- 主图 1。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a href="./smi.html" class="card-photo contain" style="background: #e5eadd" data-slide aria-label="查看脉迹知康项目">
-                  <img
-                    width="1100" height="516"
-                    src="./assets/previews/cv-smi-prototype.webp"
-                    alt="国赛版透明外壳双单元样机"
-                    decoding="async"
-                    loading="eager"
-                  />
-                </a>
-
-                <!-- 主图 2。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./smi.html#outcome"
-                  class="card-photo photo-paper contain"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="1697"
-                    height="842"
-                    src="./assets/previews/ican-national-first.webp"
-                    alt="iCAN 创新赛道全国总决赛一等奖证书"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 3。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a href="./smi.html#photo-smi-board-stack" class="card-photo" data-slide hidden>
-                  <img
-                    width="1767"
-                    height="1280"
-                    src="./assets/previews/smi-board-stack.webp"
-                    alt="采集模块板间连接实拍"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 4。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a href="./smi.html#photo-smi-probe-test" class="card-photo" data-slide hidden>
-                  <img
-                    width="1280"
-                    height="960"
-                    src="./assets/previews/smi-probe-test.webp"
-                    alt="早期样机的探头测量演示"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
+                <a href="./smi.html" class="card-photo contain curated-photo" style="background:#e5eadd" data-slide aria-label="国赛版双单元样机"><img width="1100" height="516" src="./assets/previews/cv-smi-prototype.webp" alt="国赛版双单元样机" decoding="async" loading="eager" /></a>
+                <a href="./smi.html#app" class="card-photo contain curated-photo" style="background:#eae8ee" data-slide hidden aria-label="微光 App：测量与趋势页面（示例数据）"><img width="1600" height="900" src="./assets/previews/app-preview-pair.svg" alt="微光 App：测量与趋势页面（示例数据）" decoding="async" loading="lazy" /></a>
+                <a href="./smi.html#photo-smi-board-stack" class="card-photo contain curated-photo" data-slide hidden aria-label="采集模块与板间连接实拍"><img width="1767" height="1280" src="./assets/previews/smi-board-stack.webp" alt="采集模块与板间连接实拍" decoding="async" loading="lazy" /></a>
+                <a href="./smi.html#bench" class="card-photo contain curated-photo" data-slide hidden aria-label="模拟前端调试：飞线后实测波形"><img width="1706" height="1279" src="./assets/previews/scope-after-upright.svg" alt="模拟前端调试：飞线后实测波形" decoding="async" loading="lazy" /></a>
                 <a href="./smi.html#outcome" class="corner">iCAN 全国一等奖</a>
               </div>
               <div class="deck-controls" hidden>
                 <!-- 缩略图。按上方主图的相同顺序修改 src；data-thumb 从 0 连续编号，按钮说明也一起更新。 -->
                 <div class="deck-thumbs" role="group" aria-label="脉迹知康图集，选择照片">
-                  <button
-                    type="button"
-                    data-thumb="0"
-                    aria-label="第 1 张，国赛版透明外壳双单元样机"
-                    aria-pressed="true"
-                    tabindex="0"
-                    title="国赛版透明外壳双单元样机"
-                  >
-                    <img
-                      src="./assets/previews/cv-smi-prototype.webp"
-                      alt=""
-                      width="1100" height="516"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="1"
-                    aria-label="第 2 张，iCAN 创新赛道全国总决赛一等奖证书"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="iCAN 创新赛道全国总决赛一等奖证书"
-                  >
-                    <img
-                      src="./assets/previews/ican-national-first.webp"
-                      alt=""
-                      width="1697"
-                      height="842"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="2"
-                    aria-label="第 3 张，采集模块板间连接实拍"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="采集模块板间连接实拍"
-                  >
-                    <img
-                      src="./assets/previews/smi-board-stack.webp"
-                      alt=""
-                      width="1767"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="3"
-                    aria-label="第 4 张，早期样机的探头测量演示"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="早期样机的探头测量演示"
-                  >
-                    <img
-                      src="./assets/previews/smi-probe-test.webp"
-                      alt=""
-                      width="1280"
-                      height="960"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
+                  <button type="button" data-thumb="0" aria-label="第 1 张，国赛版双单元样机" aria-pressed="true" tabindex="0" title="国赛版双单元样机"><img src="./assets/previews/cv-smi-prototype.webp" alt="" width="1100" height="516" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="1" aria-label="第 2 张，微光 App：测量与趋势页面（示例数据）" aria-pressed="false" tabindex="-1" title="微光 App：测量与趋势页面（示例数据）"><img src="./assets/previews/app-preview-pair.svg" alt="" width="1600" height="900" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="2" aria-label="第 3 张，采集模块与板间连接实拍" aria-pressed="false" tabindex="-1" title="采集模块与板间连接实拍"><img src="./assets/previews/smi-board-stack.webp" alt="" width="1767" height="1280" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="3" aria-label="第 4 张，模拟前端调试：飞线后实测波形" aria-pressed="false" tabindex="-1" title="模拟前端调试：飞线后实测波形"><img src="./assets/previews/scope-after-upright.svg" alt="" width="1706" height="1279" loading="lazy" decoding="async" draggable="false" /></button>
                 </div>
                 <div class="deck-steps">
                   <button data-prev type="button" aria-label="脉迹知康，上一张">
@@ -5003,149 +4898,17 @@
             >
               <div class="deck-stage">
                 <!-- 主图 1。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./fpga.html"
-                  class="card-photo"
-                  data-slide
-                  aria-label="查看FPGA 多功能计算器项目"
-                >
-                  <img
-                    width="1707"
-                    height="1280"
-                    src="./assets/previews/fpga-board-photo.webp"
-                    alt="矩阵键盘与数码管实验箱实拍"
-                    decoding="async"
-                    loading="eager"
-                  />
-                </a>
-
-                <!-- 主图 2。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./fpga.html#photo-fpga-lab4-chain-1"
-                  class="card-photo photo-board contain"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="1280"
-                    height="720"
-                    src="./assets/previews/fpga-lab4-chain-1.webp"
-                    alt="实板连续运算，第一步得到 13"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 3。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./fpga.html#photo-fpga-datapath"
-                  class="card-photo photo-paper contain"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="1342"
-                    height="764"
-                    src="./assets/previews/fpga-datapath.webp"
-                    alt="从按键输入到数码管输出的数据通路"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 4。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./fpga.html#photo-fpga-controller-waveform"
-                  class="card-photo photo-board contain"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="1393"
-                    height="886"
-                    src="./assets/previews/fpga-controller-waveform.webp"
-                    alt="Vivado 控制器仿真波形"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
+                <a href="./fpga.html#photo-fpga-lab4-chain-1" class="card-photo contain curated-photo" data-slide aria-label="实板操作：8 + 5 显示 13"><img width="1280" height="720" src="./assets/previews/fpga-lab4-chain-1.webp" alt="实板操作：8 + 5 显示 13" decoding="async" loading="eager" /></a>
+                <a href="./fpga.html#vivado-evidence" class="card-photo contain curated-photo" style="background:#fff" data-slide hidden aria-label="Vivado 顶层模块连接与数据通路"><img width="1494" height="724" src="./assets/previews/fpga-vivado-top-level.webp" alt="Vivado 顶层模块连接与数据通路" decoding="async" loading="lazy" /></a>
+                <a href="./fpga.html#photo-fpga-controller-waveform" class="card-photo contain curated-photo" data-slide hidden aria-label="控制器 Testbench 仿真波形"><img width="1393" height="886" src="./assets/previews/fpga-controller-waveform.webp" alt="控制器 Testbench 仿真波形" decoding="async" loading="lazy" /></a>
                 <a href="./fpga.html#demo" class="corner">可交互演示</a>
               </div>
               <div class="deck-controls" hidden>
                 <!-- 缩略图。按上方主图的相同顺序修改 src；data-thumb 从 0 连续编号，按钮说明也一起更新。 -->
                 <div class="deck-thumbs" role="group" aria-label="FPGA 多功能计算器图集，选择照片">
-                  <button
-                    type="button"
-                    data-thumb="0"
-                    aria-label="第 1 张，矩阵键盘与数码管实验箱实拍"
-                    aria-pressed="true"
-                    tabindex="0"
-                    title="矩阵键盘与数码管实验箱实拍"
-                  >
-                    <img
-                      src="./assets/previews/fpga-board-photo.webp"
-                      alt=""
-                      width="1707"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="1"
-                    aria-label="第 2 张，实板连续运算，第一步得到 13"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="实板连续运算，第一步得到 13"
-                  >
-                    <img
-                      src="./assets/previews/fpga-lab4-chain-1.webp"
-                      alt=""
-                      width="1280"
-                      height="720"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="2"
-                    aria-label="第 3 张，从按键输入到数码管输出的数据通路"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="从按键输入到数码管输出的数据通路"
-                  >
-                    <img
-                      src="./assets/previews/fpga-datapath.webp"
-                      alt=""
-                      width="1342"
-                      height="764"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="3"
-                    aria-label="第 4 张，Vivado 控制器仿真波形"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="Vivado 控制器仿真波形"
-                  >
-                    <img
-                      src="./assets/previews/fpga-controller-waveform.webp"
-                      alt=""
-                      width="1393"
-                      height="886"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
+                  <button type="button" data-thumb="0" aria-label="第 1 张，实板操作：8 + 5 显示 13" aria-pressed="true" tabindex="0" title="实板操作：8 + 5 显示 13"><img src="./assets/previews/fpga-lab4-chain-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="1" aria-label="第 2 张，Vivado 顶层模块连接与数据通路" aria-pressed="false" tabindex="-1" title="Vivado 顶层模块连接与数据通路"><img src="./assets/previews/fpga-vivado-top-level.webp" alt="" width="1494" height="724" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="2" aria-label="第 3 张，控制器 Testbench 仿真波形" aria-pressed="false" tabindex="-1" title="控制器 Testbench 仿真波形"><img src="./assets/previews/fpga-controller-waveform.webp" alt="" width="1393" height="886" loading="lazy" decoding="async" draggable="false" /></button>
                 </div>
                 <div class="deck-steps">
                   <button data-prev type="button" aria-label="FPGA 多功能计算器，上一张">
@@ -5164,7 +4927,7 @@
                       <path d="M20 12H4m7-7-7 7 7 7" />
                     </svg>
                   </button>
-                  <span aria-hidden="true" data-page>01 / 04</span>
+                  <span aria-hidden="true" data-page>01 / 03</span>
                   <button data-next type="button" aria-label="FPGA 多功能计算器，下一张">
                     <svg
                       aria-hidden="true"
@@ -5236,149 +4999,19 @@
             >
               <div class="deck-stage">
                 <!-- 主图 1。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./road-recognition.html"
-                  class="card-photo"
-                  data-slide
-                  aria-label="查看城市道路识别小车项目"
-                >
-                  <img
-                    width="972"
-                    height="534"
-                    src="./assets/previews/road-car-track.webp"
-                    alt="小车在弯道上的实拍"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </a>
-
-                <!-- 主图 2。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./road-recognition.html#photo-road-depth-camera"
-                  class="card-photo"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="761"
-                    height="508"
-                    src="./assets/previews/road-depth-camera.webp"
-                    alt="车上安装的深度相机"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 3。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./road-recognition.html#photo-road-pedestrian"
-                  class="card-photo"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="961"
-                    height="720"
-                    src="./assets/previews/road-pedestrian.webp"
-                    alt="实车测试人行横道标志"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 4。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./road-recognition.html#photo-road-detection-examples"
-                  class="card-photo photo-board contain"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="1228"
-                    height="921"
-                    src="./assets/previews/road-detection-examples.webp"
-                    alt="按赛道画面核对标志检测结果"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
+                <a href="./road-recognition.html" class="card-photo contain curated-photo" data-slide aria-label="小车赛道过弯实拍"><img width="972" height="534" src="./assets/previews/road-car-track.webp" alt="小车赛道过弯实拍" decoding="async" loading="eager" /></a>
+                <a href="./road-recognition.html#photo-road-detection-examples" class="card-photo contain curated-photo" data-slide hidden aria-label="赛道交通标志检测结果"><img width="1228" height="921" src="./assets/previews/road-detection-examples.webp" alt="赛道交通标志检测结果" decoding="async" loading="lazy" /></a>
+                <a href="./road-recognition.html#photos" class="card-photo contain curated-photo" data-slide hidden aria-label="实车与交通标志联调"><img width="596" height="795" src="./assets/previews/road-car-sign-check.webp" alt="实车与交通标志联调" decoding="async" loading="lazy" /></a>
+                <a href="./road-recognition.html#build" class="card-photo contain curated-photo" data-slide hidden aria-label="车身侧视与相机安装结构"><img width="677" height="903" src="./assets/previews/road-side.webp" alt="车身侧视与相机安装结构" decoding="async" loading="lazy" /></a>
                 <a href="./road-recognition.html#award" class="corner">全国总决赛三等奖</a>
               </div>
               <div class="deck-controls" hidden>
                 <!-- 缩略图。按上方主图的相同顺序修改 src；data-thumb 从 0 连续编号，按钮说明也一起更新。 -->
                 <div class="deck-thumbs" role="group" aria-label="城市道路识别小车图集，选择照片">
-                  <button
-                    type="button"
-                    data-thumb="0"
-                    aria-label="第 1 张，小车在弯道上的实拍"
-                    aria-pressed="true"
-                    tabindex="0"
-                    title="小车在弯道上的实拍"
-                  >
-                    <img
-                      src="./assets/previews/road-car-track.webp"
-                      alt=""
-                      width="972"
-                      height="534"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="1"
-                    aria-label="第 2 张，车上安装的深度相机"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="车上安装的深度相机"
-                  >
-                    <img
-                      src="./assets/previews/road-depth-camera.webp"
-                      alt=""
-                      width="761"
-                      height="508"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="2"
-                    aria-label="第 3 张，实车测试人行横道标志"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="实车测试人行横道标志"
-                  >
-                    <img
-                      src="./assets/previews/road-pedestrian.webp"
-                      alt=""
-                      width="961"
-                      height="720"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="3"
-                    aria-label="第 4 张，按赛道画面核对标志检测结果"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="按赛道画面核对标志检测结果"
-                  >
-                    <img
-                      src="./assets/previews/road-detection-examples.webp"
-                      alt=""
-                      width="1228"
-                      height="921"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
+                  <button type="button" data-thumb="0" aria-label="第 1 张，小车赛道过弯实拍" aria-pressed="true" tabindex="0" title="小车赛道过弯实拍"><img src="./assets/previews/road-car-track.webp" alt="" width="972" height="534" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="1" aria-label="第 2 张，赛道交通标志检测结果" aria-pressed="false" tabindex="-1" title="赛道交通标志检测结果"><img src="./assets/previews/road-detection-examples.webp" alt="" width="1228" height="921" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="2" aria-label="第 3 张，实车与交通标志联调" aria-pressed="false" tabindex="-1" title="实车与交通标志联调"><img src="./assets/previews/road-car-sign-check.webp" alt="" width="596" height="795" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="3" aria-label="第 4 张，车身侧视与相机安装结构" aria-pressed="false" tabindex="-1" title="车身侧视与相机安装结构"><img src="./assets/previews/road-side.webp" alt="" width="677" height="903" loading="lazy" decoding="async" draggable="false" /></button>
                 </div>
                 <div class="deck-steps">
                   <button data-prev type="button" aria-label="城市道路识别小车，上一张">
@@ -5473,72 +5106,9 @@
             >
               <div class="deck-stage">
                 <!-- 主图 1。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./vision-tracking.html"
-                  class="card-photo"
-                  data-slide
-                  aria-label="查看运动目标检测与轨迹预测项目"
-                >
-                  <img
-                    width="983"
-                    height="600"
-                    src="./assets/previews/vision-tracking-result.webp"
-                    alt="冰球和运动员的检测框、跟踪 ID 与轨迹"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </a>
-
-                <!-- 主图 2。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./vision-tracking.html#photo-vision-experiment-setup"
-                  class="card-photo"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="877"
-                    height="658"
-                    src="./assets/previews/vision-experiment-setup.webp"
-                    alt="缩比冰球实验装置与相机"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 3。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./vision-tracking.html#photo-ice-field"
-                  class="card-photo photo-track"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="786"
-                    height="590"
-                    src="./assets/previews/ice-field.webp"
-                    alt="球场俯视实拍"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-
-                <!-- 主图 4。替换下方 img 的 src 和 alt；href 是点击后跳到的详情位置。 -->
-                <a
-                  href="./vision-tracking.html#photo-vision-bike"
-                  class="card-photo"
-                  data-slide
-                  hidden
-                >
-                  <img
-                    width="635"
-                    height="367"
-                    src="./assets/previews/vision-bike.png"
-                    alt="共享单车识别原型"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
+                <a href="./vision-tracking.html" class="card-photo contain curated-photo" data-slide aria-label="冰球与运动员检测、跟踪及轨迹演示"><img width="983" height="600" src="./assets/previews/vision-tracking-result.webp" alt="冰球与运动员检测、跟踪及轨迹演示" decoding="async" loading="eager" /></a>
+                <a href="./vision-tracking.html#photo-vision-experiment-setup" class="card-photo contain curated-photo" data-slide hidden aria-label="缩比冰球实验装置与相机"><img width="877" height="658" src="./assets/previews/vision-experiment-setup.webp" alt="缩比冰球实验装置与相机" decoding="async" loading="lazy" /></a>
+                <a href="./vision-tracking.html#photo-vision-bike" class="card-photo contain curated-photo" data-slide hidden aria-label="早期共享单车识别应用"><img width="635" height="367" src="./assets/previews/vision-bike.png" alt="早期共享单车识别应用" decoding="async" loading="lazy" /></a>
                 <a href="./vision-tracking.html#overview" class="corner">mAP50 0.855</a>
               </div>
               <div class="deck-controls" hidden>
@@ -5548,78 +5118,9 @@
                   role="group"
                   aria-label="运动目标检测与轨迹预测图集，选择照片"
                 >
-                  <button
-                    type="button"
-                    data-thumb="0"
-                    aria-label="第 1 张，冰球和运动员的检测框、跟踪 ID 与轨迹"
-                    aria-pressed="true"
-                    tabindex="0"
-                    title="冰球和运动员的检测框、跟踪 ID 与轨迹"
-                  >
-                    <img
-                      src="./assets/previews/vision-tracking-result.webp"
-                      alt=""
-                      width="983"
-                      height="600"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="1"
-                    aria-label="第 2 张，缩比冰球实验装置与相机"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="缩比冰球实验装置与相机"
-                  >
-                    <img
-                      src="./assets/previews/vision-experiment-setup.webp"
-                      alt=""
-                      width="877"
-                      height="658"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="2"
-                    aria-label="第 3 张，球场俯视实拍"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="球场俯视实拍"
-                  >
-                    <img
-                      src="./assets/previews/ice-field.webp"
-                      alt=""
-                      width="786"
-                      height="590"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                  <button
-                    type="button"
-                    data-thumb="3"
-                    aria-label="第 4 张，共享单车识别原型"
-                    aria-pressed="false"
-                    tabindex="-1"
-                    title="共享单车识别原型"
-                  >
-                    <img
-                      src="./assets/previews/vision-bike.png"
-                      alt=""
-                      width="635"
-                      height="367"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
+                  <button type="button" data-thumb="0" aria-label="第 1 张，冰球与运动员检测、跟踪及轨迹演示" aria-pressed="true" tabindex="0" title="冰球与运动员检测、跟踪及轨迹演示"><img src="./assets/previews/vision-tracking-result.webp" alt="" width="983" height="600" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="1" aria-label="第 2 张，缩比冰球实验装置与相机" aria-pressed="false" tabindex="-1" title="缩比冰球实验装置与相机"><img src="./assets/previews/vision-experiment-setup.webp" alt="" width="877" height="658" loading="lazy" decoding="async" draggable="false" /></button>
+                  <button type="button" data-thumb="2" aria-label="第 3 张，早期共享单车识别应用" aria-pressed="false" tabindex="-1" title="早期共享单车识别应用"><img src="./assets/previews/vision-bike.png" alt="" width="635" height="367" loading="lazy" decoding="async" draggable="false" /></button>
                 </div>
                 <div class="deck-steps">
                   <button data-prev type="button" aria-label="运动目标检测与轨迹预测，上一张">
@@ -5638,7 +5139,7 @@
                       <path d="M20 12H4m7-7-7 7 7 7" />
                     </svg>
                   </button>
-                  <span aria-hidden="true" data-page>01 / 04</span>
+                  <span aria-hidden="true" data-page>01 / 03</span>
                   <button data-next type="button" aria-label="运动目标检测与轨迹预测，下一张">
                     <svg
                       aria-hidden="true"
