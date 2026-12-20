@@ -5688,7 +5688,7 @@
                   </svg>
                 </h3>
                 <p>
-                  入学初期的计算机视觉实践，从共享单车识别到冰球跟踪，使用 YOLOv8 与 ByteTrack 获取目标历史坐标，并通过多项式拟合及线性回退实现短期轨迹预测。
+                  入学初期的计算机视觉实践，从共享单车识别到冰球跟踪，使用 YOLOv8 与 ByteTrack 获取目标历史坐标，并通过分类型二次拟合、速度与方向判断实现短期轨迹预测。
                 </p>
                 <ul class="tags">
                   <li>YOLOv8</li>
@@ -5706,11 +5706,12 @@
         <div class="sec-head">
           <h2 id="courses-title">
             课程实验
-            <sup>04</sup>
+            <sup id="course-count">08</sup>
           </h2>
         </div>
+        <p id="course-filter-summary" style="font-size:13px;margin:0 0 16px">全部课程实践与工程基础</p>
         <div class="mini-grid">
-          <a class="mini" href="./coursework.html#stm32">
+          <a class="mini" data-course="stm32" href="./coursework.html#stm32">
             <span class="mini-top">
               <svg
                 aria-hidden="true"
@@ -5745,13 +5746,13 @@
             <p>GPIO 触发、DWT 回波计时、USART 串口及 EXTI 中断，比较短回调与阻塞式回调。</p>
             <small>STM32 / EXTI / UART / C</small>
           </a>
-          <a class="mini" href="./coursework.html#stm32-analog">
+          <a class="mini" data-course="stm32-analog" href="./coursework.html#stm32-analog">
             <span class="mini-top"><svg aria-hidden="true" class="i i-wave" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h4V7h6v10h6V7h4"/></svg><svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
             <h3>STM32 模拟与定时器接口</h3>
             <p>课程实验方案：硬件 PWM、ADC 控制占空比、ADC–DAC 量化阶梯与示波器验证方法。</p>
             <small>TIM2 / PWM / ADC / DAC</small>
           </a>
-          <a class="mini" href="./coursework.html#c-game">
+          <a class="mini" data-course="c-game" href="./coursework.html#c-game">
             <span class="mini-top">
               <svg
                 aria-hidden="true"
@@ -5786,7 +5787,7 @@
             </p>
             <small>C / 指针 / 文件读写</small>
           </a>
-          <a class="mini" href="./coursework.html#em">
+          <a class="mini" data-course="em" href="./coursework.html#em">
             <span class="mini-top">
               <svg
                 aria-hidden="true"
@@ -5820,7 +5821,12 @@
             <p>COMSOL 电容边缘场、趋肤效应、光纤模态与微波电磁热耦合，结合物理量分析场分布。</p>
             <small>COMSOL / 电磁学</small>
           </a>
+        <a class="mini" data-course="electronics" href="./coursework.html#electronics"><span class="mini-top"><svg aria-hidden="true" class="i i-code" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 5 16 3-8h3"/></svg><svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span><h3>电子电路与放大器设计</h3><p>MOSFET 偏置、单级放大器、器件特性与 LTspice 课程设计任务。</p><small>MOSFET / LTspice</small></a>
+          <a class="mini" data-course="circuits" href="./coursework.html#circuits"><span class="mini-top"><svg aria-hidden="true" class="i i-code" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 5 16 3-8h3"/></svg><svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span><h3>电路与系统</h3><p>RC 动态响应、运放增益设计及仿真与测量方法。</p><small>RC / 运放 / SPICE</small></a>
+          <a class="mini" data-course="data-structures" href="./coursework.html#data-structures"><span class="mini-top"><svg aria-hidden="true" class="i i-code" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 5 16 3-8h3"/></svg><svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span><h3>数据结构与算法</h3><p>AVL、Splay、邻接矩阵与邻接表实现及自动测试课程任务。</p><small>Java / 数据结构 / 测试</small></a>
+          <a class="mini" data-course="signals" href="./coursework.html#signals"><span class="mini-top"><svg aria-hidden="true" class="i i-code" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 5 16 3-8h3"/></svg><svg aria-hidden="true" class="i i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span><h3>信号与系统</h3><p>卷积、LTI、傅里叶分析及频率响应的课程理论与习题训练。</p><small>卷积 / Fourier / LTI</small></a>
         </div>
+      <a id="course-all-home" class="more" href="./coursework.html" hidden style="display:inline-flex;margin-top:16px">查看全部课程实践 ↗</a>
       </section>
 
       <!-- 关于我与实习安排。邮箱显示文字、mailto 链接和联系方式变更时一起核对。 -->
