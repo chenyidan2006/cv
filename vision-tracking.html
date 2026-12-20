@@ -11,7 +11,7 @@
     <title>运动目标检测与轨迹预测 · 陈一丹</title>
     <meta
       name="description"
-      content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。"
+      content="这是我刚入学时开展的计算机视觉探索项目。从目标检测与共享单车识别入门，到使用 YOLOv8 和 ByteTrack 跟踪缩比冰球场中的目标，再用历史坐标实现短期轨迹外推，逐步建立起从图像感知到运动分析的完整思路。"
     />
     <meta name="theme-color" content="#0a1118" />
     <link rel="canonical" href="https://chenyidan2006.github.io/cv/vision-tracking.html" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="运动目标检测与轨迹预测 · 陈一丹" />
     <meta
       property="og:description"
-      content="我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用 ByteTrack 关联不同帧中的同一目标。"
+      content="这是我刚入学时开展的计算机视觉探索项目。从目标检测与共享单车识别入门，到使用 YOLOv8 和 ByteTrack 跟踪缩比冰球场中的目标，再用历史坐标实现短期轨迹外推，逐步建立起从图像感知到运动分析的完整思路。"
     />
     <meta property="og:image" content="https://chenyidan2006.github.io/cv/assets/cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,6 +38,10 @@
     <!-- 全站共用的样式和交互。通常只改这两个文件即可调整外观和行为。 -->
     <link rel="stylesheet" href="./studio.css" />
     <script defer src="./studio.js"></script>
+  <style id="vt-learning-style">
+.vt-pipeline,.vt-lab{border:1px solid var(--rule);border-radius:14px;background:var(--bg);padding:clamp(12px,2.6vw,20px);margin:20px 0}.vt-pipeline-head,.vt-lab-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}.vt-pipeline-head strong,.vt-lab-head strong{font-size:17px}.vt-pipeline-head small,.vt-lab-head small,.vt-lab-head>span{font:10px var(--mono);color:var(--accent)}.vt-lab-head>div{display:grid;gap:6px}.vt-lab-head>span{border:1px solid var(--rule);border-radius:20px;padding:5px 8px}.vt-pipeline-row{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:4px;align-items:stretch}.vt-pipeline-row>b,.vt-pipeline-down{align-self:center;text-align:center;color:var(--accent);font-size:16px}.vt-pipeline-down{padding:6px 0}.vt-stage,.vt-predict-stage>div{border:1px solid var(--rule);background:var(--paper);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:12px 5px;min-width:0;overflow-wrap:anywhere}.vt-stage small,.vt-predict-stage small{font-size:10px;color:var(--accent)}.vt-stage strong,.vt-predict-stage strong{font-size:14px;line-height:1.4}.vt-stage span,.vt-predict-stage span{font-size:11px;line-height:1.5}.vt-predict-stage{border:1px solid var(--accent);border-radius:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}.vt-output{max-width:100%}.vt-track-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.vt-track-demo>div{border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:7px;min-width:0}.vt-track-demo small{font:10px var(--mono);color:var(--accent)}.vt-track-demo svg{display:block;width:100%;height:auto}.vt-equations{border:1px solid var(--rule);border-radius:10px;padding:12px;margin:15px 0;display:grid;gap:10px}.vt-equations>div{display:grid;gap:4px}.vt-equations small{font-size:11px;color:var(--accent)}.vt-equations strong{font:500 clamp(13px,3vw,17px)/1.5 var(--mono)}.vt-equations p{margin:0;font-size:12px;opacity:.85}.vt-buttons{display:flex;gap:7px;margin:6px 0 10px}.vt-buttons button{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:inherit;padding:10px 6px;font:inherit;font-size:13px;cursor:pointer}.vt-buttons button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:650}.vt-chart{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--rule);border-radius:10px;max-height:360px}.vt-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:10px}.vt-legend>span{display:flex;align-items:center;gap:4px}.vt-legend i{display:inline-block;width:16px;border-top:2px solid #40bfa6}.vt-legend>span:nth-child(2) i{border-top:2px dashed #8c99a7}.vt-legend>span:nth-child(3) i{border-top:2px dashed #e9ad55}.vt-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.vt-metrics>div{display:grid;gap:6px;min-width:0;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--paper)}.vt-metrics small{font-size:10px}.vt-metrics strong{font:600 15px/1.4 var(--mono);color:var(--accent);overflow-wrap:anywhere}.vt-lab p{font-size:13px;margin:8px 0;line-height:1.6}.vt-lab .vt-lab-note{font-size:11px;opacity:.78}
+@media(max-width:480px){.vt-pipeline-row{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);gap:2px}.vt-stage strong{font-size:12px}.vt-stage small,.vt-stage span{font-size:10px}.vt-stage{padding:9px 3px}.vt-lab-head strong{font-size:15px}}
+</style>
   </head>
   <body id="top" class="casepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -202,11 +206,10 @@
         <section class="case-hero">
           <div class="case-intro">
             <a class="case-role" href="./index.html#projects" hidden></a>
-            <div class="kicker">项目负责人　2024.12 — 2026.02</div>
+            <div class="kicker">视觉学习与算法实践 · 项目负责人　2024.12 — 2026.02</div>
             <h1>运动目标检测与轨迹预测</h1>
             <p>
-              我想知道冰球下一刻会滑到哪里。在缩比球场上，我用 YOLOv8 检测运动员模型和冰球，再用
-              ByteTrack 关联不同帧中的同一目标。
+              这是我刚入学时开展的计算机视觉探索项目。从目标检测与共享单车识别入门，到使用 YOLOv8 和 ByteTrack 跟踪缩比冰球场中的目标，再用历史坐标实现短期轨迹外推，逐步建立起从图像感知到运动分析的完整思路。
             </p>
             <ul class="tags">
               <li>YOLOv8</li>
@@ -216,8 +219,8 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="#journey">我的视觉学习路线</a>
-              <a class="more" href="#overview">
-                mAP50 = 0.855　查看评估
+              <a class="more" href="#prediction-lab">
+                轨迹预测演示
                 <svg
                   aria-hidden="true"
                   class="i i-down"
@@ -317,7 +320,7 @@
             <!-- 章节 · 从第一张检测框到一辆能巡线的小车。本章 id 为 journey，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section class="topic" id="journey">
               <span class="seq">01</span>
-              <h2>从第一张检测框到一辆能巡线的小车</h2>
+              <h2>从第一张检测框到运动轨迹预测</h2><p>这段经历是我学习计算机视觉的起点。相比于追求复杂的模型结构，我更关注如何理解模型输出、构建可运行的程序，以及把一个任务逐步扩展为更完整的视觉系统。</p>
               <div class="timeline">
                 <div id="vision-2024">
                   <span>2024</span>
@@ -368,12 +371,10 @@
                   <span>2026</span>
                   <h3>让视觉输出参与每一次转向</h3>
                   <p>
-                    做城市道路识别小车时，检测框已经不能描述弯道的走向。我改用 U-Net
-                    保留车道线轮廓，在 Jetson Nano
-                    上把掩膜变成左右边线和巡线偏差。过去回放视频是为了找漏检，这次还得对照同一时刻的节点消息和车身动作，判断问题来自图像、通信还是底盘。
+                    随后在城市道路识别小车项目中，我基于学长已有的 U-Net、YOLO 和控制框架，重点开发 ROS 通信接口并进行系统联调。视觉输出不再只用于屏幕显示，而是需要通过节点间消息传递参与车辆控制。
                   </p>
-                  <a class="more" href="./road-recognition.html#contribution">
-                    看我怎样从掩膜计算巡线偏差 ↗
+                  <a class="more" href="./road-recognition.html#ros-interfaces">
+                    查看从视觉推理到 ROS 控制的通信链路 ↗
                   </a>
                 </div>
               </div>
@@ -513,10 +514,10 @@
               </div>
             </section>
 
-            <!-- 章节 · 检测模型的评估结果。本章 id 为 overview，岗位阅读次序在 studio.js 的 focus 中配置。 -->
+            <!-- 章节 · 从模型训练到检测评估。本章 id 为 overview，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="overview" class="topic">
               <span class="seq">03</span>
-              <h2 id="overview-title">检测模型的评估结果</h2>
+              <h2 id="overview-title">从模型训练到检测评估</h2>
               <div class="score">
                 <strong>0.855</strong>
                 <span>
@@ -525,72 +526,71 @@
                 </span>
               </div>
               <p>
-                我训练了 YOLOv8 检测模型，区分画面中的运动员模型和冰球。这里的 mAP50
-                衡量目标检测效果。跟踪 ID 能否保持一致、轨迹能预测多远，需要分别评估。
+                训练 YOLOv8 区分冰球与运动员模型，通过检测框与原始画面检查误检、漏检及小目标表现，学习置信度阈值与检测评估的关系。mAP50 = 0.855 是目标检测指标，不用于衡量跟踪或轨迹预测精度。
               </p>
             </section>
 
             <!-- 章节 · 如何把检测框连成一条轨迹。本章 id 为 implementation，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="implementation" class="topic">
-              <span class="seq">04</span>
-              <h2 id="implementation-title">如何把检测框连成一条轨迹</h2>
-              <p>
-                一次遮挡后，框又出现在球上，预测线却可能突然拐走。我把回放停在遮挡前后，先看框有没有漏，再看跟踪
-                ID 是否换了，最后才看拟合残差。漏框时检查检测阈值，有框却换了 ID
-                时检查跨帧匹配。只有历史点属于同一个目标，调整拟合方法才有意义。
-              </p>
-              <details open>
-                <summary>01　用 ByteTrack 关联相邻帧</summary>
-                <div class="panel">
-                  <p>
-                    持续跟踪时保留上一帧状态，按 ID
-                    分开记录每个目标的框中心。运动员模型和冰球分别维护各自的位置历史。
-                  </p>
-                  <pre tabindex="0"><code>results = model.track(
+<span class="seq">04</span><h2 id="implementation-title">从目标跟踪到轨迹预测</h2>
+<p>冰球项目对我最大的启发，是把视觉识别拆成三个不同的问题：检测回答“在哪里”，跟踪回答“是不是同一个目标”，预测才回答“接下来可能去哪里”。我使用现有检测与跟踪模型，在它们的输出基础上组织轨迹并实现简单的运动外推。</p>
+<div class="vt-pipeline" role="group" aria-label="视频帧经过检测、跟踪、历史轨迹管理、预测与可视化">
+<div class="vt-pipeline-head"><strong>视觉算法数据流</strong><small>Detection → Tracking → Prediction</small></div>
+<div class="vt-pipeline-row"><div class="vt-stage"><small>01 · 检测</small><strong>YOLOv8</strong><span>类别 / 框 / 置信度</span></div><b aria-hidden="true">→</b><div class="vt-stage"><small>02 · 关联</small><strong>ByteTrack</strong><span>跨帧目标 ID</span></div><b aria-hidden="true">→</b><div class="vt-stage"><small>03 · 历史</small><strong>Track History</strong><span>按 ID 存储中心坐标</span></div></div>
+<div class="vt-pipeline-down" aria-hidden="true">↓</div>
+<div class="vt-predict-stage"><div><small>04 · 预测</small><strong>拟合横、纵坐标</strong><span>按时间顺序组织位置</span></div><div><small>残差判断</small><strong>多项式 / 线性</strong><span>选择短期外推模型</span></div></div>
+<div class="vt-pipeline-down" aria-hidden="true">↓</div><div class="vt-stage vt-output"><small>05 · 输出</small><strong>OpenCV 可视化</strong><span>历史轨迹 / 预测轨迹 / 区域提示 / 视频保存</span></div></div>
+<h3>01 · 检测框如何变成目标的运动历史</h3>
+<p>YOLO 每帧返回检测框；通过 ByteTrack 保留跨帧状态，将匹配成功的目标分配到 Track ID。取检测框中心作为二维位置，按 ID 保存历史点，防止不同目标的坐标被混在同一条轨迹中。</p>
+<div class="vt-track-demo" aria-label="同一个跟踪编号在连续三帧中的中心坐标">
+<div><small>Frame 1</small><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="3" y="3" width="114" height="74" rx="4" fill="none" stroke="currentColor" opacity=".2"/><rect x="31" y="44" width="22" height="20" rx="2" stroke="#40bfa6" fill="none"/><circle cx="42" cy="54" r="3" fill="#40bfa6"/><text x="30" y="40" fill="currentColor" font-size="9">ID 01</text></svg></div><div><small>Frame 2</small><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="3" y="3" width="114" height="74" rx="4" fill="none" stroke="currentColor" opacity=".2"/><rect x="57" y="30" width="22" height="20" rx="2" stroke="#40bfa6" fill="none"/><circle cx="68" cy="40" r="3" fill="#40bfa6"/><text x="56" y="26" fill="currentColor" font-size="9">ID 01</text></svg></div><div><small>Frame 3</small><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="3" y="3" width="114" height="74" rx="4" fill="none" stroke="currentColor" opacity=".2"/><rect x="78" y="15" width="22" height="20" rx="2" stroke="#40bfa6" fill="none"/><circle cx="89" cy="25" r="3" fill="#40bfa6"/><text x="77" y="11" fill="currentColor" font-size="9">ID 01</text></svg></div></div>
+<details><summary>查看 ByteTrack 调用与历史点记录</summary><div class="panel"><pre tabindex="0"><code>results = model.track(
     frame,
     persist=True,
     conf=conf_threshold,
     iou=0.4,
     verbose=False,
     tracker=&quot;bytetrack.yaml&quot;
-)</code></pre>
-                </div>
-              </details>
-              <details>
-                <summary>02　用历史位置做短期外推</summary>
-                <div class="panel">
-                  <p>
-                    以帧序号为自变量，分别拟合图像中的横、纵坐标。运动突然变化、拟合残差超过阈值时，回退到线性拟合，减小多项式外推的偏移。
-                  </p>
-                  <pre tabindex="0"><code>history = list(self.trajectories[track_id])
-x_coords = [p[0] for p in history]
-y_coords = [p[1] for p in history]
-t = np.arange(len(history))
-
-x_poly = np.polyfit(t, x_coords, poly_degree)
-y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre>
-                </div>
-              </details>
-              <details>
-                <summary>03　把历史轨迹画回视频</summary>
-                <div class="panel">
-                  <p>
-                    用 NumPy 整理坐标数组，交给 OpenCV
-                    绘制折线。用不同颜色区分已经观测到的位置和模型预测的位置。
-                  </p>
-                  <pre tabindex="0"><code>track.append((center_x, center_y))
+)</code></pre><pre tabindex="0"><code>track.append((center_x, center_y))
 points = np.array(track).astype(np.int32) \
     .reshape(-1, 1, 2)
 cv2.polylines(
     a_frame, [points], isClosed=False,
     color=(255, 0, 255), thickness=2
-)</code></pre>
-                </div>
-              </details>
-              <p class="note">
-                预测只覆盖画面内的短期二维运动。实拍与界面取自结题材料，代码摘自另行保留的处理脚本。
-              </p>
-            </section>
+)</code></pre></div></details>
+<h3>02 · 用历史坐标拟合短期运动趋势</h3>
+<p>以帧序号为自变量 t，把二维轨迹拆成 x(t) 和 y(t) 两组一维拟合问题。多项式拟合可以描述速度与方向逐渐变化的趋势；求得系数后，将未来的帧序号代入即可得到预计位置。</p>
+<div class="vt-equations"><div><small>横向拟合</small><strong>x(t) = a₀ + a₁t + a₂t² + …</strong></div><div><small>纵向拟合</small><strong>y(t) = b₀ + b₁t + b₂t² + …</strong></div><p>最小二乘拟合使历史点与拟合曲线之间的平方误差尽量小。</p></div>
+<details><summary>查看 NumPy 拟合代码</summary><div class="panel"><pre tabindex="0"><code>history = list(self.trajectories[track_id])
+x_coords = [p[0] for p in history]
+y_coords = [p[1] for p in history]
+t = np.arange(len(history))
+
+x_poly = np.polyfit(t, x_coords, poly_degree)
+y_poly = np.polyfit(t, y_coords, poly_degree)</code></pre></div></details>
+<h3>03 · 为什么需要残差判断与线性回退</h3>
+<p>冰球可能受到碰撞或快速变向。历史点与当前拟合趋势偏差较大时，继续外推多项式可能产生不合理的弯曲轨迹。原处理脚本采用拟合残差阈值判断是否回退到线性拟合，使短期预测保持简单。残差反映历史点与模型的吻合程度，并不直接等同于未来预测误差。</p>
+<div class="vt-lab" id="prediction-lab">
+<div class="vt-lab-head"><div><small>INTERACTIVE EXPLAINER</small><strong>历史轨迹如何决定未来预测</strong></div><span>合成数据 · 原理演示</span></div>
+<div class="vt-buttons" role="group" aria-label="运动场景"><button type="button" data-vt-case="smooth" aria-pressed="true">平滑运动</button><button type="button" data-vt-case="turn" aria-pressed="false">突然变向</button></div>
+<svg class="vt-chart" viewBox="0 0 340 244" role="img" aria-label="历史点、二次拟合和短期外推示意图" xmlns="http://www.w3.org/2000/svg">
+<g class="vt-grid" fill="none" stroke="currentColor" stroke-width=".6" opacity=".18"><path d="M20 40H320 M20 80H320 M20 120H320 M20 160H320 M20 200H320 M40 22V224 M90 22V224 M140 22V224 M190 22V224 M240 22V224 M290 22V224"/></g>
+<g fill="currentColor" font-size="9" opacity=".75"><text x="20" y="14">图像坐标 y ↓</text><text x="264" y="239">x →</text></g>
+<path id="vt-actual" d="M42 166L72 155L102 142L132 127L162 110L192 91" fill="none" stroke="#40bfa6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="vt-fit" d="" fill="none" stroke="#8c99a7" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>
+<path id="vt-forecast" d="" fill="none" stroke="#e9ad55" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+<g id="vt-points" fill="#40bfa6" stroke="var(--bg)" stroke-width="1.5"></g><g id="vt-future" fill="#e9ad55"></g>
+<text id="vt-now" x="197" y="88" fill="currentColor" font-size="10">当前帧</text>
+</svg>
+<div class="vt-legend"><span><i></i>历史观测</span><span><i></i>二次拟合候选</span><span><i></i>采用的预测</span></div>
+<div class="vt-metrics" aria-live="polite"><div><small>二次拟合残差 RMSE</small><strong id="vt-residual">—</strong></div><div><small>演示采用的预测方式</small><strong id="vt-model">二次多项式</strong></div></div>
+<p id="vt-explain">历史点平滑变化时，二次拟合能够描述轨迹的弯曲趋势。</p>
+<p class="vt-lab-note">示意使用 6 个合成历史点、二次拟合、6 px 残差阈值与最近 3 点线性外推，展示切换机制；不是原工程参数或实测轨迹。</p>
+</div>
+<h3>04 · 如何检查跟踪和预测错误</h3>
+<dl class="facts"><div><dt>检测层</dt><dd>先对照原始视频检查漏框、错框和小目标识别，再调整检测阈值。</dd></div><div><dt>关联层</dt><dd>检测框仍然存在但轨迹突然断开时，回看遮挡前后的 Track ID，检查是否发生关联中断。</dd></div><div><dt>预测层</dt><dd>确认历史点属于同一目标后，再观察拟合残差、轨迹方向及外推结果；避免把检测或关联问题误认为拟合算法问题。</dd></div></dl>
+<p class="note">此项目面向固定单目相机中的短期二维运动趋势分析，并非真实球场三维轨迹重建。</p>
+</section>
 
             <!-- 章节 · 回放、区域提示与结果保存。本章 id 为 output，岗位阅读次序在 studio.js 的 focus 中配置。 -->
             <section id="output" class="topic">
@@ -835,5 +835,43 @@ cv2.polylines(
         </svg>
       </a>
     </footer>
+  <script>
+(function(){
+ const lab=document.getElementById('prediction-lab');
+ if(!lab)return;
+ const ns='http://www.w3.org/2000/svg';
+ const byId=id=>document.getElementById(id);
+ const scenes={smooth:[[42,166],[72,155],[102,142],[132,127],[162,110],[192,91]],turn:[[42,136],[72,125],[102,112],[132,97],[162,120],[192,146]]};
+ function fit(values,times,degree){
+  const n=degree+1;
+  const m=Array.from({length:n},(_,i)=>Array.from({length:n+1},(_,j)=>j===n?values.reduce((a,v,k)=>a+v*Math.pow(times[k],i),0):times.reduce((a,t)=>a+Math.pow(t,i+j),0)));
+  for(let i=0;i<n;i++){
+   let p=i;for(let j=i+1;j<n;j++)if(Math.abs(m[j][i])>Math.abs(m[p][i]))p=j;
+   [m[i],m[p]]=[m[p],m[i]];const d=m[i][i];if(Math.abs(d)<1e-12)return [values[values.length-1]];
+   for(let j=i;j<=n;j++)m[i][j]/=d;
+   for(let k=0;k<n;k++)if(k!==i){const q=m[k][i];for(let j=i;j<=n;j++)m[k][j]-=q*m[i][j];}
+  }
+  return m.map(r=>r[n]);
+ }
+ const val=(c,t)=>c.reduce((v,a,i)=>v+a*Math.pow(t,i),0);
+ const model=(pts,ts,d)=>[fit(pts.map(p=>p[0]),ts,d),fit(pts.map(p=>p[1]),ts,d)];
+ const at=(m,t)=>[val(m[0],t),val(m[1],t)];
+ const path=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');
+ function circles(id,pts,r){const g=byId(id);g.replaceChildren(...pts.map(p=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',r);return c;}));}
+ function draw(key){
+  const pts=scenes[key],ts=pts.map((_,i)=>i),q=model(pts,ts,2);
+  const rmse=Math.sqrt(pts.reduce((sum,p,i)=>{const z=at(q,i);return sum+(p[0]-z[0])**2+(p[1]-z[1])**2;},0)/pts.length);
+  const fallback=rmse>6,m=fallback?model(pts.slice(-3),ts.slice(-3),1):q;
+  const pred=[6,7,8].map(t=>at(m,t));
+  byId('vt-actual').setAttribute('d',path(pts));byId('vt-fit').setAttribute('d',path(Array.from({length:21},(_,i)=>at(q,i/4))));
+  byId('vt-forecast').setAttribute('d',path([pts[pts.length-1],...pred]));circles('vt-points',pts,3.2);circles('vt-future',pred,2.5);
+  byId('vt-now').setAttribute('x',pts[5][0]+5);byId('vt-now').setAttribute('y',pts[5][1]-7);
+  byId('vt-residual').textContent=rmse.toFixed(1)+' px';byId('vt-model').textContent=fallback?'线性外推':'二次多项式';
+  byId('vt-explain').textContent=fallback?'历史轨迹出现方向突变，二次拟合残差超过演示阈值，改用最近三个观测点进行线性外推。':'历史点平滑变化，二次拟合残差较小，保留多项式短期外推。';
+  lab.querySelectorAll('[data-vt-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vtCase===key)));
+ }
+ lab.querySelectorAll('[data-vt-case]').forEach(b=>b.addEventListener('click',()=>draw(b.dataset.vtCase)));draw('smooth');
+})();
+</script>
   </body>
 </html>
