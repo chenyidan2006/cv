@@ -46,6 +46,17 @@
 :root[data-theme="dark"] .deck-stage,:root[data-theme="dark"] .deck-stage .curated-photo{background:#15212a}
 @media(max-width:720px){.deck-stage{aspect-ratio:1.65}}
 </style>
+<style id="core-courses-style">
+.core-courses{margin-block:clamp(16px,3vw,36px) clamp(28px,5vw,56px);padding-block:18px;border-block:1px solid var(--rule, currentColor)}
+.core-courses-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.core-courses-head h2{margin:0;font-size:clamp(20px,2.5vw,26px);letter-spacing:-.02em}
+.core-courses-head .more{font-size:12px}
+.core-courses-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.core-courses-grid strong{font-size:13px;color:var(--accent);font-weight:650}
+.core-courses-grid p{margin:6px 0 0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+@media(max-width:850px){.core-courses-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}}
+@media(max-width:420px){.core-courses-grid p{font-size:13px;line-height:1.7}.core-courses-grid strong{font-size:12px}}
+</style>
 </head>
   <body id="top" class="homepage">
     <a class="skip" href="#main">跳到正文</a>
@@ -4687,6 +4698,19 @@
               <span>合拢图层</span>
             </span>
           </button>
+        </div>
+      </section>
+
+      <section id="core-courses" class="wrap core-courses" aria-labelledby="core-courses-title">
+        <div class="core-courses-head">
+          <h2 id="core-courses-title">核心课程</h2>
+          <a class="more" href="./engineering.html#courses">课程基础与工程笔记 ↗</a>
+        </div>
+        <div class="core-courses-grid">
+          <div><strong>电路与器件</strong><p>电路与系统、电子电路、电子线路与原理、数字电路、固体电子学</p></div>
+          <div><strong>数字系统与嵌入式</strong><p>数字系统设计（Verilog HDL）、微控制器（8051 / STM32）、操作系统</p></div>
+          <div><strong>信号与物理基础</strong><p>信号与系统、电磁学Ⅰ / Ⅱ、线性代数、概率与统计</p></div>
+          <div><strong>计算机与算法</strong><p>C 语言、Java、数据结构与算法</p></div>
         </div>
       </section>
 
